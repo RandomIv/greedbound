@@ -1,0 +1,537 @@
+# Game Design Document - Working Title TBD
+
+Nov 8, 2026 · @Yulia
+
+## Game overview
+
+The game is a top-down browser arena shooter in the survivors-like genre: a short wave-survival roguelite built around positioning and shop decisions. The hero attacks automatically, the player moves and dodges, and between waves the player spends looted money in a shop. A run lasts 15 waves and ends with a final boss.
+
+Three systems set it apart from other games in the genre:
+
+- **Power-up shrines** appear mid-wave and grant short, strong buffs, pulling the player out of safe spots.
+
+- **Wave contracts** let the player pick a risk-and-reward modifier before each wave.
+
+- **Arena hazards** (explosive barrels, lava pools, spike traps) hurt enemies and the player alike, so the map itself becomes a weapon.
+
+### Game information
+
+| Item            | Details                                                                                                                             |
+|-----------------|-------------------------------------------------------------------------------------------------------------------------------------|
+| Title           | Working title, to be chosen by the team                                                                                             |
+| Genre           | Top-down arena shooter, wave-survival roguelite (survivors-like)                                                                    |
+| Platform        | Desktop web browser (Chrome, Firefox, Edge), keyboard and mouse                                                                     |
+| Technology      | HTML, CSS, JavaScript (ES modules), Phaser framework                                                                                |
+| Players         | Single-player                                                                                                                       |
+| Run length      | About 15 to 20 minutes (15 waves plus shop visits)                                                                                  |
+| Target audience | 12+; fans of survivors-like and roguelite games such as Vampire Survivors, and of short replayable runs; cartoon violence, no blood |
+| Art style       | 2D pixel art from free asset packs                                                                                                  |
+| Monetization    | None: free educational project                                                                                                      |
+| Course          | Fundamentals of Computer Game Development, 2026                                                                                     |
+
+### Team
+
+| Member | Role                           | Main area                                              |
+|--------|--------------------------------|--------------------------------------------------------|
+| Sasha  | Core developer, tech lead      | Hero, enemies, combat, waves, bosses, architecture     |
+| Vlad   | Systems and UI developer       | Shop, economy, items, UI, saving                       |
+| Yulia  | Game designer, project manager | GDD, development plan, balance data                    |
+| Yaryk  | QA engineer                    | Test scenarios, automated tests, bug reports, evidence |
+
+The detailed split by feature is in the Team and work split section.
+
+## Gameplay loop
+
+The player wins by surviving 15 waves and defeating the final boss; the run ends at 0 HP. Each wave is a timed fight, and each shop visit turns looted money into a stronger build for the next, harder wave.
+
+### Objectives
+
+- **Short term:** survive the wave timer, collect money, use shrines and hazards to your advantage.
+
+- **Mid term:** build a strong combination of weapons and items in the shop, and choose contracts you can handle.
+
+- **Long term:** beat the bosses on waves 5, 10 and 15, and set a new best result.
+
+### Story
+
+The Pit is an ancient arena under a ruined city. Its keeper, the Broker, hires fighters to clear the monsters that crawl out of the Pit each night. Before every wave, the Broker offers contracts: harder fights for better pay. The old gods of the Pit left shrines that still flicker to life in battle. Survive 15 nights, face the creature at the bottom, and the Pit is sealed.
+
+The story is told through short text lines from the Broker in the shop and contract screens. No cutscenes are planned.
+
+### Gameplay flow
+
+1.  The player opens the game page and presses Play in the main menu.
+
+2.  The player chooses one of three characters, each with a starting weapon and stat bonus.
+
+3.  Before each wave from wave 2 on, the Broker offers two contracts; the player picks one or declines.
+
+4.  The wave starts. Enemies spawn at marked points; the hero fires automatically while the player moves, grabs shrines and lures enemies into hazards.
+
+5.  When the timer ends, enemies vanish and the remaining coins are collected automatically.
+
+6.  In the shop, the player buys, sells, rerolls or locks offers, then starts the next wave.
+
+7.  Waves 5 and 10 end with a mini-boss, and wave 15 is the final boss fight.
+
+8.  Win or lose, a results screen shows the wave reached, kills, money earned and contracts completed.
+
+*(diagram omitted: core loop · contract, wave, shop, see the .docx)*
+
+core loop · contract, wave, shop
+
+Contract, wave and shop repeat up to 15 times; on boss waves the shop leads straight into the wave.
+
+## Core mechanics
+
+The player only controls movement; weapons aim and fire on their own, so skill means positioning, dodging and choosing what to buy. All numbers below are starting values that Yulia tunes in the balance JSON files.
+
+### Controls (PC, keyboard and mouse)
+
+| Key              | Action          | Key         | Action                        |
+|------------------|-----------------|-------------|-------------------------------|
+| W A S D / arrows | Move            | Mouse click | Menus, shop, contracts        |
+| Esc / P          | Pause           | 1 / 2 / 3   | Pick contract 1, 2 or decline |
+| R (shop)         | Reroll offers   | L (shop)    | Lock hovered offer            |
+| Enter            | Start next wave | M           | Mute sound                    |
+
+Shrines are activated by walking over them. Mobile and gamepad are not supported in this version.
+
+### Combat
+
+- The hero carries up to 6 weapons. Each weapon targets the nearest enemy in its range and fires on its own cooldown.
+
+- Weapon stats: damage, cooldown, range, projectile speed, pierce (enemies hit per shot).
+
+- Hero stats: max HP, HP regeneration, armor (flat damage reduction), move speed, damage %, attack speed %, crit chance, range, pickup radius, luck (better shop rarities).
+
+- After taking a hit, the hero is invulnerable for 0.5 s and flashes.
+
+### Characters
+
+| Character    | Starting weapon | Bonus                 | Drawback        |
+|--------------|-----------------|-----------------------|-----------------|
+| Mercenary    | Pistol          | +5% to all damage     | None (balanced) |
+| Brawler      | Shotgun         | +5 max HP, +2 armor   | −20% range      |
+| Sharpshooter | Rifle           | +25% range, +10% crit | −3 max HP       |
+
+### Enemies
+
+| Enemy            | Behavior                                             | First wave | Coins dropped |
+|------------------|------------------------------------------------------|------------|---------------|
+| Crawler          | Walks straight at the hero                           | 1          | 1             |
+| Bat              | Fast, low HP, moves in zigzags                       | 3          | 1             |
+| Spitter          | Keeps distance, fires slow projectiles               | 5          | 2             |
+| Brute            | Slow, high HP, charges in a line after a 1 s wind-up | 7          | 4             |
+| Splitter         | Splits into two Crawlers on death                    | 9          | 3             |
+| Elite (any type) | ×3 HP, ×1.5 size, glowing outline                    | 6          | 10 + chest    |
+
+Enemies spawn at random points marked with a red cross 1 s before they appear, so the hero is never hit by a spawn. Enemies walk through hazards like the hero does and take the same damage.
+
+### Waves and bosses
+
+- Wave length: 20 s on wave 1, +3 s per wave, capped at 60 s.
+
+- When the timer ends, all enemies disappear and the wave is cleared.
+
+- **Warden (waves 5 and 10):** a mini-boss with a ground slam (circle telegraph) and a summon of Crawlers. On wave 10 it gains a third attack, a spinning projectile ring.
+
+- **Pit Maw (wave 15):** the final boss, with three phases at 100%, 66% and 33% HP: bite lunge, acid rain that creates lava pools, and summoning elites. The wave has no timer; the run is won when it dies.
+
+- Boss waves have no contract offer.
+
+## Original features
+
+Shrines, contracts and hazards are what make this game more than a standard survivors-like. Each one reuses systems the game needs anyway (timers, stat modifiers, spawners), so they add variety without a large code cost.
+
+### Power-up shrines
+
+A shrine appears at a random free spot during a wave, glows for 10 s and then fades. Walking over it grants a strong buff for a few seconds. Because shrines often appear away from the player, grabbing one is a risk.
+
+- Spawn check every 12 s with a 60% chance; at most 1 shrine on the map (2 from wave 8).
+
+- A shrine never spawns inside a hazard or within 150 px of the hero.
+
+- Buffs of different types stack. Picking up the same type again resets its timer.
+
+- Active buffs show as icons with a shrinking timer bar under the HP bar.
+
+| Shrine    | Effect                                                   | Duration   |
+|-----------|----------------------------------------------------------|------------|
+| Fury      | Attack speed +100%                                       | 6 s        |
+| Piercing  | Every projectile passes through 3 more enemies           | 8 s        |
+| Magnet    | Pulls all coins on the map to the hero, pickup radius ×4 | 5 s        |
+| Aegis     | Blocks the next 3 hits                                   | Up to 10 s |
+| Chrono    | Enemies and enemy projectiles move at 50% speed          | 5 s        |
+| Gold Rush | Enemies drop double coins                                | 8 s        |
+
+### Wave contracts
+
+Before every non-boss wave from wave 2, the Broker offers two random contracts from the pool. The player signs one or declines both. Each contract makes the wave harder and pays a reward. The signed contract is shown at the top of the screen during the wave.
+
+| Contract     | Penalty during the wave                    | Reward                                     |
+|--------------|--------------------------------------------|--------------------------------------------|
+| Bloodlust    | Enemies move 30% faster                    | Coins ×2 this wave                         |
+| Darkness     | Vision limited to a circle around the hero | Coins ×1.5 this wave                       |
+| Iron Will    | No HP regeneration or healing              | Next shop 25% cheaper                      |
+| Horde        | 50% more enemies                           | Coins ×1.3 and 1 free reroll               |
+| Glass Cannon | Hero takes 50% more damage                 | Hero deals 30% more damage                 |
+| Overtime     | Wave lasts 15 s longer                     | One guaranteed Rare offer in the next shop |
+| Volatile     | Hazards appear twice as often              | Coins ×1.5 this wave                       |
+| Elite Hunt   | Two extra elites spawn                     | Each elite drops a loot chest              |
+| Silence      | No shrines this wave                       | Next shop shows 5 offers instead of 4      |
+| Tax          | Lose 20% of current money now              | One free random stat upgrade               |
+
+The two offered contracts are always different, and a contract cannot be offered on two waves in a row.
+
+### Arena hazards
+
+Hazards damage everyone they touch, enemies included. Luring a crowd into lava or next to a barrel is a core tactic, and a careless player gets hurt the same way.
+
+| Hazard           | Behavior                                                                                | Damage                         | First wave |
+|------------------|-----------------------------------------------------------------------------------------|--------------------------------|------------|
+| Explosive barrel | 3 to 6 placed at wave start; explodes after 2 hits, radius 120 px; nearby barrels chain | 40 to enemies, 15 to hero      | 1          |
+| Lava pool        | Telegraphed by a glowing circle for 1.5 s, then burns for 8 s                           | 10 per second to anyone inside | 4          |
+| Spike trap       | Fixed floor tiles; spikes up for 1 s, down for 3 s, with a click sound before           | 12 per hit                     | 7          |
+
+Hazard count grows with the wave number, and the Volatile contract doubles it.
+
+## Progression and economy
+
+The hero grows stronger only through the shop, and enemies grow stronger every wave, so the player must keep buying well to keep up. Prices also rise with the wave, so spending early pays off.
+
+### Money
+
+- Enemies drop coins on death (see the Enemies table). Coins stay on the floor until the hero walks within the pickup radius.
+
+- When a wave ends, all coins left on the floor are collected automatically.
+
+- Contracts and the Gold Rush shrine multiply coin drops.
+
+### Shop
+
+The shop opens after every wave except the last and shows 4 offers: weapons, items and stat upgrades.
+
+- **Buy:** the offer is added to the build. Weapons need a free slot (6 slots).
+
+- **Sell:** a weapon sells for 50% of its price.
+
+- **Reroll:** new offers for 2 coins + 1 per wave; each extra reroll in the same shop costs 1 more.
+
+- **Lock:** a locked offer stays for the next shop.
+
+- **Merge (stretch goal):** two identical weapons of the same tier combine into one of the next tier.
+
+- Offer prices: base price × (1 + 0.1 × (wave − 1)).
+
+| Rarity    | Chance on wave 1 | Chance on wave 14 | Example                    |
+|-----------|------------------|-------------------|----------------------------|
+| Common    | 85%              | 40%               | +3 max HP                  |
+| Uncommon  | 15%              | 35%               | +10% attack speed          |
+| Rare      | 0%               | 20%               | +1 pierce on all weapons   |
+| Legendary | 0%               | 5%                | Every 5th shot fires twice |
+
+Luck shifts these chances toward higher rarities. Exact values live in the balance file.
+
+### Weapons
+
+| Weapon       | Damage        | Cooldown | Range  | Special                                            | Base price |
+|--------------|---------------|----------|--------|----------------------------------------------------|------------|
+| Pistol       | 8             | 0.8 s    | 400 px | None                                               | 15         |
+| SMG          | 3             | 0.2 s    | 300 px | Slight spread                                      | 25         |
+| Shotgun      | 4 × 5 pellets | 1.2 s    | 220 px | Wide spread, knockback                             | 30         |
+| Rifle        | 20            | 1.4 s    | 650 px | Pierces 2 enemies                                  | 35         |
+| Flamethrower | 2 per tick    | 0.1 s    | 160 px | Sets enemies on fire (3 damage per second for 3 s) | 40         |
+
+Items are passive stat boosts and small effects (for example, +20% pickup radius, or 10% chance to heal 1 HP on kill). The full list of about 25 items is kept in items.json, maintained by Yulia and Vlad.
+
+### Enemy scaling
+
+Every wave, enemy HP, damage and count go up, and new enemy types join (see the Enemies table). Starting formulas, for wave number n:
+
+```
+HP(n) = HP_base * (1 + 0.25 * (n - 1))
+Damage(n) = Damage_base * (1 + 0.12 * (n - 1))
+Enemies per wave(n) = 15 * 1.12^(n - 1)
+```
+
+On wave 14 an enemy has 4.25 times its base HP and about 2.6 times its base damage, and about 65 enemies spawn. Elites appear from wave 6 with a 5% chance per spawn, rising by 1% per wave.
+
+### Saving
+
+The game saves to the browser's localStorage:
+
+- the current run, at the start of every shop visit, so a closed tab can resume from the shop;
+
+- settings (music and sound volume);
+
+- records: best wave reached, total runs, total kills, wins per character.
+
+## Design style
+
+The game looks like a dark-fantasy pixel-art arena: stone, torchlight and glowing magic against a dark background, with bright, readable enemies and effects. It uses free asset packs, recolored for a consistent palette.
+
+| Setting        | Details                                                                                                           |
+|----------------|-------------------------------------------------------------------------------------------------------------------|
+| Description    | A round stone arena at the bottom of a pit, lit by torches and the glow of shrines                                |
+| Time and place | Timeless fantasy; a ruined underground city, always night                                                         |
+| Art style      | 2D pixel art, 16×16 and 32×32 sprites, scaled ×3; limited palette of dark stone, warm orange light and cyan magic |
+| Camera         | Top-down, follows the hero; arena about 2 screens wide and 2 screens tall                                         |
+| Audio          | Short retro sound effects, one combat music loop, one calm shop loop (free packs)                                 |
+
+### Locations
+
+| Location        | Description                                                                                        |
+|-----------------|----------------------------------------------------------------------------------------------------|
+| The Pit (arena) | The only combat map. Cracks in the floor glow brighter after wave 10 to show rising danger         |
+| Broker's stall  | The shop screen: the Broker behind a counter, 4 offers on cloth, contract scrolls before each wave |
+| Main menu       | The pit entrance seen from above, with the title and Play, Records, Settings buttons               |
+
+### Characters
+
+| Character    | Look                                                                                          |
+|--------------|-----------------------------------------------------------------------------------------------|
+| Mercenary    | Hooded fighter in a brown cloak; balanced silhouette                                          |
+| Brawler      | Wide, armored fighter with a big helmet                                                       |
+| Sharpshooter | Thin figure with a long coat and a scarf                                                      |
+| The Broker   | Tall hooded NPC with glowing eyes and a ledger; appears only in the shop and contract screens |
+| Warden       | Large stone golem with a shield arm                                                           |
+| Pit Maw      | Huge worm-like creature that rises from the arena's center                                    |
+
+Enemies use bright, distinct colors per type (green Crawlers, purple Bats, yellow Spitters, red Brutes, blue Splitters) so the player can read the screen at a glance.
+
+### Interface
+
+- **HUD:** HP bar and money at top left, wave number and timer at top center, signed contract at top right, active shrine buffs under the HP bar.
+
+- **Telegraphs:** red crosses for spawns, orange circles for lava and explosions, a flash before spike traps.
+
+- **Shop:** 4 offer cards with name, rarity color, effect and price; the build (weapons and stats) on the right; Reroll, Lock and Next wave buttons.
+
+- **Contract screen:** two scrolls with penalty in red and reward in green, plus a Decline button.
+
+Visual references: Vampire Survivors (enemy density and readability), 20 Minutes Till Dawn (dark palette with bright effects).
+
+## Technical design
+
+The game is a static web page built with plain HTML, CSS and JavaScript ES modules on top of Phaser, with no backend. Game rules live in plain JavaScript modules and balance numbers live in JSON files, so logic can be tested without a browser and tuned without touching code.
+
+*(diagram omitted: architecture · scenes, systems, logic, data, see the .docx)*
+
+architecture · scenes, systems, logic, data
+
+Scenes and systems talk only through the event bus; both read rules from the logic modules and numbers from the JSON files.
+
+### Stack
+
+- **Phaser:** scenes, rendering, input, Arcade physics (collisions, overlaps), tweens, sound. The version is pinned in package.json.
+
+- **HTML and CSS:** the page shell, loading screen and font; menus and the shop are drawn in Phaser.
+
+- **Vite:** optional local dev server; the game also runs from any static server with no build step.
+
+- **Vitest:** automated tests for the logic modules.
+
+- **GitHub:** repository, Issues for tasks and bugs, pull requests with review, GitHub Pages for the playable build.
+
+### Key decisions
+
+- **Logic separate from Phaser:** economy, shop rolls, contract effects, scaling formulas and save data are pure functions in src/logic/. Scenes call them and draw the result.
+
+- **Data-driven balance:** weapons, items, enemies, waves, contracts, shrines and hazards are described in JSON. Adding an item means adding an entry, not code.
+
+- **Stat modifier system:** characters, items, shrine buffs and contracts all apply the same kind of modifier (stat, add or multiply, duration). One system handles all four.
+
+- **Event bus:** systems talk through events (enemyKilled, waveEnded, shrineTaken) instead of calling each other, so Sasha's and Vlad's code stays loosely coupled.
+
+- **Object pooling:** enemies, projectiles and coins are reused from pools to keep 60 FPS with 100+ objects on screen.
+
+### Repository layout
+
+/index.html, style.css  
+/src/main.js Phaser config, scene list  
+/src/scenes/ Boot, Menu, CharacterSelect, Contract, Game, Hud, Shop, Results  
+/src/systems/ Player, Weapons, Enemies, Waves, Shrines, Hazards, Bosses  
+/src/logic/ economy, shop, contracts, modifiers, scaling, save (pure JS)  
+/src/data/ weapons, items, enemies, waves, contracts, shrines, hazards (.json)  
+/assets/ sprites, audio, fonts (with license list)  
+/tests/ Vitest logic tests  
+/docs/ GDD, test scenarios, evidence
+
+## Team and work split
+
+Every feature has one owner who builds it, one reviewer who checks the pull request, and Yaryk as tester, so each member's contribution is visible in commits, documents and tests.
+
+| Feature                                  | Owner | Reviewer | Specs and balance | Tester |
+|------------------------------------------|-------|----------|-------------------|--------|
+| Project setup, architecture, event bus   | Sasha | Vlad     | -                 | Yaryk  |
+| Hero movement, weapons, combat           | Sasha | Vlad     | Yulia             | Yaryk  |
+| Enemies, spawning, wave timer, scaling   | Sasha | Vlad     | Yulia             | Yaryk  |
+| Warden and Pit Maw bosses                | Sasha | Vlad     | Yulia             | Yaryk  |
+| Arena hazards                            | Sasha | Vlad     | Yulia             | Yaryk  |
+| Power-up shrines                         | Sasha | Vlad     | Yulia             | Yaryk  |
+| Stat modifier system                     | Vlad  | Sasha    | Yulia             | Yaryk  |
+| Money, shop, reroll, lock, rarities      | Vlad  | Sasha    | Yulia             | Yaryk  |
+| Items and weapons data structure         | Vlad  | Sasha    | Yulia             | Yaryk  |
+| Wave contracts                           | Vlad  | Sasha    | Yulia             | Yaryk  |
+| Menus, HUD, shop and contract screens    | Vlad  | Sasha    | Yulia             | Yaryk  |
+| Saving and records                       | Vlad  | Sasha    | -                 | Yaryk  |
+| GDD, feature specs, development plan     | Yulia | Team     | -                 | -      |
+| Balance JSON files                       | Yulia | Sasha    | -                 | Yaryk  |
+| Test scenarios, logic tests, bug reports | Yaryk | Sasha    | -                 | -      |
+
+### What each member delivers
+
+- **Sasha:** commits for the core systems; code review of Vlad's pull requests; architecture notes in the README.
+
+- **Vlad:** commits for shop, economy, UI and saving; code review of Sasha's pull requests; item data format description.
+
+- **Yulia:** this GDD, feature specs as GitHub Issues, the development plan, balance JSON commits.
+
+- **Yaryk:** test scenarios document, automated logic tests in /tests, bug reports in GitHub Issues, test evidence (screenshots, short videos, test run reports).
+
+### Presentation (10 to 20 minutes)
+
+1.  Yulia presents the concept, the GDD and the plan.
+
+2.  Sasha shows the core systems and architecture.
+
+3.  Vlad shows the shop, economy, UI and data format.
+
+4.  Yaryk plays the main test scenarios live and shows the test results.
+
+## Testing plan
+
+Yaryk tests the game in two layers: automated tests for the pure logic modules, and manual test scenarios for gameplay that needs a person playing. Every bug goes to GitHub Issues with steps, expected and actual result, and a screenshot or video.
+
+### Automated logic tests (Vitest)
+
+- Enemy scaling formulas return the expected HP, damage and counts for waves 1, 5 and 14.
+
+- Shop prices rise with the wave; reroll cost rises within one shop and resets in the next.
+
+- Rarity rolls follow the wave's chances (checked over 10,000 seeded rolls).
+
+- Buying fails without enough money or without a free weapon slot; selling returns 50%.
+
+- Locked offers carry over to the next shop.
+
+- Each contract applies its penalty and reward, and is removed after the wave.
+
+- Two offered contracts are always different and never repeat the previous wave's contract.
+
+- Stat modifiers stack correctly; a repeated shrine buff resets its timer instead of stacking.
+
+- Saving and loading a run returns the same money, build, wave and records.
+
+### Manual test scenarios
+
+| ID  | Scenario                                      | Expected result                                               |
+|-----|-----------------------------------------------|---------------------------------------------------------------|
+| T01 | Start a run with each character               | Correct starting weapon and stats; wave 1 begins              |
+| T02 | Survive wave 1 without moving                 | Weapons fire automatically; coins drop; shop opens at 20 s    |
+| T03 | Buy, sell, reroll and lock in the shop        | Money and build update; locked offer appears in the next shop |
+| T04 | Sign each contract once                       | Penalty and reward work as described; HUD shows the contract  |
+| T05 | Decline both contracts                        | Wave runs with no modifiers                                   |
+| T06 | Pick up each shrine type                      | Buff icon and timer appear; effect is visible; ends on time   |
+| T07 | Shoot a barrel near enemies and near the hero | Explosion damages both; nearby barrels chain                  |
+| T08 | Lure enemies into lava and spike traps        | Enemies take damage and can die there                         |
+| T09 | Reach wave 5 and wave 10                      | Warden appears with the right attacks; no contract offered    |
+| T10 | Defeat Pit Maw on wave 15                     | Phases change at 66% and 33% HP; victory screen appears       |
+| T11 | Lose all HP                                   | Results screen shows wave, kills and money; records update    |
+| T12 | Close the tab in the shop and reopen          | The run resumes from the same shop                            |
+| T13 | Play wave 14 with the Horde contract          | Frame rate stays at or near 60 FPS in Chrome                  |
+
+### Evidence
+
+- A test run report per milestone: scenario, date, browser, pass or fail, bug link.
+
+- Screenshots and short screen recordings for every scenario, stored in /docs/evidence.
+
+- Vitest output for each pull request that touches src/logic.
+
+## MVP
+
+The minimum playable game is one character fighting 10 waves with a working shop, at least one of each original feature, and one boss. Everything else is built only after this works end to end.
+
+### MVP features
+
+- Hero movement, 3 weapons with auto-fire, HP and death.
+
+- 3 enemy types with scaling, 10 waves with a timer.
+
+- Coins, a shop with buy, sell and reroll, 10 items.
+
+- 3 shrine types, 4 contracts, explosive barrels and lava pools.
+
+- Warden mini-boss on wave 10 as the end of the MVP run.
+
+- Main menu, HUD, shop screen, results screen.
+
+### MVP requirements
+
+- Runs in current Chrome and Firefox at 1280×720 or larger, at about 60 FPS.
+
+- Loads in under 5 seconds on a normal connection.
+
+- No crash or soft-lock in a full 10-wave run.
+
+- All balance numbers are read from JSON files.
+
+### After the MVP, in order of priority
+
+1.  All 15 waves, Pit Maw final boss, all enemy types.
+
+2.  Full shrine, contract and hazard lists, spike traps.
+
+3.  Three characters, the lock button, saving and records.
+
+4.  Sound and music, effects polish.
+
+5.  Weapon merging (stretch goal).
+
+## Risk analysis
+
+The biggest risk is time: about four and a half weeks for four students alongside other courses. The plan answers it by building the MVP first and cutting from the priority list above if needed.
+
+| Risk                                   | Impact                          | Plan                                                                                               |
+|----------------------------------------|---------------------------------|----------------------------------------------------------------------------------------------------|
+| Not enough time                        | Unfinished features             | MVP first; cut items from the end of the post-MVP list; content freeze on Dec 8                    |
+| Power outages and air raid alerts      | Lost work days, missed meetings | Commit and push often; the game runs offline on a local server; async work through Issues and chat |
+| A team member is unavailable           | Their feature stalls            | Every feature has a reviewer who knows the code and can take over                                  |
+| Merge conflicts between Sasha and Vlad | Broken builds, lost time        | Separate folders per system, small pull requests, event bus instead of direct calls                |
+| Low performance with many enemies      | Lag on later waves              | Object pooling, cap of 150 active enemies, test T13 every week                                     |
+| Bad balance (too easy or too hard)     | Boring or frustrating runs      | Numbers in JSON; weekly playtest; Yulia tunes after each test report                               |
+| Phaser learning curve                  | Slow start                      | Start from official examples; Sasha sets up the base scenes first                                  |
+| Asset license problems                 | Assets cannot be used           | Only CC0 or free-to-use packs; license list in /assets                                             |
+
+## Target dates
+
+Development runs from Nov 10 to Dec 11, 2026: the MVP is playable by Dec 4, content is frozen on Dec 8, and the last days go to testing and the presentation.
+
+*(diagram omitted: development plan · 6 phases, 3 milestones, see the .docx)*
+
+development plan · 6 phases, 3 milestones
+
+The presentation slot must be booked in the course's sign-up file by Tuesday, Dec 8, for a Wednesday or Thursday slot that week.
+
+| Phase                     | Main results                                                                                 | Owners                   |
+|---------------------------|----------------------------------------------------------------------------------------------|--------------------------|
+| Concept and setup         | Genre and features chosen, GDD draft, GitHub repo, Phaser project skeleton, JSON data format | Yulia, Sasha, Vlad       |
+| Core gameplay             | Hero movement, auto-fire weapons, 3 enemy types, wave timer, scaling                         | Sasha, Yulia             |
+| Shop and systems          | Money, shop, items, stat modifiers, HUD, shrines, contracts                                  | Vlad, Sasha, Yulia       |
+| Hazards, bosses, saving   | Barrels, lava, spikes, Warden, Pit Maw, saving, first logic tests                            | Sasha, Vlad, Yaryk       |
+| Polish and bug fixes      | Balance pass, sound, effects, all bugs from test reports                                     | Whole team               |
+| Final tests, presentation | Full test run with evidence, final GDD, presentation rehearsal                               | Yaryk, Yulia, whole team |
+
+## References
+
+- [Vampire Survivors](https://store.steampowered.com/app/1794680/Vampire_Survivors/) - main genre reference: the game that made the survivors-like genre popular.
+
+- [Phaser](https://phaser.io/) - game framework and its documentation and examples.
+
+- [Kenney assets](https://kenney.nl/assets) and [itch.io free game assets](https://itch.io/game-assets/free) - free sprites and sounds.
+
+- Jesse Schell, *The Art of Game Design* - design reference recommended in the course.
+
+- [GDD template](https://docs.google.com/document/d/130ayjUOcCROllGHzfXQ1EqYsG3sUaNU1QBVz25lJgYM/edit) - structure of this document, from the course materials.
