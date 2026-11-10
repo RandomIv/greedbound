@@ -1,7 +1,9 @@
 // Every sprite sheet that tools/build-sprites.ts turns into a PNG.
 import type { SheetDef } from './lib.ts';
 import { HERO } from './hero.ts';
+import { CRAWLER } from './crawler.ts';
 
 export const SHEETS: SheetDef[] = [
   HERO,
+  CRAWLER,
 ];
