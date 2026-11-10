@@ -8,5 +8,10 @@
     "frameW": 32,
     "frameH": 32,
     "frames": 4
+  },
+  "bat": {
+    "frameW": 32,
+    "frameH": 32,
+    "frames": 4
   }
 }
