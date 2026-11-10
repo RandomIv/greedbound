@@ -1,42 +1,42 @@
-# Game Design Document - Working Title TBD
+# Game Design Document - Greedbound
 
-Nov 8, 2026 · @Yulia
+Dec 13, 2026 · @Yulia · describes the final version of the game
 
 ## Game overview
 
-The game is a top-down browser arena shooter in the survivors-like genre: a short wave-survival roguelite built around positioning and shop decisions. The hero attacks automatically, the player moves and dodges, and between waves the player spends looted money in a shop. A run lasts 15 waves and ends with a final boss.
+Greedbound is a top-down browser arena shooter in the survivors-like genre: a short wave-survival roguelite built around positioning and shop decisions. The hero attacks automatically, the player moves and dodges, and between waves the player spends coins in the guide's shop. A run is 15 waves on three layers of an underground pit, and each layer ends with a guardian fight.
 
 Three systems set it apart from other games in the genre:
 
-- **Power-up shrines** appear mid-wave and grant short, strong buffs, pulling the player out of safe spots.
+- **Wave contracts:** before a wave the player can sign a deal that makes the wave harder and pays a reward.
 
-- **Wave contracts** let the player pick a risk-and-reward modifier before each wave.
+- **Power-up shrines** appear mid-wave and give short, strong buffs, pulling the player out of safe spots.
 
-- **Arena hazards** (explosive barrels, lava pools, spike traps) hurt enemies and the player alike, so the map itself becomes a weapon.
+- **Layer hazards** (powder barrels, spike traps, lava pools) hurt enemies and the hero alike, so the floor itself becomes a weapon.
 
 ### Game information
 
-| Item            | Details                                                                                                                             |
-|-----------------|-------------------------------------------------------------------------------------------------------------------------------------|
-| Title           | Working title, to be chosen by the team                                                                                             |
-| Genre           | Top-down arena shooter, wave-survival roguelite (survivors-like)                                                                    |
-| Platform        | Desktop web browser (Chrome, Firefox, Edge), keyboard and mouse                                                                     |
-| Technology      | HTML, CSS, JavaScript (ES modules), Phaser framework                                                                                |
-| Players         | Single-player                                                                                                                       |
-| Run length      | About 15 to 20 minutes (15 waves plus shop visits)                                                                                  |
-| Target audience | 12+; fans of survivors-like and roguelite games such as Vampire Survivors, and of short replayable runs; cartoon violence, no blood |
-| Art style       | 2D pixel art from free asset packs                                                                                                  |
-| Monetization    | None: free educational project                                                                                                      |
-| Course          | Fundamentals of Computer Game Development, 2026                                                                                     |
+| Item            | Details                                                                                               |
+|-----------------|-------------------------------------------------------------------------------------------------------|
+| Title           | Greedbound                                                                                            |
+| Genre           | Top-down arena shooter, wave-survival roguelite (survivors-like)                                      |
+| Platform        | Desktop web browser (Chrome, Firefox, Edge), keyboard and mouse                                       |
+| Technology      | TypeScript, Phaser 3, Vite                                                                            |
+| Players         | Single-player                                                                                         |
+| Run length      | About 15 to 20 minutes (15 waves plus shop visits)                                                    |
+| Target audience | 12+; fans of survivors-like and roguelite games and of short replayable runs; cartoon violence, no blood |
+| Art style       | 2D pixel art drawn in code; sound and music synthesized in code; no third-party assets                |
+| Monetization    | None: free educational project                                                                        |
+| Course          | Fundamentals of Computer Game Development, 2026                                                       |
 
 ### Team
 
-| Member | Role                           | Main area                                              |
-|--------|--------------------------------|--------------------------------------------------------|
-| Sasha  | Core developer, tech lead      | Hero, enemies, combat, waves, bosses, architecture     |
-| Vlad   | Systems and UI developer       | Shop, economy, items, UI, saving                       |
-| Yulia  | Game designer, project manager | GDD, development plan, balance data                    |
-| Yaryk  | QA engineer                    | Test scenarios, automated tests, bug reports, evidence |
+| Member | Role                           | Main area                                                                       |
+|--------|--------------------------------|---------------------------------------------------------------------------------|
+| Sasha  | Core developer, tech lead      | Hero, weapons, enemies, waves, guardians, hazards, architecture, sprites, story |
+| Vlad   | Systems and UI developer       | Stat modifiers, shop, items, contracts, shrines, UI, saving, sound, lighting    |
+| Yulia  | Game designer, project manager | GDD, development plan, balance data                                             |
+| Yaryk  | QA engineer                    | Test scenarios, automated tests, bug reports, evidence                          |
 
 The detailed split by feature is in the Team and work split section.
 
