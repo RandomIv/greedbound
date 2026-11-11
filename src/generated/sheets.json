@@ -24,6 +24,31 @@
     "frameH": 16,
     "frames": 4
   },
+  "floor-dirt": {
+    "frameW": 16,
+    "frameH": 16,
+    "frames": 4
+  },
+  "floor-cave": {
+    "frameW": 16,
+    "frameH": 16,
+    "frames": 4
+  },
+  "deco-dirt": {
+    "frameW": 16,
+    "frameH": 16,
+    "frames": 5
+  },
+  "deco-cave": {
+    "frameW": 16,
+    "frameH": 16,
+    "frames": 5
+  },
+  "deco-volcano": {
+    "frameW": 16,
+    "frameH": 16,
+    "frames": 3
+  },
   "coin": {
     "frameW": 8,
     "frameH": 8,
