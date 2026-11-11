@@ -5,7 +5,7 @@ import { CRAWLER } from './crawler.ts';
 import { BAT } from './bat.ts';
 import { SPITTER } from './spitter.ts';
 import { ACID, BULLET, COIN, FLASH, FLOOR, PUFF, SHADOW } from './props.ts';
-import { DECO_CAVE_SHEET, DECO_DIRT_SHEET, DECO_VOLCANO_SHEET, FLOOR_CAVE, FLOOR_DIRT } from './areas.ts';
+import { CARVINGS_SHEET, DECO_CAVE_SHEET, DECO_DIRT_SHEET, DECO_VOLCANO_SHEET, FLOOR_CAVE, FLOOR_DIRT, SEAL } from './areas.ts';
 
 export const SHEETS: SheetDef[] = [
   HERO,
@@ -18,6 +18,8 @@ export const SHEETS: SheetDef[] = [
   DECO_DIRT_SHEET,
   DECO_CAVE_SHEET,
   DECO_VOLCANO_SHEET,
+  CARVINGS_SHEET,
+  SEAL,
   COIN,
   BULLET,
   ACID,
