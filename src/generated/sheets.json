@@ -69,6 +69,11 @@
     "frameH": 32,
     "frames": 6
   },
+  "spikes": {
+    "frameW": 16,
+    "frameH": 16,
+    "frames": 4
+  },
   "coin": {
     "frameW": 8,
     "frameH": 8,
