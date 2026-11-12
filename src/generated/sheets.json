@@ -59,6 +59,16 @@
     "frameH": 64,
     "frames": 4
   },
+  "barrel": {
+    "frameW": 16,
+    "frameH": 16,
+    "frames": 3
+  },
+  "explosion": {
+    "frameW": 32,
+    "frameH": 32,
+    "frames": 6
+  },
   "coin": {
     "frameW": 8,
     "frameH": 8,
