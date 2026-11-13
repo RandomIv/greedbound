@@ -42,45 +42,52 @@ The detailed split by feature is in the Team and work split section.
 
 ## Gameplay loop
 
-The player wins by surviving 15 waves and defeating the final boss; the run ends at 0 HP. Each wave is a timed fight, and each shop visit turns looted money into a stronger build for the next, harder wave.
+The player wins by clearing all 15 waves and killing the last guardian; the run ends at 0 HP. Each wave is a timed fight, and each shop visit turns coins into a stronger build for the next, harder wave. Every fifth wave is a guardian fight with no timer; killing the guardian drops the hero to the next layer.
 
 ### Objectives
 
-- **Short term:** survive the wave timer, collect money, use shrines and hazards to your advantage.
+- **Short term:** survive the wave timer, collect coins, use shrines and hazards to your advantage.
 
-- **Mid term:** build a strong combination of weapons and items in the shop, and choose contracts you can handle.
+- **Mid term:** build a strong set of weapons and items in the shop, and sign contracts you can handle.
 
-- **Long term:** beat the bosses on waves 5, 10 and 15, and set a new best result.
+- **Long term:** beat the three guardians on waves 5, 10 and 15, and set a new best wave.
 
 ### Story
 
-The Pit is an ancient arena under a ruined city. Its keeper, the Broker, hires fighters to clear the monsters that crawl out of the Pit each night. Before every wave, the Broker offers contracts: harder fights for better pay. The old gods of the Pit left shrines that still flicker to life in battle. Survive 15 nights, face the creature at the bottom, and the Pit is sealed.
+Every tavern tells of the Pit under a ruined city, and of a treasure at its bottom that no one has carried out. The three fighters come for it. At the edge of the Pit a hooded guide with a lantern and a ledger is waiting. He says he came for the treasure once, gave up, and now sells what the others left behind. He goes down with the hero and runs the shop between waves.
 
-The story is told through short text lines from the Broker in the shop and contract screens. No cutscenes are planned.
+Each layer is guarded by a construct built by an ancient people: the Sentinel in the dirt, the Warden in the caves, the Pit Maw in the volcano. Their last words are the only honest voices in the Pit:
+
+- **Sentinel:** "Turn... back. The seal... must hold."
+- **Warden:** "You were warned. The one beside you... is not your friend."
+- **Pit Maw:** "A thousand years I held it shut... and you opened it... for coins."
+
+**The twist:** there is no treasure. The guardians were keeping a seal shut over a being imprisoned at the bottom, and every guardian the hero kills weakens it. The guide is the being's servant; he has led fighters down before, and the things in his shop are theirs. When the last guardian falls the seal breaks, and the hero's greed ends the world.
+
+The story is told through:
+
+- intro and outro pages (with a line for each hero);
+- 30 guide lines in the shop, 10 per layer, that slide from salesman to far too eager;
+- a guide line before each guardian, where he lies about what it is, and one after each fall;
+- the guardians' last words in the fight;
+- the art: seal carvings that get clearer with depth, the seal itself in the volcano, and the guide's sprite, which turns more sinister on each layer.
+
+All story text is in src/data/story.json.
 
 ### Gameplay flow
 
-1.  The player opens the game page and presses Play in the main menu.
+1. The player opens the game page and presses Play (or Continue, if a run is saved) in the main menu.
 
-2.  The player chooses one of three characters, each with a starting weapon and stat bonus.
+2. The player picks one of three heroes; each has his own starting weapon and stat bonus. The intro pages follow.
 
-3.  Before each wave from wave 2 on, the Broker offers two contracts; the player picks one or declines.
+3. The run starts on the first layer. Each wave:
+   - **Shop** (before every wave except wave 1): buy, sell, reroll or lock offers.
+   - **Contract** (before regular waves from wave 2, never before a guardian): sign one of two offers or decline.
+   - **Fight:** enemies appear at red crosses, the hero fires on his own, the player moves, grabs shrines and lures enemies into hazards. When the timer ends, enemies vanish and the coins left on the floor fly to the hero.
 
-4.  The wave starts. Enemies spawn at marked points; the hero fires automatically while the player moves, grabs shrines and lures enemies into hazards.
+4. On waves 5 and 10 the guardian falls, the floor gives way and the hero lands on the next layer. On wave 15 the seal breaks and the outro plays.
 
-5.  When the timer ends, enemies vanish and the remaining coins are collected automatically.
-
-6.  In the shop, the player buys, sells, rerolls or locks offers, then starts the next wave.
-
-7.  Waves 5 and 10 end with a mini-boss, and wave 15 is the final boss fight.
-
-8.  Win or lose, a results screen shows the wave reached, kills, money earned and contracts completed.
-
-*(diagram omitted: core loop · contract, wave, shop, see the .docx)*
-
-core loop · contract, wave, shop
-
-Contract, wave and shop repeat up to 15 times; on boss waves the shop leads straight into the wave.
+5. Win or lose, a results screen shows the wave reached, kills, coins earned and contracts completed, and updates the records.
 
 ## Core mechanics
 
