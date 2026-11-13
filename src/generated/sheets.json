@@ -29,6 +29,11 @@
     "frameH": 32,
     "frames": 5
   },
+  "boss-sentinel": {
+    "frameW": 64,
+    "frameH": 64,
+    "frames": 4
+  },
   "floor-volcano": {
     "frameW": 16,
     "frameH": 16,
