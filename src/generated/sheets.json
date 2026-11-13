@@ -24,6 +24,11 @@
     "frameH": 32,
     "frames": 6
   },
+  "splitter": {
+    "frameW": 32,
+    "frameH": 32,
+    "frames": 5
+  },
   "floor-volcano": {
     "frameW": 16,
     "frameH": 16,
