@@ -54,6 +54,11 @@
     "frameH": 64,
     "frames": 4
   },
+  "guide": {
+    "frameW": 32,
+    "frameH": 32,
+    "frames": 6
+  },
   "floor-volcano": {
     "frameW": 16,
     "frameH": 16,
