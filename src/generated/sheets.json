@@ -124,7 +124,22 @@
     "frameH": 8,
     "frames": 2
   },
+  "pellet": {
+    "frameW": 8,
+    "frameH": 8,
+    "frames": 2
+  },
+  "round": {
+    "frameW": 8,
+    "frameH": 8,
+    "frames": 2
+  },
   "acid": {
+    "frameW": 8,
+    "frameH": 8,
+    "frames": 2
+  },
+  "rune": {
     "frameW": 8,
     "frameH": 8,
     "frames": 2
