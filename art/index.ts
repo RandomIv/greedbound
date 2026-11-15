@@ -10,11 +10,12 @@ import { BARREL, EXPLOSION, LAVA, SPIKES } from './hazards.ts';
 import { BRUTE } from './brute.ts';
 import { SPLITTER } from './splitter.ts';
 import { PIT_MAW, SENTINEL, WARDEN } from './bosses.ts';
-import { BRAWLER } from './heroes.ts';
+import { BRAWLER, SHARPSHOOTER } from './heroes.ts';
 
 export const SHEETS: SheetDef[] = [
   HERO,
   BRAWLER,
+  SHARPSHOOTER,
   CRAWLER,
   BAT,
   SPITTER,
