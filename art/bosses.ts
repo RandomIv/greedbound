@@ -1,6 +1,6 @@
 import { ball, blank, dots, toGrid } from './lib.ts';
 import type { Grid, SheetDef } from './lib.ts';
-import { line, put, rect, ring } from './kit.ts';
+import { disc, line, put, rect, remap, ring } from './kit.ts';
 import type { Cells } from './kit.ts';
 
 // The three guardians, 64x64, front-facing (they stand their ground instead of chasing).
@@ -176,3 +176,86 @@ function warden(f: number): Grid {
 }
 
 export const WARDEN: SheetDef = { name: 'boss-warden', frameW: 64, frameH: 64, frames: [0, 1, 2, 3].map(warden) };
+
+// ---------- Pit Maw ----------
+
+function maw(f: number): Grid {
+  const c = blank(64, 64);
+  // the hole it rises from
+  disc(c, 32, 56, 22, 6.5, ':');
+  ring(c, 32, 56, 22, 6.5, 1, '+');
+  disc(c, 32, 56.5, 18, 4.5, 'ο');
+  disc(c, 32, 57, 12, 2.6, '~');
+  disc(c, 32, 57, 6, 1.4, '^');
+  // rubble around the rim
+  dots(c, [[9, 53, '='], [10, 52, '+'], [54, 54, '='], [55, 53, '+'], [12, 60, '-'], [50, 60, '-'], [20, 51, '*'], [44, 50, '*']]);
+
+  if (f === 0) {
+    // just breaking through: the tip of the head and glowing cracks
+    ball(c, 32, 52, 9, 5, HIDE, -0.05);
+    line(c, 26, 50, 38, 50, '~', false, HIDE);
+    for (const [x0, x1] of [[8, 18], [46, 58]]) line(c, x0, 58, x1, 55, '^');
+    return toGrid(c);
+  }
+
+  const top = f === 1 ? 22 : 10; // how far it has risen
+  const roar = f === 3;
+  // body: segments from the hole up to the head, glowing between them
+  for (let y = 54; y >= top + 16; y -= 5) {
+    const w = 10 + (54 - y) * 0.04;
+    ball(c, 32 + Math.sin(y * 0.15) * 1.5, y, w, 3.6, HIDE, -0.05);
+    line(c, 32 - w + 2, y + 3, 32 + w - 2, y + 3, '~', false, HIDE);
+  }
+  // rune collar: an ancient stone ring locked around its neck
+  const cy = top + 16;
+  disc(c, 32, cy, 15, 5, ';');
+  ring(c, 32, cy, 15, 5, 1, '=');
+  line(c, 18, cy - 2, 46, cy - 2, '+', false, ';');
+  for (let x = 20; x <= 44; x += 4) dots(c, [[x, cy, ')'], [x, cy + 1, '(']]);
+  dots(c, [[32, cy, '!'], [17, cy, 'n'], [47, cy, 'n'], [16, cy + 1, 'm'], [48, cy + 1, 'm']]);
+  // broken chain links hanging off the collar
+  for (const x of [17, 47]) for (let k = 1; k <= 4; k++) put(c, x + (k % 2), cy + 1 + k, k % 2 ? 'n' : 'm');
+
+  // head: a huge round mouth facing you
+  ball(c, 32, top + 4, 15, 12, HIDE, 0.02);
+  const mr = roar ? 9 : 6;
+  disc(c, 32, top + 6, mr, mr * 0.8, 'x');
+  disc(c, 32, top + 6, mr - 2, (mr - 2) * 0.8, 'ο');
+  disc(c, 32, top + 7, mr - 4, Math.max(1, (mr - 4) * 0.7), '~');
+  if (roar) disc(c, 32, top + 7, 2, 1.2, '@');
+  // rings of teeth
+  for (let i = 0; i < 14; i++) {
+    const a = (i / 14) * Math.PI * 2;
+    const x = 32 + Math.cos(a) * (mr - 0.5);
+    const y = top + 6 + Math.sin(a) * (mr - 0.5) * 0.8;
+    put(c, Math.round(x), Math.round(y), i % 2 ? 'w' : 'θ');
+  }
+  if (roar) {
+    for (let i = 0; i < 10; i++) {
+      const a = (i / 10) * Math.PI * 2 + 0.3;
+      put(c, Math.round(32 + Math.cos(a) * 5), Math.round(top + 6 + Math.sin(a) * 4), 'θ');
+    }
+  }
+  // eyes: clusters above the mouth
+  for (const [x, y] of [[22, top - 2], [26, top - 5], [38, top - 5], [42, top - 2], [32, top - 6]] as Array<[number, number]>) {
+    dots(c, [[x, y, 'E'], [x + 1, y, roar ? 'F' : 'E'], [x, y + 1, 'x']]);
+  }
+  // magma cracks across the hide
+  line(c, 19, top + 8, 23, top + 13, '~', false, HIDE);
+  line(c, 45, top + 8, 41, top + 13, '~', false, HIDE);
+  line(c, 24, top - 6, 21, top - 3, '^', false, HIDE);
+  // spines on the crown
+  for (const x of [24, 30, 36, 41]) dots(c, [[x, top - 8, 'σ'], [x, top - 9, 'τ'], [x - 1, top - 10, 'w']]);
+  remap(c, (x) => x > 40, { τ: 'σ', σ: 'ρ' });
+
+  if (roar) {
+    // shock rings
+    for (const [x0, y0, x1, y1] of [[4, 8, 8, 12], [60, 8, 56, 12], [3, 20, 7, 21], [61, 20, 57, 21]] as Array<[number, number, number, number]>) {
+      line(c, x0, y0, x1, y1, '^');
+    }
+  }
+  return toGrid(c);
+}
+
+export const PIT_MAW: SheetDef = { name: 'boss-maw', frameW: 64, frameH: 64, frames: [0, 1, 2, 3].map(maw) };
+

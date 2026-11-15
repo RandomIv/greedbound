@@ -9,7 +9,7 @@ import { CARVINGS_SHEET, DECO_CAVE_SHEET, DECO_DIRT_SHEET, DECO_VOLCANO_SHEET, F
 import { BARREL, EXPLOSION, LAVA, SPIKES } from './hazards.ts';
 import { BRUTE } from './brute.ts';
 import { SPLITTER } from './splitter.ts';
-import { SENTINEL, WARDEN } from './bosses.ts';
+import { PIT_MAW, SENTINEL, WARDEN } from './bosses.ts';
 
 export const SHEETS: SheetDef[] = [
   HERO,
@@ -20,6 +20,7 @@ export const SHEETS: SheetDef[] = [
   SPLITTER,
   SENTINEL,
   WARDEN,
+  PIT_MAW,
   FLOOR,
   FLOOR_DIRT,
   FLOOR_CAVE,
