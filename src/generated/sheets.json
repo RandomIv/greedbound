@@ -163,5 +163,15 @@
     "frameW": 8,
     "frameH": 8,
     "frames": 2
+  },
+  "shrines": {
+    "frameW": 32,
+    "frameH": 32,
+    "frames": 6
+  },
+  "buffs": {
+    "frameW": 16,
+    "frameH": 16,
+    "frames": 3
   }
 }

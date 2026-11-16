@@ -12,6 +12,7 @@ import { SPLITTER } from './splitter.ts';
 import { PIT_MAW, SENTINEL, WARDEN } from './bosses.ts';
 import { BRAWLER, SHARPSHOOTER } from './heroes.ts';
 import { GUIDE } from './guide.ts';
+import { BUFF_ICONS, SHRINES } from './shrines.ts';
 
 export const SHEETS: SheetDef[] = [
   HERO,
@@ -47,4 +48,6 @@ export const SHEETS: SheetDef[] = [
   SHADOW,
   PUFF,
   FLASH,
+  SHRINES,
+  BUFF_ICONS,
 ];
