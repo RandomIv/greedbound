@@ -120,3 +120,63 @@ export const BUFF_ICONS: SheetDef = {
   outline: false,
   frames: TYPES.map((_, i) => icon(i)),
 };
+
+// ---------- loot chest ----------
+
+const WOOD = 'lLk';
+
+function chest(frame: number): Grid {
+  const c = blank(32, 32);
+  const tilt = frame === 1 ? 1 : 0; // shaking: shifted a pixel
+  const x0 = 8 + tilt;
+
+  // body
+  ball(c, 16 + tilt, 24, 8.5, 5.5, WOOD, -0.05);
+  rect(c, x0, 21, x0 + 15, 28, 'L');
+  line(c, x0, 21, x0, 28, 'l');
+  line(c, x0 + 15, 21, x0 + 15, 28, 'l');
+  for (let x = x0 + 1; x < x0 + 15; x++) if (x % 3 === 0) line(c, x, 22, x, 27, 'l');
+  line(c, x0, 28, x0 + 15, 28, 'a');
+  // iron bands and gold corners
+  for (const bx of [x0 + 3, x0 + 12]) line(c, bx, 21, bx, 28, 'm');
+  dots(c, [[x0, 21, '6'], [x0 + 15, 21, '6'], [x0, 28, '$'], [x0 + 15, 28, '$']]);
+
+  if (frame <= 1) {
+    // closed lid: a rounded top
+    ball(c, 16 + tilt, 19, 8.4, 4, WOOD, 0.05);
+    for (let x = x0; x <= x0 + 15; x++) put(c, x, 20, 'l');
+    for (const bx of [x0 + 3, x0 + 12]) line(c, bx, 15, bx, 20, 'n');
+    // lock
+    rect(c, x0 + 7, 19, x0 + 8, 22, '6');
+    dots(c, [[x0 + 7, 19, '7'], [x0 + 8, 21, '$'], [x0 + 7, 21, '1']]);
+    if (frame === 1) {
+      // rattling: a glint from the gap and little dust marks
+      line(c, x0 + 2, 20, x0 + 13, 20, '7');
+      dots(c, [[x0 - 2, 26, '='], [x0 + 17, 25, '='], [x0 - 1, 28, '+']]);
+    }
+  } else {
+    // lid swung back, inside glowing with gold
+    rect(c, x0 + 1, 19, x0 + 14, 21, 'h');
+    dots(c, [[x0 + 3, 20, '7'], [x0 + 5, 20, '@'], [x0 + 6, 19, '7'], [x0 + 9, 20, '6'], [x0 + 10, 19, '7'], [x0 + 12, 20, '@']]);
+    // half open: the lid tilted up; fully open: swung back, only its edge shows
+    const lidTop = frame === 2 ? 14 : 16;
+    const lidH = frame === 2 ? 4 : 2;
+    rect(c, x0 + 1, lidTop, x0 + 14, lidTop + lidH, 'L');
+    line(c, x0 + 1, lidTop, x0 + 14, lidTop, 'k');
+    line(c, x0 + 1, lidTop + lidH, x0 + 14, lidTop + lidH, 'l');
+    for (const bx of [x0 + 3, x0 + 12]) line(c, bx, lidTop, bx, lidTop + lidH, 'n');
+    if (frame === 3) {
+      // light pouring out, coins jumping
+      for (const [x, y] of [[x0 + 4, 9], [x0 + 7, 7], [x0 + 11, 8], [x0 + 8, 4], [x0 + 3, 5], [x0 + 13, 4]] as Array<[number, number]>) {
+        put(c, x, y, '@');
+      }
+      line(c, x0 + 5, 15, x0 + 4, 11, '7');
+      line(c, x0 + 8, 15, x0 + 8, 9, '@');
+      line(c, x0 + 11, 15, x0 + 12, 11, '7');
+      dots(c, [[x0 + 2, 10, '6'], [x0 + 2, 11, '7'], [x0 + 14, 7, '6'], [x0 + 14, 8, '7']]);
+    }
+  }
+  return toGrid(c);
+}
+
+export const CHEST: SheetDef = { name: 'chest', frameW: 32, frameH: 32, frames: [0, 1, 2, 3].map(chest) };

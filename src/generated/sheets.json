@@ -173,5 +173,10 @@
     "frameW": 16,
     "frameH": 16,
     "frames": 3
+  },
+  "chest": {
+    "frameW": 32,
+    "frameH": 32,
+    "frames": 4
   }
 }
