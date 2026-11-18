@@ -1,0 +1,5 @@
+[
+  { "name": "The Dirt", "floor": "floor-dirt", "floorWeights": [0.62, 0.82, 0.92], "deco": "deco-dirt", "decoFrames": 5, "flatDeco": [4], "carving": 0, "guardian": "sentinel", "hazard": "barrels", "seal": false },
+  { "name": "The Caves", "floor": "floor-cave", "floorWeights": [0.82, 0.86, 0.94], "deco": "deco-cave", "decoFrames": 5, "flatDeco": [3, 4], "carving": 1, "guardian": "warden", "hazard": "spikes", "seal": false },
+  { "name": "The Volcano", "floor": "floor-volcano", "floorWeights": [0.6, 0.88, 0.985], "deco": "deco-volcano", "decoFrames": 3, "flatDeco": [2], "carving": 2, "guardian": "maw", "hazard": "lava", "seal": true }
+]

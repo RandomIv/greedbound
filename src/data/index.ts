@@ -4,8 +4,10 @@
 import heroesJson from './heroes.json';
 import weaponsJson from './weapons.json';
 import enemiesJson from './enemies.json';
+import layersJson from './layers.json';
+import hazardsJson from './hazards.json';
 import runJson from './run.json';
-import type { EnemyDef, EnemyKind, HeroDef, HeroKey, Stats, WeaponDef, WeaponKey } from '../types.ts';
+import type { EnemyDef, EnemyKind, HeroDef, HeroKey, LayerDef, Stats, WeaponDef, WeaponKey } from '../types.ts';
 
 type HeroEntry = Omit<HeroDef, 'stats'> & { stats: Partial<Stats> };
 
@@ -18,6 +20,8 @@ export const HEROES: HeroDef[] = (heroesJson.heroes as unknown as HeroEntry[]).m
 
 export const WEAPONS: Record<WeaponKey, WeaponDef> = weaponsJson;
 export const ENEMIES = enemiesJson as unknown as Record<EnemyKind, EnemyDef>;
+export const LAYERS = layersJson as unknown as LayerDef[];
+export const HAZARDS = hazardsJson;
 export const RUN = runJson;
 
 export function heroDef(key: HeroKey): HeroDef {

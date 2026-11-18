@@ -1,0 +1,17 @@
+{
+  "barrels": {
+    "radius": 57, "heroDamage": 15, "enemyDamage": 40,
+    "hitsToExplode": 2, "fuseMs": 1600, "chainDelayMs": 150,
+    "minGap": 40, "heroGap": 70
+  },
+  "spikes": {
+    "damage": 12, "groups": 8,
+    "downMs": 3000, "warnMs": 400, "upMs": 1000,
+    "firstDelayMs": 1500, "staggerMs": 450
+  },
+  "lava": {
+    "damagePerTick": 5, "tickMs": 500, "rx": 22, "ry": 15,
+    "warningMs": 1500, "burnMs": 8000,
+    "firstOpenMs": 3000, "openEveryMs": 5000, "nearHeroChance": 0.6
+  }
+}
