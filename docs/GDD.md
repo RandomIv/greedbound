@@ -91,61 +91,94 @@ All story text is in src/data/story.json.
 
 ## Core mechanics
 
-The player only controls movement; weapons aim and fire on their own, so skill means positioning, dodging and choosing what to buy. All numbers below are starting values that Yulia tunes in the balance JSON files.
+The player only controls movement; weapons aim and fire on their own, so skill means positioning, dodging and choosing what to buy. All numbers below are in the JSON files in src/data/. Distances are world pixels: the camera zoom is 3, so one world pixel is 3 screen pixels.
 
 ### Controls (PC, keyboard and mouse)
 
-| Key              | Action          | Key         | Action                        |
-|------------------|-----------------|-------------|-------------------------------|
-| W A S D / arrows | Move            | Mouse click | Menus, shop, contracts        |
-| Esc / P          | Pause           | 1 / 2 / 3   | Pick contract 1, 2 or decline |
-| R (shop)         | Reroll offers   | L (shop)    | Lock hovered offer            |
-| Enter            | Start next wave | M           | Mute sound                    |
+| Key              | Action                            | Key         | Action                        |
+|------------------|-----------------------------------|-------------|-------------------------------|
+| W A S D / arrows | Move                              | Mouse click | Menus, shop, contracts        |
+| Esc / P          | Pause                             | 1 / 2 / 3   | Sign contract 1, 2 or decline |
+| R (shop)         | Reroll offers                     | L (shop)    | Lock hovered offer            |
+| Enter            | Start / next                      | M           | Mute sound                    |
+| A / D (select)   | Choose a hero                     | G (menu)    | Sprite gallery                |
 
-Shrines are activated by walking over them. Mobile and gamepad are not supported in this version.
+Shrines and chests are picked up by walking over them. Mobile and gamepad are not supported.
 
 ### Combat
 
-- The hero carries up to 6 weapons. Each weapon targets the nearest enemy in its range and fires on its own cooldown.
+- The hero starts with one weapon and can carry up to 3, including copies of the same weapon. Each weapon picks a target in its range and fires on its own cooldown: a guardian within 140 px comes first, otherwise the nearest enemy.
 
-- Weapon stats: damage, cooldown, range, projectile speed, pierce (enemies hit per shot).
+- Weapon stats: damage, cooldown, range, projectile speed, pierce (enemies hit per shot), pellets, spread, knockback.
 
-- Hero stats: max HP, HP regeneration, armor (flat damage reduction), move speed, damage %, attack speed %, crit chance, range, pickup radius, luck (better shop rarities).
+- Hero stats: max HP, HP regeneration, armor (flat damage reduction), move speed, damage %, attack speed %, crit chance (a crit does double damage), range %, pickup radius, extra projectiles, extra pierce, burn chance, luck (better shop rarities), greed (chance that a coin counts twice), heal on kill.
 
-- After taking a hit, the hero is invulnerable for 0.5 s and flashes.
+- After taking a hit the hero is invulnerable for 0.5 s and flashes.
 
-### Characters
+- Burning enemies take 3 damage per second for 3 s.
 
-| Character    | Starting weapon | Bonus                 | Drawback        |
-|--------------|-----------------|-----------------------|-----------------|
-| Mercenary    | Pistol          | +5% to all damage     | None (balanced) |
-| Brawler      | Shotgun         | +5 max HP, +2 armor   | −20% range      |
-| Sharpshooter | Rifle           | +25% range, +10% crit | −3 max HP       |
+### Heroes
+
+Base stats for all heroes: 30 max HP, 0 armor, speed 85, pickup radius 48.
+
+| Hero         | Weapon  | Bonus                 | Drawback        |
+|--------------|---------|-----------------------|-----------------|
+| Mercenary    | Pistol  | +5% to all damage     | None (balanced) |
+| Brawler      | Shotgun | +5 max HP, +2 armor   | −20% range      |
+| Sharpshooter | Rifle   | +25% range, +10% crit | −3 max HP       |
+
+### Weapons
+
+| Weapon  | Damage        | Cooldown | Range  | Special                             | Shop price |
+|---------|---------------|----------|--------|-------------------------------------|------------|
+| Pistol  | 8             | 0.48 s   | 190 px | None                                | 15         |
+| Shotgun | 4 × 5 pellets | 0.72 s   | 105 px | Wide spread, strong knockback       | 30         |
+| Rifle   | 20            | 0.84 s   | 310 px | Pierces 3 enemies, fast round       | 35         |
+
+The weapons grow through shop items instead of tiers: extra bullets, extra pierce, fire, attack speed (see Shop).
 
 ### Enemies
 
-| Enemy            | Behavior                                             | First wave | Coins dropped |
-|------------------|------------------------------------------------------|------------|---------------|
-| Crawler          | Walks straight at the hero                           | 1          | 1             |
-| Bat              | Fast, low HP, moves in zigzags                       | 3          | 1             |
-| Spitter          | Keeps distance, fires slow projectiles               | 5          | 2             |
-| Brute            | Slow, high HP, charges in a line after a 1 s wind-up | 7          | 4             |
-| Splitter         | Splits into two Crawlers on death                    | 9          | 3             |
-| Elite (any type) | ×3 HP, ×1.5 size, glowing outline                    | 6          | 10 + chest    |
+| Enemy    | Behavior                                                         | HP | Damage | First wave | Coins |
+|----------|------------------------------------------------------------------|----|--------|------------|-------|
+| Crawler  | Walks straight at the hero                                       | 24 | 4      | 1          | 1     |
+| Bat      | Fast, flies in zigzags                                           | 8  | 3      | 3          | 1     |
+| Spitter  | Keeps its distance and spits acid globs                          | 32 | 3 (5 per glob) | 5  | 2     |
+| Brute    | Slow; winds up for 0.8 s, then charges in a line                 | 80 | 6      | 7          | 4     |
+| Splitter | Tears into two Crawlers on death                                 | 48 | 4      | 9          | 3     |
+| Elite    | Any regular type: ×3 HP, ×1.5 size, gold glow, harder to push    | -  | -      | 6          | 10    |
 
-Enemies spawn at random points marked with a red cross 1 s before they appear, so the hero is never hit by a spawn. Enemies walk through hazards like the hero does and take the same damage.
+- Enemies appear at red crosses at least 150 px from the hero, so a spawn never hits him.
+- Each spawn picks a type by weight among the types already unlocked, so early types stay common.
+- At most 150 enemies are alive at once.
+- Enemies walk into hazards like the hero does and take the same damage.
 
-### Waves and bosses
+### Layers, waves and guardians
 
-- Wave length: 20 s on wave 1, +3 s per wave, capped at 60 s.
+| Layer       | Waves  | Hazard       | Guardian (wave) |
+|-------------|--------|--------------|-----------------|
+| The Dirt    | 1-5    | Powder barrels | Sentinel (5)  |
+| The Caves   | 6-10   | Spike traps  | Warden (10)     |
+| The Volcano | 11-15  | Lava pools   | Pit Maw (15)    |
 
-- When the timer ends, all enemies disappear and the wave is cleared.
+- **Regular waves:** 20 s on wave 1, +3 s per wave, up to 60 s. The last 2 s are quiet (no new spawns).
 
-- **Warden (waves 5 and 10):** a mini-boss with a ground slam (circle telegraph) and a summon of Crawlers. On wave 10 it gains a third attack, a spinning projectile ring.
+- **Guardian waves:** no timer; the wave ends when the guardian dies. Small enemies keep coming (at most 7 at once). When the guardian falls, its last words appear, then "The seal weakens", and every other enemy dies with it.
 
-- **Pit Maw (wave 15):** the final boss, with three phases at 100%, 66% and 33% HP: bite lunge, acid rain that creates lava pools, and summoning elites. The wave has no timer; the run is won when it dies.
+- **Sentinel (500 HP),** guardian of the dirt:
+  - a slam when the hero is close, over a red circle;
+  - three rocks thrown in an arc when he is far, with red circles where they land; the rocks also hurt enemies;
+  - every third attack calls up 3 Crawlers.
 
-- Boss waves have no contract offer.
+- **Warden (800 HP),** guardian of the caves:
+  - a shield bash when the hero is close: a wind-up, then a dash that throws the hero back;
+  - rings of rune bolts that turn with each burst;
+  - every fourth attack calls 4 Bats.
+
+- **Pit Maw (1200 HP),** guardian of the volcano. It bursts out of the floor in the middle of the arena and does not move. Three phases:
+  - above 66% HP: acid rings and a bite lunge down a red lane;
+  - above 33%: adds acid rain that opens lava pools where it lands;
+  - below 33%: also summons 2 elites, fires larger rings and attacks faster.
 
 ## Original features
 
