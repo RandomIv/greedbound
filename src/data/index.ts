@@ -1,0 +1,21 @@
+// Loads the balance data from the JSON files next to this one and gives it types.
+// Everything else imports data from here, never the JSON files directly.
+
+import heroesJson from './heroes.json';
+import weaponsJson from './weapons.json';
+import type { HeroDef, HeroKey, Stats, WeaponDef, WeaponKey } from '../types.ts';
+
+type HeroEntry = Omit<HeroDef, 'stats'> & { stats: Partial<Stats> };
+
+const BASE_STATS: Stats = heroesJson.base;
+
+export const HEROES: HeroDef[] = (heroesJson.heroes as unknown as HeroEntry[]).map((h) => ({
+  ...h,
+  stats: { ...BASE_STATS, ...h.stats },
+}));
+
+export const WEAPONS: Record<WeaponKey, WeaponDef> = weaponsJson;
+
+export function heroDef(key: HeroKey): HeroDef {
+  return HEROES.find((h) => h.key === key) ?? HEROES[0];
+}
