@@ -65,4 +65,16 @@ export class Arena {
     }
     return [20, 24];
   }
+
+  /** A random spawn point, preferably out of the hero's reach. */
+  spawnPoint(): [number, number] {
+    let x = 0;
+    let y = 0;
+    for (let tries = 0; tries < 20; tries++) {
+      x = Phaser.Math.Between(24, ARENA.width - 24);
+      y = Phaser.Math.Between(24, ARENA.height - 24);
+      if (!this.game.player.isNear(x, y, RUN.spawnMinDistance)) break;
+    }
+    return [x, y];
+  }
 }
