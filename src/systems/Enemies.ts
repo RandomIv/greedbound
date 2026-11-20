@@ -13,6 +13,7 @@ const FIRST_ATTACK = { regularMs: 1500, regularRandomMs: 1500, guardianMs: 2000 
 const POOL_SPARE = 20; // guardian summons can go over the spawn cap a little
 const FLASH_MS = 70;
 const TINT = { hit: 0xffffff, crit: 0xffd84a, burning: 0xffb070, burnTick: 0xff9a3a };
+const COIN_SPREAD = { regular: 6, elite: 12, guardian: 26 };
 
 /** How a hit landed, for knockback and the hit flash. */
 export interface Hit {
@@ -224,12 +225,18 @@ export class Enemies {
     if (e.hp <= 0) this.kill(e);
   }
 
-  /** Kill an enemy: effects and events. */
+  /** Kill an enemy: effects, coins, events. */
   kill(e: Enemy): void {
     if (!e.active) return;
-    const { x, y, kind, elite } = e;
+    const { x, y, kind, elite, isGuardian, def } = e;
     const fx = this.game.effects;
     fx.burst('puff', x, y - 10, elite ? RUN.elite.scale : 1);
+
+    const coins = elite ? RUN.elite.coins : def.coins;
+    const spread = isGuardian ? COIN_SPREAD.guardian : elite ? COIN_SPREAD.elite : COIN_SPREAD.regular;
+    for (let i = 0; i < coins; i++) {
+      this.game.coins.drop(x + Phaser.Math.Between(-spread, spread), y + Phaser.Math.Between(-spread / 2, spread / 2));
+    }
 
     this.despawn(e);
     addHud(this.game.registry, 'kills', 1);
