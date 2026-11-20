@@ -82,6 +82,26 @@ export class Enemies {
     return e.active && e.gen === gen && !this.game.player.dead;
   }
 
+  /** The point shots aim at: the middle of the body, not the feet. */
+  aimY(e: Enemy): number {
+    return e.y - e.def.aimY * e.scaleY;
+  }
+
+  /** The closest enemy to (x, y) within `range`, not counting ones still fading in. */
+  nearest(x: number, y: number, range: number): Enemy | null {
+    let best = range;
+    let target: Enemy | null = null;
+    for (const e of this.alive()) {
+      if (e.alpha < 1) continue;
+      const d = Phaser.Math.Distance.Between(x, y, e.x, this.aimY(e));
+      if (d < best) {
+        best = d;
+        target = e;
+      }
+    }
+    return target;
+  }
+
   spawn(kind: EnemyKind, x: number, y: number, elite = false): Enemy | null {
     const def = ENEMIES[kind];
     const e = this.group.get(x, y, def.sheet) as Enemy | null;
@@ -177,6 +197,13 @@ export class Enemies {
   touch(e: Enemy): void {
     if (!e.active || e.alpha < 1) return;
     this.game.player.hurt(e.damage);
+  }
+
+  /** Set an enemy on fire. */
+  ignite(e: Enemy): void {
+    const now = this.game.time.now;
+    e.burnUntil = now + RUN.burn.durationMs;
+    e.nextBurnTick = now + RUN.burn.tickMs;
   }
 
   damage(e: Enemy, amount: number, hit: Hit = {}): void {

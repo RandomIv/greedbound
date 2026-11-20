@@ -1,11 +1,14 @@
 import Phaser from 'phaser';
 import { ARENA, ZOOM } from '../config.ts';
-import { RUN, heroDef } from '../data/index.ts';
+import { RUN, WEAPONS, heroDef } from '../data/index.ts';
 import { resetHud } from '../core/hud.ts';
 import type { HeroKey } from '../types.ts';
 import { Effects } from '../systems/Effects.ts';
 import { Arena } from '../systems/Arena.ts';
 import { Player } from '../systems/Player.ts';
+import { Projectiles } from '../systems/Projectiles.ts';
+import type { Shot } from '../systems/Projectiles.ts';
+import { Weapons } from '../systems/Weapons.ts';
 import { Enemies } from '../systems/Enemies.ts';
 import type { Enemy } from '../systems/Enemies.ts';
 import { Waves } from '../systems/Waves.ts';
@@ -19,6 +22,8 @@ export class GameScene extends Phaser.Scene {
   effects!: Effects;
   arena!: Arena;
   player!: Player;
+  projectiles!: Projectiles;
+  weapons!: Weapons;
   enemies!: Enemies;
   waves!: Waves;
   private heroKey: HeroKey = 'mercenary';
@@ -39,6 +44,8 @@ export class GameScene extends Phaser.Scene {
     this.effects = new Effects(this);
     this.arena = new Arena(this);
     this.player = new Player(this, hero);
+    this.projectiles = new Projectiles(this);
+    this.weapons = new Weapons(this, WEAPONS[hero.weapon]);
     this.enemies = new Enemies(this);
     this.waves = new Waves(this);
     resetHud(this.registry, { heroName: hero.name, hp: this.player.hp, maxHp: this.player.hp, waveMax: RUN.waves });
@@ -54,7 +61,9 @@ export class GameScene extends Phaser.Scene {
     const time = this.time.now;
     this.player.update(time);
     this.enemies.update(time);
+    this.weapons.update(time);
     this.waves.update(time);
+    this.projectiles.update(time);
   }
 
   /** True while the hero is alive and enemies are coming. */
@@ -65,7 +74,15 @@ export class GameScene extends Phaser.Scene {
   private connectCollisions(): void {
     const physics = this.physics.add;
     const hero = this.player.sprite;
+    physics.overlap(this.projectiles.heroShots, this.enemies.group, (s, e) => this.weapons.onHit(s as Shot, e as Enemy));
     physics.overlap(hero, this.enemies.group, (_h, e) => this.enemies.touch(e as Enemy));
+    physics.overlap(hero, this.projectiles.enemyShots, (_h, s) => this.onEnemyShot(s as Shot));
+  }
+
+  private onEnemyShot(s: Shot): void {
+    if (!s.active) return;
+    this.projectiles.remove(s);
+    this.player.hurt(s.damage);
   }
 
   private setUpCamera(): void {
