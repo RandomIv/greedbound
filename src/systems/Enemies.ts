@@ -9,6 +9,8 @@ import type { GameScene } from '../scenes/GameScene.ts';
 
 // Enemy behaviour.
 const BAT_ZIGZAG = { periodMs: 180, strength: 0.9 };
+const SPIT = { range: 220, keepAway: 105, comeCloser: 150, releaseMs: 260, speed: 95, damage: 5, cooldownMs: 2200, cooldownRandomMs: 1200 };
+const CHARGE = { range: 150, windupMs: 800, speed: 190, runMs: 650, restMs: 500, cooldownMs: 2500 };
 const FIRST_ATTACK = { regularMs: 1500, regularRandomMs: 1500, guardianMs: 2000 };
 const POOL_SPARE = 20; // guardian summons can go over the spawn cap a little
 const FLASH_MS = 70;
@@ -181,9 +183,19 @@ export class Enemies {
           break;
         }
         case 'spitter':
-        case 'brute':
-          e.setVelocity(ux * speed, uy * speed);
           e.setFlipX(dx < 0);
+          if (e.attacking) e.setVelocity(0, 0);
+          else if (dist > SPIT.comeCloser) e.setVelocity(ux * speed, uy * speed);
+          else if (dist < SPIT.keepAway) e.setVelocity(-ux * speed, -uy * speed);
+          else e.setVelocity(0, 0);
+          if (!e.attacking && time > e.nextAttack && dist < SPIT.range) this.spit(e);
+          break;
+        case 'brute':
+          if (!e.attacking) {
+            e.setFlipX(dx < 0);
+            e.setVelocity(ux * speed, uy * speed);
+            if (time > e.nextAttack && dist < CHARGE.range) this.charge(e, ux, uy);
+          }
           break;
       }
 
@@ -261,5 +273,50 @@ export class Enemies {
       e.burnUntil = 0;
       e.clearTint();
     }
+  }
+
+  /** Spitter: open wide and spit an acid glob at the hero. */
+  private spit(e: Enemy): void {
+    e.attacking = true;
+    e.play('spitter-spit');
+    const gen = e.gen;
+    // the glob leaves on the open-mouth frame
+    this.game.time.delayedCall(SPIT.releaseMs, () => {
+      if (!this.isLive(e, gen)) return;
+      const player = this.game.player;
+      const dir = e.flipX ? -1 : 1;
+      const damage = enemyDamage(SPIT.damage, this.game.waves.wave);
+      this.game.projectiles.fireEnemyShotAt('acid', e.x + dir * 10, e.y - 10, player.x, player.y - 6, SPIT.speed, damage);
+    });
+    e.once('animationcomplete', () => {
+      if (!this.isLive(e, gen)) return;
+      e.attacking = false;
+      e.nextAttack = this.game.time.now + SPIT.cooldownMs + Math.random() * SPIT.cooldownRandomMs;
+      e.play('spitter-idle');
+    });
+  }
+
+  /** Brute: crouch and snort, then run in a straight line. */
+  private charge(e: Enemy, ux: number, uy: number): void {
+    e.attacking = true;
+    e.setVelocity(0, 0);
+    e.play('brute-wind');
+    const gen = e.gen;
+    const time = this.game.time;
+    time.delayedCall(CHARGE.windupMs, () => {
+      if (!this.isLive(e, gen)) return;
+      e.play('brute-charge');
+      e.setVelocity(ux * CHARGE.speed, uy * CHARGE.speed);
+      time.delayedCall(CHARGE.runMs, () => {
+        if (!this.isLive(e, gen)) return;
+        e.setVelocity(0, 0);
+        e.play('brute-walk');
+        time.delayedCall(CHARGE.restMs, () => {
+          if (!this.isLive(e, gen)) return;
+          e.attacking = false;
+          e.nextAttack = time.now + CHARGE.cooldownMs;
+        });
+      });
+    });
   }
 }
