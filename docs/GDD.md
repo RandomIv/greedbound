@@ -182,59 +182,54 @@ The weapons grow through shop items instead of tiers: extra bullets, extra pierc
 
 ## Original features
 
-Shrines, contracts and hazards are what make this game more than a standard survivors-like. Each one reuses systems the game needs anyway (timers, stat modifiers, spawners), so they add variety without a large code cost.
-
-### Power-up shrines
-
-A shrine appears at a random free spot during a wave, glows for 10 s and then fades. Walking over it grants a strong buff for a few seconds. Because shrines often appear away from the player, grabbing one is a risk.
-
-- Spawn check every 12 s with a 60% chance; at most 1 shrine on the map (2 from wave 8).
-
-- A shrine never spawns inside a hazard or within 150 px of the hero.
-
-- Buffs of different types stack. Picking up the same type again resets its timer.
-
-- Active buffs show as icons with a shrinking timer bar under the HP bar.
-
-| Shrine    | Effect                                                   | Duration   |
-|-----------|----------------------------------------------------------|------------|
-| Fury      | Attack speed +100%                                       | 6 s        |
-| Piercing  | Every projectile passes through 3 more enemies           | 8 s        |
-| Magnet    | Pulls all coins on the map to the hero, pickup radius ×4 | 5 s        |
-| Aegis     | Blocks the next 3 hits                                   | Up to 10 s |
-| Chrono    | Enemies and enemy projectiles move at 50% speed          | 5 s        |
-| Gold Rush | Enemies drop double coins                                | 8 s        |
+Contracts, shrines and hazards are what make Greedbound more than a standard survivors-like. Each one reuses systems the game needs anyway (stat modifiers, timers, spawners), so they add variety without a large code cost.
 
 ### Wave contracts
 
-Before every non-boss wave from wave 2, the Broker offers two random contracts from the pool. The player signs one or declines both. Each contract makes the wave harder and pays a reward. The signed contract is shown at the top of the screen during the wave.
+Before every regular wave from wave 2, the guide offers two random contracts. The player signs one or declines both. The signed contract is shown at the top right during the wave; its penalty ends with the wave, and its reward applies to that wave or to the next shop.
 
 | Contract     | Penalty during the wave                    | Reward                                     |
 |--------------|--------------------------------------------|--------------------------------------------|
 | Bloodlust    | Enemies move 30% faster                    | Coins ×2 this wave                         |
-| Darkness     | Vision limited to a circle around the hero | Coins ×1.5 this wave                       |
+| Darkness     | Only a small circle around the hero is lit | Coins ×1.5 this wave                       |
 | Iron Will    | No HP regeneration or healing              | Next shop 25% cheaper                      |
 | Horde        | 50% more enemies                           | Coins ×1.3 and 1 free reroll               |
 | Glass Cannon | Hero takes 50% more damage                 | Hero deals 30% more damage                 |
 | Overtime     | Wave lasts 15 s longer                     | One guaranteed Rare offer in the next shop |
-| Volatile     | Hazards appear twice as often              | Coins ×1.5 this wave                       |
-| Elite Hunt   | Two extra elites spawn                     | Each elite drops a loot chest              |
+| Volatile     | Twice as many hazards                      | Coins ×1.5 this wave                       |
+| Elite Hunt   | Two extra elites spawn                     | Every elite drops a loot chest             |
 | Silence      | No shrines this wave                       | Next shop shows 5 offers instead of 4      |
-| Tax          | Lose 20% of current money now              | One free random stat upgrade               |
+| Tax          | Lose 20% of your coins now                 | One free random stat item                  |
 
-The two offered contracts are always different, and a contract cannot be offered on two waves in a row.
+The two offered contracts are always different, and the contract signed on the last wave is not offered again.
 
-### Arena hazards
+### Power-up shrines
 
-Hazards damage everyone they touch, enemies included. Luring a crowd into lava or next to a barrel is a core tactic, and a careless player gets hurt the same way.
+A shrine appears at a random spot during a wave, glows for 10 s (blinking for the last 3 s) and then fades. Walking over it gives a short buff. Shrines often appear away from the hero, so grabbing one is a risk.
 
-| Hazard           | Behavior                                                                                | Damage                         | First wave |
-|------------------|-----------------------------------------------------------------------------------------|--------------------------------|------------|
-| Explosive barrel | 3 to 6 placed at wave start; explodes after 2 hits, radius 120 px; nearby barrels chain | 40 to enemies, 15 to hero      | 1          |
-| Lava pool        | Telegraphed by a glowing circle for 1.5 s, then burns for 8 s                           | 10 per second to anyone inside | 4          |
-| Spike trap       | Fixed floor tiles; spikes up for 1 s, down for 3 s, with a click sound before           | 12 per hit                     | 7          |
+- A spawn check every 12 s with a 60% chance; at most 1 shrine on the floor (2 from wave 8).
+- A shrine never appears within 71 px of the hero.
+- Buffs of different types stack; the same type again resets its timer.
+- Active buffs show as icons with a timer under the coins.
+- The shrines are built by the same ancient people as the guardians and carry the seal's runes.
 
-Hazard count grows with the wave number, and the Volatile contract doubles it.
+| Shrine   | Effect                                                   | Duration   |
+|----------|----------------------------------------------------------|------------|
+| Magnet   | All coins on the floor fly to the hero; pickup radius ×4 | 5 s        |
+| Aegis    | Blocks the next 3 hits                                   | Up to 10 s |
+| Piercing | Every projectile passes through 3 more enemies           | 8 s        |
+
+### Layer hazards
+
+Each layer has its own hazard. Hazards damage everyone they touch, enemies included: luring a crowd into lava or next to a barrel is a core tactic, and a careless player gets hurt the same way.
+
+| Hazard        | Layer   | Behavior                                                                                     | Damage                     |
+|---------------|---------|----------------------------------------------------------------------------------------------|----------------------------|
+| Powder barrel | Dirt    | 3 to 6 placed at the start of a wave; the first hit lights a 1.6 s fuse, a second hit sets it off at once; radius 57 px, so nearby barrels chain | 40 to enemies, 15 to the hero |
+| Spike trap    | Caves   | Floor plates in groups; down for 3 s, a click 0.4 s before, up for 1 s; 3 armed groups on wave 6, one more each wave | 12 per hit |
+| Lava pool     | Volcano | A glowing circle for 1.5 s, then burns for 8 s; a new one opens every 5 s, often near the hero; up to 1 at once on wave 11, rising to 4 | 10 per second |
+
+The Volatile contract doubles the hazard count. The Pit Maw's acid rain opens extra lava pools.
 
 ## Progression and economy
 
