@@ -237,8 +237,8 @@ export class Enemies {
     if (e.hp <= 0) this.kill(e);
   }
 
-  /** Kill an enemy: effects, coins, events. */
-  kill(e: Enemy): void {
+  /** Kill an enemy: effects, coins, events. A splitter tears in two unless `split` is false. */
+  kill(e: Enemy, split = true): void {
     if (!e.active) return;
     const { x, y, kind, elite, isGuardian, def } = e;
     const fx = this.game.effects;
@@ -253,6 +253,11 @@ export class Enemies {
     this.despawn(e);
     addHud(this.game.registry, 'kills', 1);
     bus.emit('enemyKilled', kind, elite, x, y);
+
+    if (kind === 'splitter' && split) {
+      this.spawn('crawler', x - 8, y)?.setAlpha(1);
+      this.spawn('crawler', x + 8, y)?.setAlpha(1);
+    }
   }
 
   /** Wave over: everything vanishes in a puff, no loot. */
