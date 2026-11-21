@@ -14,7 +14,7 @@ const CHARGE = { range: 150, windupMs: 800, speed: 190, runMs: 650, restMs: 500,
 const FIRST_ATTACK = { regularMs: 1500, regularRandomMs: 1500, guardianMs: 2000 };
 const POOL_SPARE = 20; // guardian summons can go over the spawn cap a little
 const FLASH_MS = 70;
-const TINT = { hit: 0xffffff, crit: 0xffd84a, burning: 0xffb070, burnTick: 0xff9a3a };
+const TINT = { hit: 0xffffff, crit: 0xffd84a, burning: 0xffb070, burnTick: 0xff9a3a, eliteGlow: 0xffd84a };
 const COIN_SPREAD = { regular: 6, elite: 12, guardian: 26 };
 
 /** How a hit landed, for knockback and the hit flash. */
@@ -142,6 +142,7 @@ export class Enemies {
     if (!e.shadow) e.shadow = this.game.add.image(x, y, 'shadow').setDepth(DEPTH.flat);
     const [sx, sy, alpha] = def.shadow ?? [1, 1, 1];
     e.shadow.setVisible(def.shadow !== null).setAlpha(alpha).setPosition(x, y).setScale(sx * grow, sy * grow);
+    if (elite) e.preFX?.addGlow(TINT.eliteGlow, 3, 0, false, 0.1, 8);
 
     e.setAlpha(0);
     this.game.tweens.add({ targets: e, alpha: 1, duration: 200 });
@@ -253,6 +254,7 @@ export class Enemies {
     this.despawn(e);
     addHud(this.game.registry, 'kills', 1);
     bus.emit('enemyKilled', kind, elite, x, y);
+    if (elite) bus.emit('eliteKilled', x, y);
 
     if (kind === 'splitter' && split) {
       this.spawn('crawler', x - 8, y)?.setAlpha(1);
