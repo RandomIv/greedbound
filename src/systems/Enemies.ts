@@ -7,7 +7,7 @@ import { enemyDamage, enemyHp } from '../logic/scaling.ts';
 import type { EnemyDef, EnemyKind } from '../types.ts';
 import type { GameScene } from '../scenes/GameScene.ts';
 
-// Enemy behaviour.
+// Regular enemy behaviour. Guardians are steered by the Guardians system.
 const BAT_ZIGZAG = { periodMs: 180, strength: 0.9 };
 const SPIT = { range: 220, keepAway: 105, comeCloser: 150, releaseMs: 260, speed: 95, damage: 5, cooldownMs: 2200, cooldownRandomMs: 1200 };
 const CHARGE = { range: 150, windupMs: 800, speed: 190, runMs: 650, restMs: 500, cooldownMs: 2500 };
@@ -63,7 +63,7 @@ export class Enemy extends Phaser.Physics.Arcade.Sprite {
   }
 }
 
-/** The enemy pool: spawning, behaviour, damage and death. */
+/** The enemy pool: spawning, regular enemy behaviour, damage, death and loot. */
 export class Enemies {
   readonly group: Phaser.Physics.Arcade.Group;
   private readonly game: GameScene;
@@ -199,6 +199,8 @@ export class Enemies {
             if (time > e.nextAttack && dist < CHARGE.range) this.charge(e, ux, uy);
           }
           break;
+        default:
+          this.game.guardians.steer(e, time, dist, ux, uy);
       }
 
       this.burnTick(e, time);
@@ -231,7 +233,9 @@ export class Enemies {
       if (e.burnUntil > this.game.time.now) e.setTint(TINT.burning);
       else e.clearTint();
     });
-    if (!e.attacking && hit.knockback && hit.dirX !== undefined && hit.dirY !== undefined) {
+    if (e.isGuardian) {
+      this.game.guardians.onDamaged(e);
+    } else if (!e.attacking && hit.knockback && hit.dirX !== undefined && hit.dirY !== undefined) {
       const push = e.elite ? hit.knockback * RUN.elite.knockback : hit.knockback;
       e.x += hit.dirX * push;
       e.y += hit.dirY * push;
@@ -253,7 +257,15 @@ export class Enemies {
     if (!e.active) return;
     const { x, y, kind, elite, isGuardian, def } = e;
     const fx = this.game.effects;
-    fx.burst('puff', x, y - 10, elite ? RUN.elite.scale : 1);
+    if (isGuardian) {
+      // a chain of blasts over the body
+      for (let i = 0; i < 5; i++) {
+        this.game.time.delayedCall(i * 140, () => fx.burst('explosion', x + Phaser.Math.Between(-18, 18), y - Phaser.Math.Between(8, 44)));
+      }
+      fx.shake(500, 0.012);
+    } else {
+      fx.burst('puff', x, y - 10, elite ? RUN.elite.scale : 1);
+    }
 
     const coins = elite ? RUN.elite.coins : def.coins;
     const spread = isGuardian ? COIN_SPREAD.guardian : elite ? COIN_SPREAD.elite : COIN_SPREAD.regular;
@@ -270,6 +282,7 @@ export class Enemies {
       this.spawn('crawler', x - 8, y)?.setAlpha(1);
       this.spawn('crawler', x + 8, y)?.setAlpha(1);
     }
+    if (isGuardian) this.game.guardians.onKilled(e);
   }
 
   /** Wave over: everything vanishes in a puff, no loot. */
@@ -278,6 +291,11 @@ export class Enemies {
       this.game.effects.burst('puff', e.x, e.y - 10);
       this.despawn(e);
     }
+  }
+
+  /** The guardian fell: everything else dies with it (with loot, no splitting). */
+  crumble(): void {
+    for (const e of this.alive()) this.kill(e, false);
   }
 
   private burnTick(e: Enemy, time: number): void {

@@ -3,6 +3,7 @@ import { DEPTH } from '../config.ts';
 import type { GameScene } from '../scenes/GameScene.ts';
 
 const DANGER = 0xff3b3b;
+const SHOCK = 0xffb347;
 const SPAWN_MARK_MS = 900;
 
 /** Visual effects only: one-shot animations, red danger marks on the floor, screen shake. Nothing here deals damage. */
@@ -35,5 +36,19 @@ export class Effects {
       g.destroy();
       if (this.game.isPlaying()) then();
     });
+  }
+
+  /** A red circle (squashed for the top-down view) that pulses for `ms`. The caller removes it. */
+  dangerCircle(x: number, y: number, radius: number, squash: number, ms: number): Phaser.GameObjects.Ellipse {
+    const c = this.game.add.ellipse(x, y, radius * 2, radius * 2 * squash, DANGER, 0.18).setDepth(DEPTH.floorMark);
+    c.setStrokeStyle(1, DANGER, 0.9);
+    this.game.tweens.add({ targets: c, alpha: 0.5, duration: ms / 6, yoyo: true, repeat: 2 });
+    return c;
+  }
+
+  /** An orange ring rolling outwards over the floor. */
+  shockRing(x: number, y: number, radius: number, squash: number): void {
+    const ring = this.game.add.circle(x, y, radius, SHOCK, 0).setStrokeStyle(3, SHOCK, 1).setDepth(DEPTH.floorMark + 1).setScale(0.1, 0.07);
+    this.game.tweens.add({ targets: ring, scaleX: 1, scaleY: squash, alpha: 0, duration: 380, onComplete: () => ring.destroy() });
   }
 }
