@@ -16,6 +16,7 @@ const POOL_SPARE = 20; // guardian summons can go over the spawn cap a little
 const FLASH_MS = 70;
 const TINT = { hit: 0xffffff, crit: 0xffd84a, burning: 0xffb070, burnTick: 0xff9a3a, eliteGlow: 0xffd84a };
 const COIN_SPREAD = { regular: 6, elite: 12, guardian: 26 };
+const GUARDIAN_BLAST_REACH = 20; // guardians are big: area damage reaches them from further away
 
 /** How a hit landed, for knockback and the hit flash. */
 export interface Hit {
@@ -236,6 +237,15 @@ export class Enemies {
       e.y += hit.dirY * push;
     }
     if (e.hp <= 0) this.kill(e);
+  }
+
+  /** Damage every enemy in a circle. Guardians only if `hitsGuardians`. */
+  damageInRadius(x: number, y: number, radius: number, amount: number, hitsGuardians: boolean): void {
+    for (const e of this.alive()) {
+      if (e.isGuardian && !hitsGuardians) continue;
+      const reach = radius + (e.isGuardian ? GUARDIAN_BLAST_REACH : 0);
+      if (Phaser.Math.Distance.Between(x, y, e.x, e.y) < reach) this.damage(e, amount);
+    }
   }
 
   /** Kill an enemy: effects, coins, events. A splitter tears in two unless `split` is false. */

@@ -49,6 +49,7 @@ export class Waves {
 
   private enterLayer(index: number): void {
     this.game.arena.build(index);
+    this.game.hazards.enter(this.game.arena.layer.hazard);
   }
 
   private startWave(n: number): void {
@@ -58,6 +59,7 @@ export class Waves {
     this.wave = n;
     setHud(game.registry, { wave: n });
     bus.emit('waveStarted', n);
+    game.hazards.startWave(n, now);
 
     this.phase = 'fight';
     this.endsAt = now + waveLength(n) * 1000;
@@ -74,12 +76,13 @@ export class Waves {
     this.game.time.delayedCall(MS.betweenWaves, () => this.startWave(this.wave + 1));
   }
 
-  /** Clear the field between waves. */
+  /** Remove enemies, shots and hazards; the coins on the floor go to the hero. */
   private clearField(): void {
     const game = this.game;
     game.enemies.clear();
     game.projectiles.clearAll();
     game.coins.collectAll();
+    game.hazards.clear();
   }
 
   /** One enemy every `spawnEvery` ms, at a red cross away from the hero. */

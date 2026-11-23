@@ -12,6 +12,7 @@ import { Weapons } from '../systems/Weapons.ts';
 import { Enemies } from '../systems/Enemies.ts';
 import type { Enemy } from '../systems/Enemies.ts';
 import { Coins } from '../systems/Coins.ts';
+import { Hazards } from '../systems/Hazards.ts';
 import { Waves } from '../systems/Waves.ts';
 
 // A run of the game. This scene only builds the systems, connects their collisions
@@ -27,6 +28,7 @@ export class GameScene extends Phaser.Scene {
   weapons!: Weapons;
   enemies!: Enemies;
   coins!: Coins;
+  hazards!: Hazards;
   waves!: Waves;
   private heroKey: HeroKey = 'mercenary';
 
@@ -50,6 +52,7 @@ export class GameScene extends Phaser.Scene {
     this.weapons = new Weapons(this, WEAPONS[hero.weapon]);
     this.enemies = new Enemies(this);
     this.coins = new Coins(this);
+    this.hazards = new Hazards(this);
     this.waves = new Waves(this);
     resetHud(this.registry, { heroName: hero.name, hp: this.player.hp, maxHp: this.player.hp, waveMax: RUN.waves });
 
@@ -66,6 +69,7 @@ export class GameScene extends Phaser.Scene {
     this.player.update(time);
     this.enemies.update(time);
     this.weapons.update(time);
+    this.hazards.update(time);
     this.waves.update(time);
     this.coins.update();
     this.projectiles.update(time);
@@ -76,12 +80,22 @@ export class GameScene extends Phaser.Scene {
     return !this.player.dead && this.waves.fighting;
   }
 
+  /** Damage everyone in a circle: the hero, and enemies (guardians only if `hitsGuardians`). */
+  areaDamage(x: number, y: number, radius: number, heroDamage: number, enemyDamage: number, hitsGuardians: boolean): void {
+    if (this.player.isNear(x, y, radius)) this.player.hurt(heroDamage);
+    this.enemies.damageInRadius(x, y, radius, enemyDamage, hitsGuardians);
+  }
+
   private connectCollisions(): void {
     const physics = this.physics.add;
     const hero = this.player.sprite;
+    const barrels = this.hazards.barrels;
     physics.overlap(this.projectiles.heroShots, this.enemies.group, (s, e) => this.weapons.onHit(s as Shot, e as Enemy));
+    physics.overlap(this.projectiles.heroShots, barrels.group, (s, b) => barrels.onShot(s as Shot, b as Phaser.GameObjects.Sprite));
     physics.overlap(hero, this.enemies.group, (_h, e) => this.enemies.touch(e as Enemy));
     physics.overlap(hero, this.projectiles.enemyShots, (_h, s) => this.onEnemyShot(s as Shot));
+    physics.collider(hero, barrels.group);
+    physics.collider(this.enemies.group, barrels.group);
   }
 
   private onEnemyShot(s: Shot): void {
