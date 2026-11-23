@@ -2,6 +2,7 @@ import type { HazardKind } from '../types.ts';
 import type { GameScene } from '../scenes/GameScene.ts';
 import { Barrels } from './hazards/Barrels.ts';
 import { SpikeTraps } from './hazards/SpikeTraps.ts';
+import { LavaPools } from './hazards/LavaPools.ts';
 
 /** What every layer hazard does. All hazards hurt enemies as well as the hero. */
 export interface Hazard {
@@ -17,25 +18,27 @@ export interface Hazard {
   leave(): void;
 }
 
-/** Runs the hazard of the current layer: barrels in the dirt, spike traps in the caves. */
+/** Runs the hazard of the current layer: barrels in the dirt, spike traps in the caves, lava in the volcano. */
 export class Hazards {
   readonly barrels: Barrels;
   readonly spikes: SpikeTraps;
+  readonly lava: LavaPools;
   private readonly game: GameScene;
-  private readonly byKind: Partial<Record<HazardKind, Hazard>>;
+  private readonly byKind: Record<HazardKind, Hazard>;
   private current: Hazard | null = null;
 
   constructor(game: GameScene) {
     this.game = game;
     this.barrels = new Barrels(game);
     this.spikes = new SpikeTraps(game);
-    this.byKind = { barrels: this.barrels, spikes: this.spikes };
+    this.lava = new LavaPools(game);
+    this.byKind = { barrels: this.barrels, spikes: this.spikes, lava: this.lava };
   }
 
   enter(kind: HazardKind): void {
     this.current?.leave();
-    this.current = this.byKind[kind] ?? null;
-    this.current?.enter();
+    this.current = this.byKind[kind];
+    this.current.enter();
   }
 
   startWave(wave: number, time: number): void {
