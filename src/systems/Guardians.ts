@@ -7,8 +7,10 @@ import type { Enemy } from './Enemies.ts';
 import type { GameScene } from '../scenes/GameScene.ts';
 import { Sentinel } from './guardians/Sentinel.ts';
 import { Warden } from './guardians/Warden.ts';
+import { Maw } from './guardians/Maw.ts';
 
 const ARRIVAL_MARK = 14; // size of the red cross where a guardian appears
+const MAW_SHOVE = 110; // the Pit Maw bursting out throws the hero this far
 const SUMMON = { reach: [50, 34], recoverMs: 900, pauseMs: 2000 };
 
 /** One guardian's attacks. */
@@ -27,28 +29,37 @@ export class Guardians {
   private readonly game: GameScene;
   private readonly sentinel: Sentinel;
   private readonly warden: Warden;
+  private readonly maw: Maw;
 
   constructor(game: GameScene) {
     this.game = game;
     this.sentinel = new Sentinel(game, this);
     this.warden = new Warden(game, this);
+    this.maw = new Maw(game, this);
   }
 
-  /** Mark the spot, then bring the guardian in, away from the hero. */
+  /** Mark the spot, then bring the guardian in: away from the hero, or the Pit Maw in the middle. */
   arrive(kind: GuardianKind): void {
     const player = this.game.player;
     const x = ARENA.width / 2;
-    const y = Phaser.Math.Clamp(player.y < ARENA.height / 2 ? ARENA.height - 90 : 110, 80, ARENA.height - 40);
+    const y = kind === 'maw' ? ARENA.height / 2 + 8 : Phaser.Math.Clamp(player.y < ARENA.height / 2 ? ARENA.height - 90 : 110, 80, ARENA.height - 40);
     this.game.effects.spawnMark(x, y, ARRIVAL_MARK, () => {
+      if (kind === 'maw') player.shove(x, y - 10, MAW_SHOVE);
       const e = this.game.enemies.spawn(kind, x, y);
       if (!e) return;
+      if (kind === 'maw') this.maw.rise(e);
       this.current = e;
       setHud(this.game.registry, { guardianName: e.def.guardianName, guardianHp: e.hp, guardianMax: e.maxHp });
     });
   }
 
-  /** Every frame, from Enemies.update: walk at the hero between attacks. */
+  /** Every frame, from Enemies.update. The Pit Maw stays put; the others walk at the hero between attacks. */
   steer(e: Enemy, time: number, distance: number, ux: number, uy: number): void {
+    if (e.kind === 'maw') {
+      e.setVelocity(0, 0);
+      if (!e.attacking && time > e.nextAttack && time > e.invulnerableUntil) this.maw.act(e);
+      return;
+    }
     if (e.attacking) return;
     e.setVelocity(ux * e.def.speed, uy * e.def.speed);
     if (time > e.nextAttack) this.brain(e).act(e, distance, ux, uy);
@@ -56,6 +67,7 @@ export class Guardians {
 
   onDamaged(e: Enemy): void {
     if (e === this.current) setHud(this.game.registry, { guardianHp: Math.max(0, e.hp) });
+    if (e.kind === 'maw' && e.hp > 0) this.maw.checkStage(e);
   }
 
   onKilled(e: Enemy): void {

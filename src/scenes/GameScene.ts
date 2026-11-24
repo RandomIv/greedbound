@@ -67,7 +67,7 @@ export class GameScene extends Phaser.Scene {
   }
 
   update(): void {
-    if (this.player.dead) return;
+    if (this.player.dead || this.waves.phase === 'won') return;
     const time = this.time.now;
     this.player.update(time);
     this.enemies.update(time);
@@ -117,7 +117,7 @@ export class GameScene extends Phaser.Scene {
     const kb = this.input.keyboard!;
     kb.on('keydown-ESC', () => this.leave('menu'));
     kb.on('keydown-R', () => {
-      if (this.player.dead) this.leave('game');
+      if (this.player.dead || this.waves.phase === 'won') this.leave('game');
     });
     this.events.once('shutdown', () => kb.removeAllListeners());
   }

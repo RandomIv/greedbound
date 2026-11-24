@@ -97,7 +97,7 @@ export class Player {
 
   hurt(amount: number): void {
     const time = this.game.time.now;
-    if (this.dead || this.locked || time < this.invulnerableUntil) return;
+    if (this.dead || this.locked || this.game.waves.phase === 'won' || time < this.invulnerableUntil) return;
     this.invulnerableUntil = time + RUN.heroInvulnerableMs;
     const dealt = damageTaken(amount, this.stat('armor'));
     this.hp = Math.max(0, this.hp - dealt);
@@ -146,6 +146,11 @@ export class Player {
         landed();
       },
     });
+  }
+
+  /** Stand still for the ending. */
+  freeze(): void {
+    this.sprite.anims.stop();
   }
 
   private die(): void {

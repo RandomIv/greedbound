@@ -46,6 +46,14 @@ export class Effects {
     return c;
   }
 
+  /** A red strip from (x, y) along `angle` that pulses. The caller removes it. */
+  dangerLane(x: number, y: number, angle: number, length: number, width: number): Phaser.GameObjects.Rectangle {
+    const lane = this.game.add.rectangle(x, y, length, width, DANGER, 0.22).setOrigin(0, 0.5).setRotation(angle).setDepth(DEPTH.floorMark);
+    lane.setStrokeStyle(1, DANGER, 0.8);
+    this.game.tweens.add({ targets: lane, alpha: 0.6, duration: 140, yoyo: true, repeat: 2 });
+    return lane;
+  }
+
   /** An orange ring rolling outwards over the floor. */
   shockRing(x: number, y: number, radius: number, squash: number): void {
     const ring = this.game.add.circle(x, y, radius, SHOCK, 0).setStrokeStyle(3, SHOCK, 1).setDepth(DEPTH.floorMark + 1).setScale(0.1, 0.07);
