@@ -1,7 +1,8 @@
 import Phaser from 'phaser';
 import { ARENA, ZOOM } from '../config.ts';
 import { RUN, WEAPONS, heroDef } from '../data/index.ts';
-import { resetHud } from '../core/hud.ts';
+import { announce, resetHud } from '../core/hud.ts';
+import { addTestUpgrade, resetTestUpgrades } from '../logic/stats.ts';
 import type { HeroKey } from '../types.ts';
 import { Effects } from '../systems/Effects.ts';
 import { Arena } from '../systems/Arena.ts';
@@ -44,6 +45,7 @@ export class GameScene extends Phaser.Scene {
   }
 
   create(): void {
+    resetTestUpgrades();
     const hero = heroDef(this.heroKey);
     this.physics.world.setBounds(0, 0, ARENA.width, ARENA.height);
 
@@ -119,7 +121,17 @@ export class GameScene extends Phaser.Scene {
     kb.on('keydown-R', () => {
       if (this.player.dead || this.waves.phase === 'won') this.leave('game');
     });
+    // test shortcuts until the shop exists: N skips the wave (or kills the guardian), U is a fake upgrade
+    kb.on('keydown-N', () => this.waves.skip());
+    kb.on('keydown-U', () => this.testUpgrade());
     this.events.once('shutdown', () => kb.removeAllListeners());
+  }
+
+  private testUpgrade(): void {
+    if (this.player.dead) return;
+    addTestUpgrade();
+    this.player.maxHpRaised(5);
+    announce(this.registry, 'Test upgrade: +25% damage, +15% fire rate, +5 HP');
   }
 
   private leave(to: string): void {
