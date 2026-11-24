@@ -76,7 +76,7 @@ export class Guardians {
     this.current = null;
     bus.emit('guardianDown', kind);
     setHud(this.game.registry, { guardianName: '', guardianHp: 0, guardianMax: 0 });
-    this.game.waves.guardianDefeated();
+    this.game.waves.guardianDefeated(kind);
   }
 
   /** The Warden's dashing shield hit the hero. */

@@ -7,6 +7,7 @@ import enemiesJson from './enemies.json';
 import layersJson from './layers.json';
 import hazardsJson from './hazards.json';
 import runJson from './run.json';
+import storyJson from './story.json';
 import type { EnemyDef, EnemyKind, HeroDef, HeroKey, LayerDef, Stats, WeaponDef, WeaponKey } from '../types.ts';
 
 type HeroEntry = Omit<HeroDef, 'stats'> & { stats: Partial<Stats> };
@@ -23,6 +24,7 @@ export const ENEMIES = enemiesJson as unknown as Record<EnemyKind, EnemyDef>;
 export const LAYERS = layersJson as unknown as LayerDef[];
 export const HAZARDS = hazardsJson;
 export const RUN = runJson;
+export const STORY = storyJson;
 
 export function heroDef(key: HeroKey): HeroDef {
   return HEROES.find((h) => h.key === key) ?? HEROES[0];
