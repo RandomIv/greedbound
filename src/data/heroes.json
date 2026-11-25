@@ -1,7 +1,8 @@
 {
   "base": {
     "maxHp": 30, "regen": 0, "armor": 0, "speed": 85, "damage": 1, "attackSpeed": 1, "crit": 0, "range": 1,
-    "pickup": 48, "projectiles": 0, "pierce": 0, "burn": 0
+    "pickup": 48, "projectiles": 0, "pierce": 0, "burn": 0,
+    "luck": 0, "greed": 0, "healOnKill": 0, "damageTaken": 1
   },
   "heroes": [
     {

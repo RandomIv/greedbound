@@ -21,7 +21,11 @@ export type StatName =
   | 'pickup' // coin pickup radius, px
   | 'projectiles' // extra bullets per shot
   | 'pierce' // extra enemies each bullet passes through
-  | 'burn'; // chance 0..1 to set an enemy on fire
+  | 'burn' // chance 0..1 to set an enemy on fire
+  | 'luck' // pushes shop rarities up
+  | 'greed' // chance 0..1 that a coin counts twice
+  | 'healOnKill' // chance 0..1 to heal 1 HP on a kill
+  | 'damageTaken'; // multiplier for damage the hero takes (1 = normal)
 
 export type Stats = Record<StatName, number>;
 
