@@ -1,6 +1,6 @@
 import Phaser from 'phaser';
 import { ARENA, ZOOM } from '../config.ts';
-import { RUN, WEAPONS, heroDef } from '../data/index.ts';
+import { RUN, heroDef } from '../data/index.ts';
 import { announce, resetHud } from '../core/hud.ts';
 import { addTestUpgrade, resetTestUpgrades } from '../logic/stats.ts';
 import type { HeroKey } from '../types.ts';
@@ -9,7 +9,7 @@ import { Arena } from '../systems/Arena.ts';
 import { Player } from '../systems/Player.ts';
 import { Projectiles } from '../systems/Projectiles.ts';
 import type { Shot } from '../systems/Projectiles.ts';
-import { Weapons } from '../systems/Weapons.ts';
+import { Arsenal } from '../systems/Arsenal.ts';
 import { Enemies } from '../systems/Enemies.ts';
 import type { Enemy } from '../systems/Enemies.ts';
 import { Coins } from '../systems/Coins.ts';
@@ -27,7 +27,7 @@ export class GameScene extends Phaser.Scene {
   arena!: Arena;
   player!: Player;
   projectiles!: Projectiles;
-  weapons!: Weapons;
+  weapons!: Arsenal;
   enemies!: Enemies;
   coins!: Coins;
   hazards!: Hazards;
@@ -53,7 +53,7 @@ export class GameScene extends Phaser.Scene {
     this.arena = new Arena(this);
     this.player = new Player(this, hero);
     this.projectiles = new Projectiles(this);
-    this.weapons = new Weapons(this, WEAPONS[hero.weapon]);
+    this.weapons = new Arsenal(this, [hero.weapon]);
     this.enemies = new Enemies(this);
     this.coins = new Coins(this);
     this.hazards = new Hazards(this);
