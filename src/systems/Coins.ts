@@ -1,6 +1,8 @@
 import Phaser from 'phaser';
 import { DEPTH } from '../config.ts';
 import { addHud } from '../core/hud.ts';
+import { coinValue } from '../logic/economy.ts';
+import { run } from '../logic/run.ts';
 import type { GameScene } from '../scenes/GameScene.ts';
 
 const POOL_SIZE = 500;
@@ -59,6 +61,7 @@ export class Coins {
   private collect(c: Phaser.GameObjects.Sprite): void {
     this.pool.killAndHide(c);
     c.anims.stop();
-    addHud(this.game.registry, 'coins', 1);
+    // contracts and greed can make one coin worth more
+    addHud(this.game.registry, 'coins', coinValue(run, this.game.player.stat('greed'), Math.random()));
   }
 }
