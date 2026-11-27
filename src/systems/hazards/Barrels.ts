@@ -2,6 +2,7 @@ import Phaser from 'phaser';
 import { DEPTH } from '../../config.ts';
 import { HAZARDS } from '../../data/index.ts';
 import { barrelCount } from '../../logic/scaling.ts';
+import { waveMods } from '../../logic/contracts.ts';
 import type { Hazard } from '../Hazards.ts';
 import type { Shot } from '../Projectiles.ts';
 import type { GameScene } from '../../scenes/GameScene.ts';
@@ -23,7 +24,7 @@ export class Barrels implements Hazard {
   enter(): void {}
 
   startWave(wave: number): void {
-    this.place(barrelCount(wave));
+    this.place(Math.round(barrelCount(wave) * waveMods.hazards)); // Volatile doubles them
   }
 
   update(): void {}

@@ -2,6 +2,7 @@ import Phaser from 'phaser';
 import { ARENA, DEPTH } from '../../config.ts';
 import { HAZARDS } from '../../data/index.ts';
 import { spikeTrapCount } from '../../logic/scaling.ts';
+import { waveMods } from '../../logic/contracts.ts';
 import type { Hazard } from '../Hazards.ts';
 import type { GameScene } from '../../scenes/GameScene.ts';
 
@@ -59,7 +60,7 @@ export class SpikeTraps implements Hazard {
 
   /** Arm more traps each wave, staggered so they do not all fire together. */
   startWave(wave: number, time: number): void {
-    const count = spikeTrapCount(wave);
+    const count = Math.round(spikeTrapCount(wave) * waveMods.hazards);
     this.traps.forEach((t, i) => {
       t.armed = i < count;
       t.next = time + S.firstDelayMs + i * S.staggerMs;
