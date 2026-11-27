@@ -1,9 +1,17 @@
 import Phaser from 'phaser';
 import { ARENA, ZOOM } from '../config.ts';
 import { RUN, heroDef } from '../data/index.ts';
-import { announce, resetHud } from '../core/hud.ts';
-import { addTestUpgrade, resetTestUpgrades } from '../logic/stats.ts';
+import { getHud, resetHud, setHud } from '../core/hud.ts';
+import { bus } from '../core/events.ts';
+import { clearModifiers, tickModifiers } from '../logic/modifiers.ts';
+import { applyItem } from '../logic/items.ts';
+import { finishContract, noContract } from '../logic/contracts.ts';
+import { newRun, run, setRun } from '../logic/run.ts';
+import { clearRun, loadRun, saveRun } from '../logic/save.ts';
+import type { RunSave } from '../logic/save.ts';
+import { isGuardianWave } from '../logic/scaling.ts';
 import type { HeroKey } from '../types.ts';
+import { toggleMute } from '../core/sound.ts';
 import { Effects } from '../systems/Effects.ts';
 import { Arena } from '../systems/Arena.ts';
 import { Player } from '../systems/Player.ts';
@@ -34,26 +42,40 @@ export class GameScene extends Phaser.Scene {
   guardians!: Guardians;
   waves!: Waves;
   private heroKey: HeroKey = 'mercenary';
+  private resume: RunSave | null = null;
+  private offs: Array<() => void> = [];
+  private ended = false;
 
   constructor() {
     super('game');
   }
 
-  /** Started from the hero select screen with { hero }. */
-  init(data: { hero?: HeroKey }): void {
+  /** Started from the hero select screen with { hero }, or from the menu with { resume: true }. */
+  init(data: { hero?: HeroKey; resume?: boolean }): void {
     this.heroKey = data.hero ?? this.heroKey;
+    this.resume = data.resume ? loadRun() : null;
+    if (this.resume) this.heroKey = this.resume.run.hero;
   }
 
   create(): void {
-    resetTestUpgrades();
+    this.ended = false;
     const hero = heroDef(this.heroKey);
+    // the build first: the hero reads max HP from it when he is made
+    clearModifiers();
+    if (this.resume) {
+      setRun(this.resume.run);
+      run.items.forEach((key, n) => applyItem(key, n));
+    } else {
+      setRun(newRun(hero.key, hero.weapon));
+    }
+    noContract(run);
     this.physics.world.setBounds(0, 0, ARENA.width, ARENA.height);
 
     this.effects = new Effects(this);
     this.arena = new Arena(this);
     this.player = new Player(this, hero);
     this.projectiles = new Projectiles(this);
-    this.weapons = new Arsenal(this, [hero.weapon]);
+    this.weapons = new Arsenal(this, run.weapons);
     this.enemies = new Enemies(this);
     this.coins = new Coins(this);
     this.hazards = new Hazards(this);
@@ -64,13 +86,89 @@ export class GameScene extends Phaser.Scene {
     this.connectCollisions();
     this.setUpCamera();
     this.setUpKeys();
+    this.listen();
     this.scene.launch('hud');
-    this.waves.begin();
+    if (this.resume) {
+      this.player.hp = Math.min(this.resume.hp, this.player.hp);
+      setHud(this.registry, { hp: this.player.hp, coins: this.resume.money, kills: this.resume.kills });
+      this.waves.resume(this.resume.nextWave, this.resume.layer);
+    } else {
+      clearRun();
+      this.waves.begin();
+    }
+  }
+
+  /** Between waves: save, then the shop (and the contract screen) on top of the paused game. */
+  intermission(next: number): void {
+    if (this.player.dead || this.ended) return;
+    if (next > RUN.waves) return;
+    saveRun({
+      run,
+      nextWave: next,
+      layer: this.arena.index,
+      money: getHud(this.registry, 'coins'),
+      kills: getHud(this.registry, 'kills'),
+      hp: this.player.hp,
+    });
+    this.player.sprite.setVelocity(0, 0);
+    this.scene.pause();
+    this.scene.launch('shop', { wave: next });
+  }
+
+  /** The shop or the contract screen is done: fight. */
+  startNextWave(next: number): void {
+    this.scene.resume();
+    this.waves.startWave(next);
+  }
+
+  /** Does the wave before `next` get a contract offer (from wave 2, not on guardian waves). */
+  hasContract(next: number): boolean {
+    return next >= 2 && !isGuardianWave(next);
+  }
+
+  /** Max HP changed in the shop: heal by the difference, never below 1 HP. */
+  buildChanged(maxHpDelta: number): void {
+    const maxHp = this.player.stat('maxHp');
+    this.player.hp = Math.max(1, Math.min(maxHp, this.player.hp + maxHpDelta));
+    setHud(this.registry, { hp: this.player.hp, maxHp });
+  }
+
+  private listen(): void {
+    this.offs = [
+      bus.on('waveEnded', () => finishContract(run)),
+      bus.on('heroDied', () => this.time.delayedCall(1800, () => this.end(false))),
+      bus.on('runWon', () => this.end(true)),
+    ];
+    this.events.once('shutdown', () => {
+      for (const off of this.offs) off();
+      this.offs = [];
+    });
+  }
+
+  /** The run is over: to the outro (won) or straight to the results. */
+  private end(won: boolean): void {
+    if (this.ended) return;
+    this.ended = true;
+    clearRun();
+    const results = {
+      won,
+      hero: this.heroKey,
+      wave: this.waves.wave,
+      layer: this.arena.layer.name,
+      layerIndex: this.arena.index,
+      kills: getHud(this.registry, 'kills'),
+      earned: run.earned,
+      contracts: run.contractsDone,
+    };
+    this.scene.stop('hud');
+    if (won) this.scene.start('story', { part: 'outro', hero: this.heroKey, next: 'results', nextData: results });
+    else this.scene.start('results', results);
   }
 
   update(): void {
     if (this.player.dead || this.waves.phase === 'won') return;
     const time = this.time.now;
+    tickModifiers(time);
     this.player.update(time);
     this.enemies.update(time);
     this.weapons.update(time);
@@ -117,25 +215,23 @@ export class GameScene extends Phaser.Scene {
 
   private setUpKeys(): void {
     const kb = this.input.keyboard!;
-    kb.on('keydown-ESC', () => this.leave('menu'));
-    kb.on('keydown-R', () => {
-      if (this.player.dead || this.waves.phase === 'won') this.leave('game');
-    });
-    // test shortcuts until the shop exists: N skips the wave (or kills the guardian), U is a fake upgrade
+    kb.on('keydown-ESC', () => this.pause());
+    kb.on('keydown-P', () => this.pause());
+    kb.on('keydown-M', () => toggleMute(this));
+    // test shortcut: N skips the wave (or kills the guardian)
     kb.on('keydown-N', () => this.waves.skip());
-    kb.on('keydown-U', () => this.testUpgrade());
     this.events.once('shutdown', () => kb.removeAllListeners());
   }
 
-  private testUpgrade(): void {
-    if (this.player.dead) return;
-    addTestUpgrade();
-    this.player.maxHpRaised(5);
-    announce(this.registry, 'Test upgrade: +25% damage, +15% fire rate, +5 HP');
+  private pause(): void {
+    if (this.player.dead || this.ended || this.waves.phase === 'won') return;
+    this.scene.pause();
+    this.scene.launch('pause');
   }
 
-  private leave(to: string): void {
+  /** Back to the menu from the pause screen. The run stays saved from the last shop. */
+  quit(): void {
     this.scene.stop('hud');
-    this.scene.start(to, { hero: this.heroKey });
+    this.scene.start('menu');
   }
 }
