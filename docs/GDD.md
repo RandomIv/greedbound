@@ -235,54 +235,46 @@ The Volatile contract doubles the hazard count. The Pit Maw's acid rain opens ex
 
 The hero grows stronger only through the shop, and enemies grow stronger every wave, so the player must keep buying well to keep up. Prices also rise with the wave, so spending early pays off.
 
-### Money
+### Coins
 
-- Enemies drop coins on death (see the Enemies table). Coins stay on the floor until the hero walks within the pickup radius.
-
-- When a wave ends, all coins left on the floor are collected automatically.
-
-- Contracts and the Gold Rush shrine multiply coin drops.
+- Enemies drop coins on death (see the Enemies table). Guardians drop 15, 20 and 30.
+- Coins stay on the floor until the hero comes within the pickup radius.
+- When a wave ends, all coins left on the floor fly to the hero.
+- Contracts multiply coin value; the greed stat makes a coin count twice by chance.
 
 ### Shop
 
-The shop opens after every wave except the last and shows 4 offers: weapons, items and stat upgrades.
+The shop opens before every wave except the first, on top of the paused game. It shows 4 offers (weapons and items), the hero's build and stats, and a guide line.
 
-- **Buy:** the offer is added to the build. Weapons need a free slot (6 slots).
-
-- **Sell:** a weapon sells for 50% of its price.
-
+- **Buy:** the offer joins the build. A weapon needs a free slot (3 slots).
+- **Sell:** click a weapon in the build to sell it for 50% of its current price. The hero always keeps at least one weapon.
 - **Reroll:** new offers for 2 coins + 1 per wave; each extra reroll in the same shop costs 1 more.
-
 - **Lock:** a locked offer stays for the next shop.
+- **Prices:** base price × (1 + 0.1 × (wave − 1)).
 
-- **Merge (stretch goal):** two identical weapons of the same tier combine into one of the next tier.
+| Rarity    | Chance on wave 1 | Chance on wave 14 | Example                                 |
+|-----------|------------------|-------------------|-----------------------------------------|
+| Common    | 85%              | 40%               | Bandage: +3 max HP                      |
+| Uncommon  | 15%              | 35%               | Quick Hands: +12% attack speed          |
+| Rare      | 0%               | 20%               | Drill Bits: +1 pierce on all weapons    |
+| Legendary | 0%               | 5%                | Twin Fang: +1 bullet per shot, +15% attack speed |
 
-- Offer prices: base price × (1 + 0.1 × (wave − 1)).
+Chances change in a straight line from wave 1 to wave 14. Luck moves chance from Common to the higher rarities.
 
-| Rarity    | Chance on wave 1 | Chance on wave 14 | Example                    |
-|-----------|------------------|-------------------|----------------------------|
-| Common    | 85%              | 40%               | +3 max HP                  |
-| Uncommon  | 15%              | 35%               | +10% attack speed          |
-| Rare      | 0%               | 20%               | +1 pierce on all weapons   |
-| Legendary | 0%               | 5%                | Every 5th shot fires twice |
+There are 23 items and 3 weapons in the shop (src/data/items.json). Items are passive stat modifiers and stack, for example:
 
-Luck shifts these chances toward higher rarities. Exact values live in the balance file.
+- Worn Boots (+6 move speed), Herb Pouch (+0.25 HP per second), Rusty Magnet (+20% pickup radius);
+- Torch Oil (8% chance to set enemies on fire), Bat Fang (10% chance to heal 1 HP on a kill), Fat Purse (15% chance a coin counts twice);
+- Split Barrel (+1 bullet per shot, −10% damage), Berserker Mask (+25% damage, −5 max HP);
+- Crown of Greed (50% chance a coin counts twice, +20 luck), Dragon Heart (+20 max HP, 15% burn chance).
 
-### Weapons
+### Loot chests
 
-| Weapon       | Damage        | Cooldown | Range  | Special                                            | Base price |
-|--------------|---------------|----------|--------|----------------------------------------------------|------------|
-| Pistol       | 8             | 0.8 s    | 400 px | None                                               | 15         |
-| SMG          | 3             | 0.2 s    | 300 px | Slight spread                                      | 25         |
-| Shotgun      | 4 × 5 pellets | 1.2 s    | 220 px | Wide spread, knockback                             | 30         |
-| Rifle        | 20            | 1.4 s    | 650 px | Pierces 2 enemies                                  | 35         |
-| Flamethrower | 2 per tick    | 0.1 s    | 160 px | Sets enemies on fire (3 damage per second for 3 s) | 40         |
-
-Items are passive stat boosts and small effects (for example, +20% pickup radius, or 10% chance to heal 1 HP on kill). The full list of about 25 items is kept in items.json, maintained by Yulia and Vlad.
+An elite drops a chest with a 35% chance (always under the Elite Hunt contract). Walking over it opens it: a free random item (a little better than the shop's) and 6 coins.
 
 ### Enemy scaling
 
-Every wave, enemy HP, damage and count go up, and new enemy types join (see the Enemies table). Starting formulas, for wave number n:
+Every wave, enemy HP, damage and count go up, and new enemy types join. For wave number n:
 
 ```
 HP(n) = HP_base * (1 + 0.25 * (n - 1))
@@ -290,17 +282,15 @@ Damage(n) = Damage_base * (1 + 0.12 * (n - 1))
 Enemies per wave(n) = 15 * 1.12^(n - 1)
 ```
 
-On wave 14 an enemy has 4.25 times its base HP and about 2.6 times its base damage, and about 65 enemies spawn. Elites appear from wave 6 with a 5% chance per spawn, rising by 1% per wave.
+On wave 14 an enemy has 4.25 times its base HP and about 2.6 times its base damage, and about 65 enemies spawn. Elites appear from wave 6 with a 5% chance per spawn, rising by 1% per wave. Guardian HP does not scale.
 
 ### Saving
 
 The game saves to the browser's localStorage:
 
-- the current run, at the start of every shop visit, so a closed tab can resume from the shop;
-
-- settings (music and sound volume);
-
-- records: best wave reached, total runs, total kills, wins per character.
+- the current run, at the start of every shop visit; Continue in the main menu resumes it from that shop;
+- records: best wave, total runs, total kills, wins per hero (Records in the main menu);
+- settings: sound on or off.
 
 ## Design style
 
