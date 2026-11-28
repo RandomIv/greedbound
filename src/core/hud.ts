@@ -21,6 +21,15 @@ export interface HudData {
   messageId: number; // goes up by one with every announcement
   dead: boolean;
   won: boolean;
+  contract: string; // name of the signed contract, '' when none
+  buffs: BuffIcon[]; // active shrine buffs, drawn under the HP bar
+}
+
+/** One active shrine buff for the HUD. */
+export interface BuffIcon {
+  frame: number; // frame in the 'buffs' sheet
+  left: number; // 0..1 of the time left
+  text: string; // a small number on the icon (Aegis hits left), '' for none
 }
 
 type Registry = Phaser.Data.DataManager;
@@ -30,7 +39,7 @@ export function resetHud(reg: Registry, start: Pick<HudData, 'heroName' | 'hp' |
   const data: HudData = {
     coins: 0, kills: 0, wave: 0, layerName: '', timeLeft: 0,
     guardianName: '', guardianHp: 0, guardianMax: 0,
-    message: '', messageId: 0, dead: false, won: false,
+    message: '', messageId: 0, dead: false, won: false, contract: '', buffs: [],
     ...start,
   };
   reg.set(data);
