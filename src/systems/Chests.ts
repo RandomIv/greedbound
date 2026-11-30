@@ -2,7 +2,7 @@ import Phaser from 'phaser';
 import { DEPTH } from '../config.ts';
 import { ITEMS, SHRINES } from '../data/index.ts';
 import { bus } from '../core/events.ts';
-import { announce } from '../core/hud.ts';
+import { addHud, announce } from '../core/hud.ts';
 import { waveMods } from '../logic/contracts.ts';
 import { run } from '../logic/run.ts';
 import { applyItem, itemMaxHp } from '../logic/items.ts';
@@ -78,14 +78,15 @@ export class Chests {
     for (const c of this.chests) {
       if (c.opening) continue;
       c.opening = true;
-      this.reward(c.sprite.x, c.sprite.y);
+      this.reward(c.sprite.x, c.sprite.y, true);
       c.sprite.destroy();
     }
     this.chests = [];
   }
 
   /** a random item (no weapons, slots could be full) and a few coins */
-  private reward(x: number, y: number): void {
+  /** `direct`: the wave is already over, coins go straight to the purse */
+  private reward(x: number, y: number, direct = false): void {
     const wave = Math.max(1, this.game.waves.wave);
     const rarity = rollRarity(rarityChances(wave, this.game.player.stat('luck') + LUCK_BONUS), Math.random());
     let list = ITEMS.filter((i) => i.kind === 'item' && i.rarity === rarity);
@@ -94,7 +95,12 @@ export class Chests {
     run.items.push(item.key);
     applyItem(item.key, run.items.length - 1);
     this.game.buildChanged(itemMaxHp(item.key));
-    for (let i = 0; i < C.coins; i++) this.game.coins.drop(x + Phaser.Math.Between(-10, 10), y + Phaser.Math.Between(-5, 5));
+    if (direct) {
+      addHud(this.game.registry, 'coins', C.coins);
+      run.earned += C.coins;
+    } else {
+      for (let i = 0; i < C.coins; i++) this.game.coins.drop(x + Phaser.Math.Between(-10, 10), y + Phaser.Math.Between(-5, 5));
+    }
     this.game.effects.burst('puff', x, y - 8, 1.4);
     announce(this.game.registry, `Chest: ${item.name}\n${item.desc}`);
   }
