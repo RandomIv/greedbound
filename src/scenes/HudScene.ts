@@ -1,10 +1,14 @@
 import Phaser from 'phaser';
 import { label } from '../core/ui.ts';
 import { getHud } from '../core/hud.ts';
+import type { BuffIcon } from '../core/hud.ts';
 
-// Screen overlay: HP, coins, kills, wave and layer, wave timer, guardian health bar,
-// big announcements (wave start, layer name, "the seal weakens"), death and ending screens.
-// Everything is read from the registry through src/core/hud.ts; the game's systems write it.
+// Screen overlay during the fight. Top left: HP and coins, shrine buffs under the HP bar.
+// Top middle: wave, layer and timer. Top right: the signed contract and kills.
+// Bottom: the guardian's health bar. Middle: big announcements.
+// Everything is read from the registry (src/core/hud.ts); the game's systems write it.
+
+const BUFF = { x: 24, y: 112, size: 48, gap: 8 };
 
 export class HudScene extends Phaser.Scene {
   private bar!: Phaser.GameObjects.Graphics;
@@ -13,10 +17,14 @@ export class HudScene extends Phaser.Scene {
   private killText!: Phaser.GameObjects.Text;
   private waveText!: Phaser.GameObjects.Text;
   private timeText!: Phaser.GameObjects.Text;
+  private contractTitle!: Phaser.GameObjects.Text;
+  private contractText!: Phaser.GameObjects.Text;
   private bossText!: Phaser.GameObjects.Text;
   private announce!: Phaser.GameObjects.Text;
+  private buffIcons: Phaser.GameObjects.Image[] = [];
+  private buffTexts: Phaser.GameObjects.Text[] = [];
   private lastMessage = 0;
-  private endShown = false;
+  private lastCoins = 0;
 
   constructor() {
     super('hud');
@@ -24,17 +32,30 @@ export class HudScene extends Phaser.Scene {
 
   create(): void {
     this.lastMessage = 0;
-    this.endShown = false;
+    this.lastCoins = 0;
+    this.buffIcons = [];
+    this.buffTexts = [];
     this.bar = this.add.graphics();
-    this.hpText = label(this, 140, 34, '', 16).setOrigin(0.5);
-    this.add.sprite(40, 78, 'coin').setScale(4).play('coin-spin');
-    this.coinText = label(this, 70, 78, '', 24).setOrigin(0, 0.5);
-    this.killText = label(this, 1240, 34, '', 20).setOrigin(1, 0.5);
+    this.hpText = label(this, 140, 34, '', 16);
+    this.add.sprite(36, 78, 'coin').setScale(4).play('coin-spin');
+    this.coinText = label(this, 62, 78, '', 26, '#ffd08a').setOrigin(0, 0.5);
+
     this.waveText = label(this, 640, 28, '', 22);
-    this.timeText = label(this, 640, 62, '', 28);
+    this.timeText = label(this, 640, 64, '', 30);
+
+    this.contractTitle = label(this, 1256, 28, '', 14, '#9a8aa8').setOrigin(1, 0.5);
+    this.contractText = label(this, 1256, 52, '', 20, '#ff8a6a').setOrigin(1, 0.5);
+    this.killText = label(this, 1256, 84, '', 18).setOrigin(1, 0.5);
+
     this.bossText = label(this, 640, 628, '', 20, '#a8fff4');
-    this.announce = label(this, 640, 220, '', 40, '#ffd08a').setAlpha(0).setAlign('center').setLineSpacing(8);
-    label(this, 640, 700, 'WASD move   N skip wave (test)   U fake shop upgrade (test)   ESC menu', 14, '#9a8aa8');
+    this.announce = label(this, 640, 220, '', 38, '#ffd08a').setAlpha(0).setAlign('center').setLineSpacing(8);
+    label(this, 640, 702, 'WASD move   ESC / P pause   M mute   N skip wave (test)', 14, '#6a5a78');
+
+    for (let i = 0; i < 3; i++) {
+      const x = BUFF.x + i * (BUFF.size + BUFF.gap) + BUFF.size / 2;
+      this.buffIcons.push(this.add.image(x, BUFF.y, 'buffs', 0).setScale(BUFF.size / 16).setVisible(false));
+      this.buffTexts.push(label(this, x + 14, BUFF.y + 14, '', 16).setVisible(false));
+    }
   }
 
   update(): void {
@@ -48,14 +69,30 @@ export class HudScene extends Phaser.Scene {
     g.fillStyle(0xe0584e, 1).fillRect(24, 24, (232 * Math.max(0, hp)) / max, 20);
     g.fillStyle(0xff9a6e, 1).fillRect(24, 24, (232 * Math.max(0, hp)) / max, 4);
     this.hpText.setText(`${Math.ceil(hp)} / ${max}`);
-    this.coinText.setText(String(getHud(r, 'coins')));
-    this.killText.setText(`kills ${getHud(r, 'kills')}`);
+
+    const coins = getHud(r, 'coins');
+    this.coinText.setText(String(coins));
+    if (coins > this.lastCoins) {
+      // a little bounce on pickup
+      this.tweens.killTweensOf(this.coinText);
+      this.coinText.setScale(1.15);
+      this.tweens.add({ targets: this.coinText, scale: 1, duration: 120 });
+    }
+    this.lastCoins = coins;
 
     const wave = getHud(r, 'wave');
     const layer = getHud(r, 'layerName');
     this.waveText.setText(wave > 0 ? `Wave ${wave} / ${getHud(r, 'waveMax')}   -   ${layer}` : layer);
     const left = getHud(r, 'timeLeft');
     this.timeText.setText(left > 0 ? `${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}` : '');
+    this.timeText.setColor(left > 0 && left <= 5 ? '#ff8a6a' : '#f4ecdc');
+
+    const contract = getHud(r, 'contract');
+    this.contractTitle.setText(contract ? 'CONTRACT' : '');
+    this.contractText.setText(contract);
+    this.killText.setText(`kills ${getHud(r, 'kills')}`);
+
+    this.drawBuffs(g, getHud(r, 'buffs') ?? []);
 
     // guardian health bar
     const guardianMax = getHud(r, 'guardianMax');
@@ -82,20 +119,21 @@ export class HudScene extends Phaser.Scene {
       const long = message.includes('\n');
       this.tweens.add({ targets: this.announce, alpha: 1, scale: 1, duration: 250, hold: long ? 2000 : 1300, yoyo: true });
     }
+  }
 
-    const won = getHud(r, 'won');
-    if (!this.endShown && (getHud(r, 'dead') || won)) {
-      this.endShown = true;
-      this.add.rectangle(0, 0, 1280, 720, 0x0d0812, won ? 0.75 : 0.6).setOrigin(0);
-      if (won) {
-        label(this, 640, 290, 'THE SEAL IS BROKEN', 64, '#ff6a2a');
-        label(this, 640, 360, 'You came for treasure. Far below, something opens its eyes.', 22, '#c8b8d8');
-        label(this, 640, 400, `coins ${getHud(r, 'coins')}   kills ${getHud(r, 'kills')}`, 22, '#ffd08a');
-      } else {
-        label(this, 640, 330, 'YOU DIED', 64, '#e0584e');
-        label(this, 640, 380, `reached wave ${wave}, ${layer}`, 22, '#c8b8d8');
-      }
-      label(this, 640, 460, '[R] try again    [ESC] menu', 24);
-    }
+  /** shrine buffs: icon, a bar that shrinks under it, Aegis hits left */
+  private drawBuffs(g: Phaser.GameObjects.Graphics, buffs: BuffIcon[]): void {
+    this.buffIcons.forEach((icon, i) => {
+      const b = buffs[i];
+      icon.setVisible(!!b);
+      this.buffTexts[i].setVisible(!!b && b.text !== '');
+      if (!b) return;
+      icon.setFrame(b.frame);
+      this.buffTexts[i].setText(b.text);
+      const x = BUFF.x + i * (BUFF.size + BUFF.gap);
+      const y = BUFF.y + BUFF.size / 2 + 4;
+      g.fillStyle(0x140c1c, 1).fillRect(x, y, BUFF.size, 6);
+      g.fillStyle(0xa8fff4, 1).fillRect(x + 1, y + 1, (BUFF.size - 2) * b.left, 4);
+    });
   }
 }
