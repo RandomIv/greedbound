@@ -52,6 +52,12 @@ export const ANIMS: AnimDef[] = [
   { key: 'rune', sheet: 'rune', start: 0, end: 1, frameRate: 10, repeat: -1 },
   { key: 'puff', sheet: 'puff', start: 0, end: 4, frameRate: 18, repeat: 0 },
   { key: 'flash', sheet: 'flash', start: 0, end: 1, frameRate: 24, repeat: 0 },
+  // shrines (frame = type * 2 + k), the elite chest
+  { key: 'shrine-magnet', sheet: 'shrines', start: 0, end: 1, frameRate: 3, repeat: -1 },
+  { key: 'shrine-aegis', sheet: 'shrines', start: 2, end: 3, frameRate: 3, repeat: -1 },
+  { key: 'shrine-piercing', sheet: 'shrines', start: 4, end: 5, frameRate: 3, repeat: -1 },
+  { key: 'chest-shake', sheet: 'chest', start: 0, end: 0, frameRate: 12, repeat: 3, frames: [0, 1] },
+  { key: 'chest-open', sheet: 'chest', start: 2, end: 3, frameRate: 8, repeat: 0 },
   // hazards
   { key: 'barrel-fuse', sheet: 'barrel', start: 1, end: 2, frameRate: 10, repeat: -1 },
   { key: 'explosion', sheet: 'explosion', start: 0, end: 5, frameRate: 16, repeat: 0 },
