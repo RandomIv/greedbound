@@ -1,10 +1,16 @@
 import Phaser from 'phaser';
 import { floor, label } from '../core/ui.ts';
+import { button } from '../core/button.ts';
 import { HEROES, WEAPONS } from '../data/index.ts';
 
-// Pick one of the three heroes. Each hero has one weapon for the whole run.
-// Placeholder for testing: the real select screen is Vlad's (menus and UI screens).
-// The only contract with the game: this.scene.start('game', { hero: 'mercenary' | 'brawler' | 'sharpshooter' }).
+// Pick one of the three heroes (click a card, or A / D / 1 2 3), then the intro story.
+// The game itself starts with this.scene.start('game', { hero }).
+
+const DETAIL: Record<string, string> = {
+  pistol: 'medium range, steady',
+  shotgun: '5 pellets, close range, knockback',
+  rifle: 'long range, pierces enemies',
+};
 
 export class SelectScene extends Phaser.Scene {
   private index = 0;
@@ -20,26 +26,33 @@ export class SelectScene extends Phaser.Scene {
     this.frames = [];
     this.sprites = [];
     floor(this, width, height, 5);
-    this.add.rectangle(0, 0, width, height, 0x0d0812, 0.6).setOrigin(0);
-    label(this, width / 2, 70, 'Choose your fighter', 44, '#ffb347');
+    this.add.rectangle(0, 0, width, height, 0x0d0812, 0.65).setOrigin(0);
+    label(this, width / 2, 60, 'Choose your fighter', 44, '#ffb347');
 
     HEROES.forEach((h, i) => {
       const x = width / 2 + (i - 1) * 390;
-      const card = this.add.rectangle(x, 380, 340, 520, 0x1a1022, 0.85).setStrokeStyle(4, 0x45304f);
+      const card = this.add.rectangle(x, 360, 340, 500, 0x1a1022, 0.9).setStrokeStyle(4, 0x45304f);
+      card.setInteractive({ useHandCursor: true });
+      card.on('pointerover', () => this.pick(i));
+      card.on('pointerdown', () => {
+        this.pick(i);
+        this.go();
+      });
       this.frames.push(card);
-      this.add.image(x, 352, 'shadow').setScale(6);
-      const s = this.add.sprite(x, 340, h.sheet).setScale(7).setOrigin(0.5, 30 / 32).play(`${h.sheet === 'hero' ? 'hero' : h.key}-idle`);
+      this.add.image(x, 312, 'shadow').setScale(6);
+      const s = this.add.sprite(x, 300, h.sheet).setScale(7).setOrigin(0.5, 30 / 32).play(`${h.sheet}-idle`);
       this.sprites.push(s);
-      label(this, x, 400, `[${i + 1}]  ${h.name}`, 30);
+      label(this, x, 360, `[${i + 1}]  ${h.name}`, 30);
       const w = WEAPONS[h.weapon];
-      label(this, x, 450, w.name, 24, '#ffd08a');
-      const detail = h.weapon === 'pistol' ? 'medium range, steady' : h.weapon === 'shotgun' ? `${w.pellets} pellets, close range, knockback` : 'long range, pierces enemies';
-      label(this, x, 482, detail, 16, '#c8b8d8');
-      label(this, x, 530, h.bonus, 18, '#98d850');
-      label(this, x, 562, h.drawback, 18, '#e0584e');
+      label(this, x, 408, w.name, 24, '#ffd08a');
+      label(this, x, 438, DETAIL[h.weapon] ?? '', 16, '#c8b8d8');
+      label(this, x, 490, h.bonus, 18, '#98d850');
+      label(this, x, 522, h.drawback, 18, '#e0584e');
+      label(this, x, 570, `HP ${h.stats.maxHp}   armor ${h.stats.armor}`, 16, '#9a8aa8');
     });
 
-    label(this, width / 2, 685, 'A / D or 1 2 3 to choose     ENTER to start     ESC back', 18, '#9a8aa8');
+    button(this, width / 2 - 160, 660, 260, 52, 'Back  [Esc]', () => this.scene.start('menu'));
+    button(this, width / 2 + 160, 660, 260, 52, 'Start  [Enter]', () => this.go());
     this.pick(Number(this.registry.get('heroIndex') ?? 0));
 
     const kb = this.input.keyboard!;
@@ -64,6 +77,7 @@ export class SelectScene extends Phaser.Scene {
 
   private go(): void {
     this.registry.set('heroIndex', this.index);
-    this.scene.start('game', { hero: HEROES[this.index].key });
+    const hero = HEROES[this.index].key;
+    this.scene.start('story', { part: 'intro', hero, next: 'game', nextData: { hero } });
   }
 }
