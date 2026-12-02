@@ -8,7 +8,7 @@ import type { BuffIcon } from '../core/hud.ts';
 // Bottom: the guardian's health bar. Middle: big announcements.
 // Everything is read from the registry (src/core/hud.ts); the game's systems write it.
 
-const BUFF = { x: 24, y: 112, size: 48, gap: 8 };
+const BUFF = { x: 24, y: 136, size: 48, gap: 8 };
 
 export class HudScene extends Phaser.Scene {
   private bar!: Phaser.GameObjects.Graphics;
