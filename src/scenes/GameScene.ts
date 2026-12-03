@@ -12,6 +12,7 @@ import type { RunSave } from '../logic/save.ts';
 import { isGuardianWave } from '../logic/scaling.ts';
 import type { HeroKey } from '../types.ts';
 import { toggleMute } from '../core/sound.ts';
+import { sfx } from '../core/audio.ts';
 import { Effects } from '../systems/Effects.ts';
 import { Arena } from '../systems/Arena.ts';
 import { Player } from '../systems/Player.ts';
@@ -27,6 +28,7 @@ import { Waves } from '../systems/Waves.ts';
 import { Shrines } from '../systems/Shrines.ts';
 import { Chests } from '../systems/Chests.ts';
 import { Lighting } from '../systems/Lighting.ts';
+import { GameSounds } from '../systems/GameSounds.ts';
 
 // A run of the game. This scene only builds the systems, connects their collisions
 // and updates them in order each frame; the game rules live in src/systems/.
@@ -47,6 +49,7 @@ export class GameScene extends Phaser.Scene {
   shrines!: Shrines;
   chests!: Chests;
   lighting!: Lighting;
+  sounds!: GameSounds;
   private heroKey: HeroKey = 'mercenary';
   private resume: RunSave | null = null;
   private offs: Array<() => void> = [];
@@ -90,6 +93,7 @@ export class GameScene extends Phaser.Scene {
     this.shrines = new Shrines(this);
     this.chests = new Chests(this);
     this.lighting = new Lighting(this);
+    this.sounds = new GameSounds(this);
     resetHud(this.registry, { heroName: hero.name, hp: this.player.hp, maxHp: this.player.hp, waveMax: RUN.waves });
 
     this.connectCollisions();
@@ -189,6 +193,7 @@ export class GameScene extends Phaser.Scene {
     this.shrines.update(time);
     this.chests.update();
     this.lighting.update(time);
+    this.sounds.update();
     this.coins.update();
     this.projectiles.update(time);
   }
@@ -240,6 +245,7 @@ export class GameScene extends Phaser.Scene {
 
   private pause(): void {
     if (this.player.dead || this.ended || this.waves.phase === 'won') return;
+    sfx(this, 'pause');
     this.scene.pause();
     this.scene.launch('pause');
   }
