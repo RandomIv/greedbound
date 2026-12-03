@@ -5,6 +5,7 @@ import { bus } from '../core/events.ts';
 import { addHud } from '../core/hud.ts';
 import { enemyDamage, enemyHp } from '../logic/scaling.ts';
 import { waveMods } from '../logic/contracts.ts';
+import { sfx } from '../core/audio.ts';
 import type { EnemyDef, EnemyKind } from '../types.ts';
 import type { GameScene } from '../scenes/GameScene.ts';
 
@@ -228,6 +229,7 @@ export class Enemies {
   damage(e: Enemy, amount: number, hit: Hit = {}): void {
     if (!e.active) return;
     e.hp -= amount;
+    sfx(this.game, hit.crit ? 'crit' : 'hit');
     e.setTintFill(hit.crit ? TINT.crit : hit.tint ?? TINT.hit);
     const gen = e.gen;
     this.game.time.delayedCall(FLASH_MS, () => {
@@ -314,6 +316,7 @@ export class Enemies {
 
   /** Spitter: open wide and spit an acid glob at the hero. */
   private spit(e: Enemy): void {
+    sfx(this.game, 'spit');
     e.attacking = true;
     e.play('spitter-spit');
     const gen = e.gen;
@@ -335,6 +338,7 @@ export class Enemies {
 
   /** Brute: crouch and snort, then run in a straight line. */
   private charge(e: Enemy, ux: number, uy: number): void {
+    sfx(this.game, 'charge');
     e.attacking = true;
     e.setVelocity(0, 0);
     e.play('brute-wind');
