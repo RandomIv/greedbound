@@ -3,6 +3,7 @@ import { ARENA, DEPTH } from '../../config.ts';
 import { HAZARDS } from '../../data/index.ts';
 import { lavaPoolCount } from '../../logic/scaling.ts';
 import { waveMods } from '../../logic/contracts.ts';
+import { sfx } from '../../core/audio.ts';
 import { insideEllipse } from '../../logic/combat.ts';
 import type { Hazard } from '../Hazards.ts';
 import type { GameScene } from '../../scenes/GameScene.ts';
@@ -79,6 +80,7 @@ export class LavaPools implements Hazard {
   private updatePool(p: Pool, time: number): void {
     if (!p.burning && time >= p.endsAt) {
       p.burning = true;
+      sfx(this.game, 'lava');
       p.warning.setVisible(false);
       p.lava = this.game.add.sprite(p.x, p.y, 'lava').setDepth(DEPTH.floorMark).setScale(LAVA_SCALE).play('lava').setAlpha(0);
       this.game.tweens.add({ targets: p.lava, alpha: 1, duration: 200 });

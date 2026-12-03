@@ -1,6 +1,7 @@
 import Phaser from 'phaser';
 import { DEPTH } from '../config.ts';
 import type { GameScene } from '../scenes/GameScene.ts';
+import { sfx } from '../core/audio.ts';
 
 const DANGER = 0xff3b3b;
 const SHOCK = 0xffb347;
@@ -16,6 +17,7 @@ export class Effects {
 
   /** Play a one-shot animation (its texture and animation share the key), then remove it. */
   burst(key: string, x: number, y: number, scale = 1, depth: number = DEPTH.effect): Phaser.GameObjects.Sprite {
+    if (key === 'explosion') sfx(this.game, 'explode');
     const s = this.game.add.sprite(x, y, key).setDepth(depth).setScale(scale).play(key);
     s.once('animationcomplete', () => s.destroy());
     return s;
@@ -27,6 +29,7 @@ export class Effects {
 
   /** A red cross where something is about to appear; `then` runs after 0.9 s if the fight is still on. */
   spawnMark(x: number, y: number, size: number, then: () => void): void {
+    sfx(this.game, 'spawn');
     const g = this.game.add.graphics().setDepth(DEPTH.floorMark);
     g.lineStyle(size > 6 ? 3 : 2, DANGER, 1);
     g.lineBetween(x - size, y - size, x + size, y + size);
@@ -56,6 +59,7 @@ export class Effects {
 
   /** An orange ring rolling outwards over the floor. */
   shockRing(x: number, y: number, radius: number, squash: number): void {
+    sfx(this.game, 'slam');
     const ring = this.game.add.circle(x, y, radius, SHOCK, 0).setStrokeStyle(3, SHOCK, 1).setDepth(DEPTH.floorMark + 1).setScale(0.1, 0.07);
     this.game.tweens.add({ targets: ring, scaleX: 1, scaleY: squash, alpha: 0, duration: 380, onComplete: () => ring.destroy() });
   }

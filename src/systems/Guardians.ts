@@ -1,4 +1,5 @@
 import Phaser from 'phaser';
+import { sfx } from '../core/audio.ts';
 import { ARENA } from '../config.ts';
 import { bus } from '../core/events.ts';
 import { setHud } from '../core/hud.ts';
@@ -40,6 +41,7 @@ export class Guardians {
 
   /** Mark the spot, then bring the guardian in: away from the hero, or the Pit Maw in the middle. */
   arrive(kind: GuardianKind): void {
+    sfx(this.game, 'roar');
     const player = this.game.player;
     const x = ARENA.width / 2;
     const y = kind === 'maw' ? ARENA.height / 2 + 8 : Phaser.Math.Clamp(player.y < ARENA.height / 2 ? ARENA.height - 90 : 110, 80, ARENA.height - 40);
@@ -113,6 +115,7 @@ export class Guardians {
 
   /** Call up enemies around the guardian (red crosses first). */
   summon(e: Enemy, kind: EnemyKind, count: number, elite = false): void {
+    sfx(this.game, 'summon');
     this.windUp(e);
     this.game.effects.shake(400, 0.004);
     for (let i = 0; i < count; i++) {
