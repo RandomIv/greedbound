@@ -15,6 +15,12 @@ npm run build      # production build into dist/
 npm run typecheck
 ```
 
+`npm run sounds` rebuilds only the sounds: `sfx/*.ts` -> `public/assets/audio/*.wav` and
+`src/generated/sounds.json`. Like the sprites, every sound is made in code by a tiny synth
+(`sfx/lib.ts`): effects in `sfx/effects.ts`, background loops (one per layer and a calm one
+for the shop and menus) in `sfx/ambient.ts`. In the game, `sfx(scene, key)` and `playMusic(scene, key)`
+from `src/core/audio.ts`; volumes and how often a sound may repeat are at the top of that file.
+
 `npm run sprites` rebuilds only the sprite sheets: `art/*.ts` -> `public/assets/*.png`,
 `src/generated/sheets.json`, and enlarged previews in `preview/` (not committed).
 
@@ -22,7 +28,8 @@ npm run typecheck
 
 ```
 art/              sprites as text grids, one file per character or set
-tools/            sprite build script and a small PNG encoder
+sfx/              sound effects and loops as synth recipes
+tools/            sprite and sound build scripts, small PNG and WAV encoders
 src/
   main.ts         Phaser config and scene list
   config.ts       screen, arena, camera zoom, draw order
