@@ -4,6 +4,7 @@ import { button } from '../core/button.ts';
 import type { Button } from '../core/button.ts';
 import { getHud, setHud } from '../core/hud.ts';
 import { toggleMute } from '../core/sound.ts';
+import { playMusic, sfx } from '../core/audio.ts';
 import { LAYERS, SHOP, WEAPONS, itemDef } from '../data/index.ts';
 import { run } from '../logic/run.ts';
 import type { Offer } from '../logic/run.ts';
@@ -58,6 +59,7 @@ export class ShopScene extends Phaser.Scene {
 
   create(): void {
     this.gs = this.scene.get('game') as GameScene;
+    playMusic(this, 'amb-shop');
     this.cards = [];
     this.buildObjs = [];
     this.hovered = -1;
@@ -120,7 +122,8 @@ export class ShopScene extends Phaser.Scene {
 
   private reroll(): void {
     const cost = this.rerollPrice();
-    if (this.money < cost) return this.say('Not enough coins');
+    if (this.money < cost) return this.deny('Not enough coins');
+    sfx(this, 'reroll');
     if (run.freeRerolls > 0) run.freeRerolls -= 1;
     else {
       this.money -= cost;
@@ -139,6 +142,7 @@ export class ShopScene extends Phaser.Scene {
   private toggleLock(i: number): void {
     if (i < 0 || !run.offers[i] || !run.offers[i].key) return;
     run.locked[i] = !run.locked[i];
+    sfx(this, 'lock');
     this.drawCards();
   }
 
@@ -148,9 +152,10 @@ export class ShopScene extends Phaser.Scene {
     const item = itemDef(offer.key);
     if (!item) return;
     if (!canBuy(this.money, offer, item, this.gs.weapons.list.length)) {
-      return this.say(this.money < offer.price ? 'Not enough coins' : 'No free weapon slot (6 max), sell one first');
+      return this.deny(this.money < offer.price ? 'Not enough coins' : 'No free weapon slot (6 max), sell one first');
     }
     this.money -= offer.price;
+    sfx(this, 'buy');
     if (item.kind === 'weapon' && item.weapon) {
       this.gs.weapons.add(item.weapon);
       run.weapons.push(item.weapon);
@@ -170,12 +175,13 @@ export class ShopScene extends Phaser.Scene {
 
   private sell(i: number): void {
     const key = run.weapons[i];
-    if (run.weapons.length <= 1) return this.say('You need at least one weapon');
+    if (run.weapons.length <= 1) return this.deny('You need at least one weapon');
     const item = itemDef(`w-${key}`);
     if (!item || !this.gs.weapons.removeAt(i)) return;
     run.weapons.splice(i, 1);
     const got = sellPrice(item, this.wave);
     this.money += got;
+    sfx(this, 'sell');
     this.say(`Sold ${item.name} for ${got}`);
     this.drawBuild();
     this.refresh();
@@ -191,6 +197,11 @@ export class ShopScene extends Phaser.Scene {
     } else {
       this.gs.startNextWave(this.next);
     }
+  }
+
+  private deny(s: string): void {
+    sfx(this, 'deny');
+    this.say(s);
   }
 
   private say(s: string): void {

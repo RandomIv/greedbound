@@ -5,6 +5,7 @@ import { LAYERS, heroDef } from '../data/index.ts';
 import { addRunToRecords } from '../logic/save.ts';
 import { deathLine } from '../logic/guide.ts';
 import type { HeroKey } from '../types.ts';
+import { playMusic } from '../core/audio.ts';
 
 // After a run, won or lost: wave reached, kills, coins earned, contracts done, records.
 
@@ -37,6 +38,7 @@ export class ResultsScene extends Phaser.Scene {
     floor(this, width, height, 5, 0, layer.floor, layer.floorWeights);
     this.add.rectangle(0, 0, width, height, 0x0d0812, 0.8).setOrigin(0);
     this.cameras.main.fadeIn(400, 0, 0, 0);
+    playMusic(this, 'amb-shop');
 
     const { records, newBest } = addRunToRecords(r.hero, r.wave, r.kills, r.won);
 

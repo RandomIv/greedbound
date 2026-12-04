@@ -6,6 +6,7 @@ import { itemDef } from '../data/index.ts';
 import { run } from '../logic/run.ts';
 import { freeUpgrade, noContract, offerContracts, signContract } from '../logic/contracts.ts';
 import { applyItem, itemMaxHp } from '../logic/items.ts';
+import { sfx } from '../core/audio.ts';
 import type { ContractDef } from '../types.ts';
 import type { GameScene } from './GameScene.ts';
 
@@ -80,6 +81,7 @@ export class ContractScene extends Phaser.Scene {
       setHud(reg, { contract: '' });
     } else {
       const c = this.offers[i];
+      sfx(this, 'sign');
       const money = signContract(run, c.key, getHud(reg, 'coins'));
       setHud(reg, { coins: money, contract: c.name });
       if (c.key === 'tax') {
