@@ -9,8 +9,14 @@ import type { GameScene } from '../scenes/GameScene.ts';
 const EXTRA_SHOT_SPREAD = 0.12; // radians between extra bullets on single-shot guns
 const PELLET_JITTER = 0.08;
 const SHOT_BOX = 5;
+// A guardian this close (and in weapon range) is shot first, even with smaller enemies nearer.
+// About half a screen at zoom 3, so the boss gets focus once you walk up to it.
+const GUARDIAN_FOCUS = 140;
 
-/** The hero's one weapon: finds the nearest enemy in range, fires on its own, and resolves bullet hits. */
+/**
+ * The hero's one weapon: finds a target in range (a nearby guardian first, else the nearest
+ * enemy), fires on its own, and resolves bullet hits.
+ */
 export class Weapons {
   readonly def: WeaponDef;
   private readonly game: GameScene;
@@ -26,7 +32,7 @@ export class Weapons {
     if (time < this.nextFire || !this.game.waves.fighting || player.locked) return;
     const w = this.def;
     const range = w.range * player.stat('range');
-    const target = enemies.nearest(player.x, player.y, range);
+    const target = this.pickTarget(range);
     if (!target) return;
 
     this.nextFire = time + w.cooldown / player.stat('attackSpeed');
@@ -47,6 +53,17 @@ export class Weapons {
     }
     this.game.effects.burst('flash', gx + dir * 3, gy, 1, DEPTH.muzzle).setFlipX(dir < 0);
     sfx(this.game, `shot-${w.sprite}`);
+  }
+
+  /** The guardian when it is close enough, otherwise the nearest enemy in range. */
+  private pickTarget(range: number): Enemy | null {
+    const { player, enemies, guardians } = this.game;
+    const g = guardians.current;
+    if (g?.active && g.alpha >= 1) {
+      const d = Phaser.Math.Distance.Between(player.x, player.y, g.x, enemies.aimY(g));
+      if (d <= Math.min(range, GUARDIAN_FOCUS)) return g;
+    }
+    return enemies.nearest(player.x, player.y, range);
   }
 
   /** A hero shot touched an enemy. */
