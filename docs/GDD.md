@@ -294,46 +294,48 @@ The game saves to the browser's localStorage:
 
 ## Design style
 
-The game looks like a dark-fantasy pixel-art arena: stone, torchlight and glowing magic against a dark background, with bright, readable enemies and effects. It uses free asset packs, recolored for a consistent palette.
+Greedbound looks like a dark pit lit by the hero's light: earthy dirt, cold caves and a glowing volcano, with bright, readable enemies and effects. Everything is pixel art at 32×32, drawn in code.
 
-| Setting        | Details                                                                                                           |
-|----------------|-------------------------------------------------------------------------------------------------------------------|
-| Description    | A round stone arena at the bottom of a pit, lit by torches and the glow of shrines                                |
-| Time and place | Timeless fantasy; a ruined underground city, always night                                                         |
-| Art style      | 2D pixel art, 16×16 and 32×32 sprites, scaled ×3; limited palette of dark stone, warm orange light and cyan magic |
-| Camera         | Top-down, follows the hero; arena about 2 screens wide and 2 screens tall                                         |
-| Audio          | Short retro sound effects, one combat music loop, one calm shop loop (free packs)                                 |
+| Setting        | Details                                                                                                    |
+|----------------|------------------------------------------------------------------------------------------------------------|
+| Description    | Three layers of a pit under a ruined city; each deeper layer is darker and more dangerous                  |
+| Time and place | Timeless fantasy, always underground                                                                       |
+| Art style      | 2D pixel art: heroes and enemies 32×32, guardians 64×64, floor tiles 16×16, coins and projectiles 8×8; camera zoom ×3. Light from the top left; shadows lean purple, highlights lean yellow |
+| Lighting       | The pit is dark; light comes from the hero, shrines, lava and explosions. Each layer has its own darkness   |
+| Camera         | Top-down, follows the hero; the arena (640×400 px) is about 1.5 screens wide and 1.7 screens tall           |
+| Audio          | Synthesized sound effects, a background loop for each layer, a calm loop for menus and the shop, guardian music and a heavier track for the Pit Maw |
 
 ### Locations
 
-| Location        | Description                                                                                        |
-|-----------------|----------------------------------------------------------------------------------------------------|
-| The Pit (arena) | The only combat map. Cracks in the floor glow brighter after wave 10 to show rising danger         |
-| Broker's stall  | The shop screen: the Broker behind a counter, 4 offers on cloth, contract scrolls before each wave |
-| Main menu       | The pit entrance seen from above, with the title and Play, Records, Settings buttons               |
+| Location      | Description                                                                                          |
+|---------------|------------------------------------------------------------------------------------------------------|
+| The Dirt      | Dry earth with roots, cracks, rocks, skulls and an old pickaxe; a weathered tablet with the seal symbol |
+| The Caves     | Wet cobblestones, stalagmites, glowing mushrooms, crystals and moss; a carved scene of the guardians around the seal |
+| The Volcano   | Dark rock with lava veins, bones and ember vents; a glowing pillar and the seal itself, a huge glowing circle in the middle |
+| Guide's stall | The shop screen between waves, with the guide's portrait and line                                    |
+| Main menu     | Title, the three heroes and the enemies, Play / Continue and Records                                 |
 
 ### Characters
 
-| Character    | Look                                                                                          |
-|--------------|-----------------------------------------------------------------------------------------------|
-| Mercenary    | Hooded fighter in a brown cloak; balanced silhouette                                          |
-| Brawler      | Wide, armored fighter with a big helmet                                                       |
-| Sharpshooter | Thin figure with a long coat and a scarf                                                      |
-| The Broker   | Tall hooded NPC with glowing eyes and a ledger; appears only in the shop and contract screens |
-| Warden       | Large stone golem with a shield arm                                                           |
-| Pit Maw      | Huge worm-like creature that rises from the arena's center                                    |
+| Character    | Look                                                                                                       |
+|--------------|------------------------------------------------------------------------------------------------------------|
+| Mercenary    | Hooded fighter with a red scarf and a pistol; balanced silhouette                                          |
+| Brawler      | Short, wide fighter in a steel bucket helmet with a red beard and a sawn-off shotgun                       |
+| Sharpshooter | Thin figure in a long olive coat, wide hat and mustard scarf, with a scoped rifle                          |
+| The guide    | Tall hooded figure with only his eyes visible, a lantern and a ledger. Three stages: green eyes; yellow eyes and a thin smile; red eyes, a smirk and light leaking through the robe |
+| Sentinel     | Clay golem wrapped in roots, with a carved stone mask and heavy fists                                      |
+| Warden       | Mossy stone golem with a tower shield that carries the seal                                                |
+| Pit Maw      | Huge worm bound in an ancient rune collar, rising from a hole in the floor                                 |
 
-Enemies use bright, distinct colors per type (green Crawlers, purple Bats, yellow Spitters, red Brutes, blue Splitters) so the player can read the screen at a glance.
+Enemies use distinct colors per type (green Crawlers, purple Bats, yellow Spitters, red Brutes, blue Splitters) so the player can read the screen at a glance.
 
 ### Interface
 
-- **HUD:** HP bar and money at top left, wave number and timer at top center, signed contract at top right, active shrine buffs under the HP bar.
-
-- **Telegraphs:** red crosses for spawns, orange circles for lava and explosions, a flash before spike traps.
-
-- **Shop:** 4 offer cards with name, rarity color, effect and price; the build (weapons and stats) on the right; Reroll, Lock and Next wave buttons.
-
-- **Contract screen:** two scrolls with penalty in red and reward in green, plus a Decline button.
+- **HUD:** HP bar and coins at top left, shrine buffs under the coins; wave number and timer at top center; signed contract and kills at top right; the guardian's name and HP bar at the bottom center; big announcements in the middle ("Wave 3", "The seal weakens").
+- **Telegraphs:** red crosses for spawns, red circles and lanes for guardian attacks, glowing circles for lava, a click and a flash before spike traps.
+- **Shop:** 4 offer cards with name, rarity color, effect and price; the build (weapons and stats) below; Reroll, Lock and Next wave buttons; the guide's line.
+- **Contract screen:** two scrolls with the penalty in red and the reward in green, plus Decline.
+- **Other screens:** main menu, hero select with clickable cards, intro and outro pages, pause (resume, mute, quit), results, sprite gallery.
 
 Visual references: Vampire Survivors (enemy density and readability), 20 Minutes Till Dawn (dark palette with bright effects).
 
