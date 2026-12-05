@@ -22,8 +22,10 @@ export class GameSounds {
     game.events.once('shutdown', () => offs.forEach((off) => off()));
   }
 
-  /** every frame of the fight: the loop of this layer (also switches back after the shop) */
+  /** every frame of the fight: boss music while a guardian is up, otherwise the loop of this layer */
   update(): void {
-    playMusic(this.game, LAYER_MUSIC[this.game.arena.index] ?? LAYER_MUSIC[0]);
+    const g = this.game;
+    if (g.waves.phase === 'guardian') playMusic(g, g.arena.isLastLayer ? 'music-final' : 'music-boss');
+    else playMusic(g, LAYER_MUSIC[g.arena.index] ?? LAYER_MUSIC[0]);
   }
 }
