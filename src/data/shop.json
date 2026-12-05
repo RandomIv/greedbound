@@ -1,7 +1,7 @@
 {
   "_about": "Shop numbers from the GDD. rarity chances go in a line from wave 1 to wave 14. luck moves chance from common to the others.",
   "offers": 4,
-  "weaponSlots": 6,
+  "weaponSlots": 3,
   "priceGrowth": 0.1,
   "sellShare": 0.5,
   "reroll": { "base": 2, "perWave": 1, "perReroll": 1 },
