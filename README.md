@@ -18,7 +18,7 @@ npm run typecheck
 `npm run sounds` rebuilds only the sounds: `sfx/*.ts` -> `public/assets/audio/*.wav` and
 `src/generated/sounds.json`. Like the sprites, every sound is made in code by a tiny synth
 (`sfx/lib.ts`): effects in `sfx/effects.ts`, background loops (one per layer and a calm one
-for the shop and menus) in `sfx/ambient.ts`. In the game, `sfx(scene, key)` and `playMusic(scene, key)`
+for the shop and menus) in `sfx/ambient.ts`, boss music in `sfx/music.ts`. In the game, `sfx(scene, key)` and `playMusic(scene, key)`
 from `src/core/audio.ts`; volumes and how often a sound may repeat are at the top of that file.
 
 `npm run sprites` rebuilds only the sprite sheets: `art/*.ts` -> `public/assets/*.png`,
