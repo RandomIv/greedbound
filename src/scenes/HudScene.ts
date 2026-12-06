@@ -49,7 +49,8 @@ export class HudScene extends Phaser.Scene {
 
     this.bossText = label(this, 640, 628, '', 20, '#a8fff4');
     this.announce = label(this, 640, 220, '', 38, '#ffd08a').setAlpha(0).setAlign('center').setLineSpacing(8);
-    label(this, 640, 702, 'WASD move   ESC / P pause   M mute   N skip wave (test)', 14, '#6a5a78');
+    const testKey = import.meta.env.DEV ? '   N skip wave (test)' : '';
+    label(this, 640, 702, `WASD move   ESC / P pause   M mute${testKey}`, 14, '#6a5a78');
 
     for (let i = 0; i < 3; i++) {
       const x = BUFF.x + i * (BUFF.size + BUFF.gap) + BUFF.size / 2;
