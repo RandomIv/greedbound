@@ -341,49 +341,45 @@ Visual references: Vampire Survivors (enemy density and readability), 20 Minutes
 
 ## Technical design
 
-The game is a static web page built with plain HTML, CSS and JavaScript ES modules on top of Phaser, with no backend. Game rules live in plain JavaScript modules and balance numbers live in JSON files, so logic can be tested without a browser and tuned without touching code.
-
-*(diagram omitted: architecture · scenes, systems, logic, data, see the .docx)*
-
-architecture · scenes, systems, logic, data
-
-Scenes and systems talk only through the event bus; both read rules from the logic modules and numbers from the JSON files.
+Greedbound is a static web page built with TypeScript on top of Phaser, with no backend. Game rules live in pure TypeScript modules and balance numbers in JSON files, so the logic can be tested without a browser and tuned without touching code. Sprites and sounds are made by code too: build scripts turn them into PNG and WAV files before the game starts.
 
 ### Stack
 
-- **Phaser:** scenes, rendering, input, Arcade physics (collisions, overlaps), tweens, sound. The version is pinned in package.json.
-
-- **HTML and CSS:** the page shell, loading screen and font; menus and the shop are drawn in Phaser.
-
-- **Vite:** optional local dev server; the game also runs from any static server with no build step.
-
-- **Vitest:** automated tests for the logic modules.
-
-- **GitHub:** repository, Issues for tasks and bugs, pull requests with review, GitHub Pages for the playable build.
+- **Phaser 3:** scenes, rendering, input, Arcade physics (collisions, overlaps), tweens, sound.
+- **TypeScript:** all code, with a type check (`npm run typecheck`).
+- **Vite:** dev server and production build.
+- **Node scripts:** `npm run sprites` builds the sprite sheets from art/, `npm run sounds` builds the sounds from sfx/; both run before `dev` and `build`.
+- **Vitest, fast-check and Playwright:** automated tests (`npm test`, `npm run test:e2e`).
+- **GitHub:** repository, Issues for bugs.
 
 ### Key decisions
 
-- **Logic separate from Phaser:** economy, shop rolls, contract effects, scaling formulas and save data are pure functions in src/logic/. Scenes call them and draw the result.
-
-- **Data-driven balance:** weapons, items, enemies, waves, contracts, shrines and hazards are described in JSON. Adding an item means adding an entry, not code.
-
-- **Stat modifier system:** characters, items, shrine buffs and contracts all apply the same kind of modifier (stat, add or multiply, duration). One system handles all four.
-
-- **Event bus:** systems talk through events (enemyKilled, waveEnded, shrineTaken) instead of calling each other, so Sasha's and Vlad's code stays loosely coupled.
-
-- **Object pooling:** enemies, projectiles and coins are reused from pools to keep 60 FPS with 100+ objects on screen.
+- **Logic separate from Phaser:** scaling formulas, stats, shop rolls, prices, contract effects, economy, saving and guardian attack choice are pure functions in src/logic/. Systems and scenes call them and draw the result.
+- **Data-driven balance** (explained in [balance.md](balance.md)): heroes, weapons, items, enemies, layers, hazards, shrines, contracts, the shop, the run settings and the story are JSON files in src/data/. Adding an item means adding an entry, not code.
+- **Stat modifier system:** hero stats, items, shrine buffs and contracts all apply the same kind of modifier (stat, add or multiply, source). The game reads every stat through one function.
+- **Systems and a composition root:** each part of the game is a system (Player, Weapons, Enemies, Waves, Guardians, Hazards, Coins, Shrines, Chests, Lighting, Effects). The game scene only builds them, connects collisions and updates them in order.
+- **Event bus:** systems announce what happened through typed events (waveStarted, waveEnded, enemyKilled, eliteKilled, guardianDown, heroHurt, heroDied, runWon), so Sasha's and Vlad's code stays loosely coupled.
+- **Object pooling:** enemies, projectiles and coins are reused from pools to keep 60 FPS with 150 enemies on screen.
+- **Art and sound as code:** each sprite is a text grid, one character per pixel, with a shared palette; each sound is a recipe for a small synthesizer. No asset packs, so no license questions, and every art change is a readable diff.
+- **Test shortcut:** in the dev build (`npm run dev`) the N key skips a wave or kills the guardian; the production build does not have it.
 
 ### Repository layout
 
-/index.html, style.css  
-/src/main.js Phaser config, scene list  
-/src/scenes/ Boot, Menu, CharacterSelect, Contract, Game, Hud, Shop, Results  
-/src/systems/ Player, Weapons, Enemies, Waves, Shrines, Hazards, Bosses  
-/src/logic/ economy, shop, contracts, modifiers, scaling, save (pure JS)  
-/src/data/ weapons, items, enemies, waves, contracts, shrines, hazards (.json)  
-/assets/ sprites, audio, fonts (with license list)  
-/tests/ Vitest logic tests  
-/docs/ GDD, test scenarios, evidence
+/index.html, package.json, vite.config.ts  
+/art/ sprites as text grids, palette and drawing helpers  
+/sfx/ sound effects, ambient loops and music as synth recipes  
+/tools/ sprite and sound build scripts, PNG and WAV encoders  
+/public/assets/ built sprite sheets (PNG) and sounds (WAV)  
+/src/main.ts Phaser config, scene list  
+/src/config.ts, types.ts shared constants and types  
+/src/core/ event bus, HUD state, UI helpers, animations, audio  
+/src/data/ balance and story (.json)  
+/src/logic/ scaling, stats, modifiers, combat, spawning, guardians, shop, items, contracts, economy, run, save, guide (pure TS)  
+/src/systems/ game systems; guardians/ and hazards/ hold one file per guardian and hazard  
+/src/scenes/ Boot, Menu, Select, Story, Game, Hud, Shop, Contract, Pause, Results, Gallery, World  
+/tests/ unit, data, property-based, system and browser tests  
+/docs/ this GDD, development plan, balance notes, presentation script, test report and evidence  
+/CHANGELOG.md how the game grew from the first prototype
 
 ## Team and work split
 
