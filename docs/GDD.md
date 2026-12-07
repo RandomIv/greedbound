@@ -383,45 +383,35 @@ Greedbound is a static web page built with TypeScript on top of Phaser, with no 
 
 ## Team and work split
 
-Every feature has one owner who builds it, one reviewer who checks the pull request, and Yaryk as tester, so each member's contribution is visible in commits, documents and tests.
+Every feature has one owner who builds it and Yaryk as tester, so each member's contribution is visible in commits, documents and tests.
 
-| Feature                                  | Owner | Reviewer | Specs and balance | Tester |
-|------------------------------------------|-------|----------|-------------------|--------|
-| Project setup, architecture, event bus   | Sasha | Vlad     | -                 | Yaryk  |
-| Hero movement, weapons, combat           | Sasha | Vlad     | Yulia             | Yaryk  |
-| Enemies, spawning, wave timer, scaling   | Sasha | Vlad     | Yulia             | Yaryk  |
-| Warden and Pit Maw bosses                | Sasha | Vlad     | Yulia             | Yaryk  |
-| Arena hazards                            | Sasha | Vlad     | Yulia             | Yaryk  |
-| Power-up shrines                         | Sasha | Vlad     | Yulia             | Yaryk  |
-| Stat modifier system                     | Vlad  | Sasha    | Yulia             | Yaryk  |
-| Money, shop, reroll, lock, rarities      | Vlad  | Sasha    | Yulia             | Yaryk  |
-| Items and weapons data structure         | Vlad  | Sasha    | Yulia             | Yaryk  |
-| Wave contracts                           | Vlad  | Sasha    | Yulia             | Yaryk  |
-| Menus, HUD, shop and contract screens    | Vlad  | Sasha    | Yulia             | Yaryk  |
-| Saving and records                       | Vlad  | Sasha    | -                 | Yaryk  |
-| GDD, feature specs, development plan     | Yulia | Team     | -                 | -      |
-| Balance JSON files                       | Yulia | Sasha    | -                 | Yaryk  |
-| Test scenarios, logic tests, bug reports | Yaryk | Sasha    | -                 | -      |
+| Feature                                          | Owner | Specs and balance | Tester |
+|--------------------------------------------------|-------|-------------------|--------|
+| Project setup, architecture, event bus           | Sasha | -                 | Yaryk  |
+| Hero, weapons, combat                            | Sasha | Yulia             | Yaryk  |
+| Enemies, spawning, waves, scaling, elites        | Sasha | Yulia             | Yaryk  |
+| Layers and falling between them                  | Sasha | Yulia             | Yaryk  |
+| Sentinel, Warden and Pit Maw                     | Sasha | Yulia             | Yaryk  |
+| Layer hazards                                    | Sasha | Yulia             | Yaryk  |
+| All sprites and the sprite build                 | Sasha | -                 | -      |
+| Story and guide lines                            | Sasha | Yulia             | -      |
+| Stat modifier system                             | Vlad  | Yulia             | Yaryk  |
+| Shop, items, reroll, lock, rarities, economy     | Vlad  | Yulia             | Yaryk  |
+| Wave contracts                                   | Vlad  | Yulia             | Yaryk  |
+| Shrines and loot chests                          | Vlad  | Yulia             | Yaryk  |
+| Menus, hero select, HUD, shop, contract, pause, results, story screens | Vlad | Yulia | Yaryk |
+| Saving and records                               | Vlad  | -                 | Yaryk  |
+| Sound, music and lighting                        | Vlad  | -                 | Yaryk  |
+| GDD, development plan, balance notes, changelog  | Yulia | -                 | -      |
+| Balance JSON files                               | Yulia | -                 | Yaryk  |
+| Test scenarios, automated tests, bug reports     | Yaryk | -                 | -      |
 
-### What each member delivers
+### Presentation (recorded, 10 to 15 minutes)
 
-- **Sasha:** commits for the core systems; code review of Vlad's pull requests; architecture notes in the README.
-
-- **Vlad:** commits for shop, economy, UI and saving; code review of Sasha's pull requests; item data format description.
-
-- **Yulia:** this GDD, feature specs as GitHub Issues, the development plan, balance JSON commits.
-
-- **Yaryk:** test scenarios document, automated logic tests in /tests, bug reports in GitHub Issues, test evidence (screenshots, short videos, test run reports).
-
-### Presentation (10 to 20 minutes)
-
-1.  Yulia presents the concept, the GDD and the plan.
-
-2.  Sasha shows the core systems and architecture.
-
-3.  Vlad shows the shop, economy, UI and data format.
-
-4.  Yaryk plays the main test scenarios live and shows the test results.
+1. Yulia presents the concept, the story, the original features and the plan.
+2. Sasha shows the architecture, the art made in code, the enemies, guardians and hazards.
+3. Vlad shows the stat modifiers, the shop, contracts, shrines, the UI, sound and lighting.
+4. Yaryk shows the test results and plays the main scenarios live.
 
 ## Testing plan
 
