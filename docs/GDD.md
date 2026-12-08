@@ -415,53 +415,48 @@ Every feature has one owner who builds it and Yaryk as tester, so each member's 
 
 ## Testing plan
 
-Yaryk tests the game in two layers: automated tests for the pure logic modules, and manual test scenarios for gameplay that needs a person playing. Every bug goes to GitHub Issues with steps, expected and actual result, and a screenshot or video.
+Yaryk tests the game on several levels: automated tests for the pure logic and the data, a browser smoke test, and manual scenarios for gameplay that needs a person playing. Every bug goes to GitHub Issues with steps, expected and actual result, and a screenshot or video.
 
-### Automated logic tests (Vitest)
+### Automated tests
 
-- Enemy scaling formulas return the expected HP, damage and counts for waves 1, 5 and 14.
-
-- Shop prices rise with the wave; reroll cost rises within one shop and resets in the next.
-
-- Rarity rolls follow the wave's chances (checked over 10,000 seeded rolls).
-
-- Buying fails without enough money or without a free weapon slot; selling returns 50%.
-
-- Locked offers carry over to the next shop.
-
-- Each contract applies its penalty and reward, and is removed after the wave.
-
-- Two offered contracts are always different and never repeat the previous wave's contract.
-
-- Stat modifiers stack correctly; a repeated shrine buff resets its timer instead of stacking.
-
-- Saving and loading a run returns the same money, build, wave and records.
+- **Unit tests (Vitest)** for src/logic/:
+  - enemy scaling for waves 1, 5 and 14;
+  - shop prices rise with the wave; reroll cost rises within one shop and resets in the next;
+  - rarity rolls follow the wave's chances over many seeded rolls;
+  - buying fails without enough coins or a free weapon slot; selling returns 50%;
+  - locked offers carry over to the next shop;
+  - each contract applies its penalty and reward, and is removed after the wave;
+  - stat modifiers stack correctly; saving and loading a run returns the same run.
+- **Data checks:** every item, contract, enemy and shrine in src/data/ has the fields the code expects.
+- **Property-based tests:** rules that must always hold, checked on many random inputs: prices are never negative, the two offered contracts always differ.
+- **System tests:** the real Waves and Arsenal systems run on a fake scene and a fake clock: wave timer, spawn rate, the enemy cap, elites, contracts that change the wave, weapon slots.
+- **Browser smoke test (Playwright):** the game opens, a run starts, every screen loads and the console shows no errors.
 
 ### Manual test scenarios
 
-| ID  | Scenario                                      | Expected result                                               |
-|-----|-----------------------------------------------|---------------------------------------------------------------|
-| T01 | Start a run with each character               | Correct starting weapon and stats; wave 1 begins              |
-| T02 | Survive wave 1 without moving                 | Weapons fire automatically; coins drop; shop opens at 20 s    |
-| T03 | Buy, sell, reroll and lock in the shop        | Money and build update; locked offer appears in the next shop |
-| T04 | Sign each contract once                       | Penalty and reward work as described; HUD shows the contract  |
-| T05 | Decline both contracts                        | Wave runs with no modifiers                                   |
-| T06 | Pick up each shrine type                      | Buff icon and timer appear; effect is visible; ends on time   |
-| T07 | Shoot a barrel near enemies and near the hero | Explosion damages both; nearby barrels chain                  |
-| T08 | Lure enemies into lava and spike traps        | Enemies take damage and can die there                         |
-| T09 | Reach wave 5 and wave 10                      | Warden appears with the right attacks; no contract offered    |
-| T10 | Defeat Pit Maw on wave 15                     | Phases change at 66% and 33% HP; victory screen appears       |
-| T11 | Lose all HP                                   | Results screen shows wave, kills and money; records update    |
-| T12 | Close the tab in the shop and reopen          | The run resumes from the same shop                            |
-| T13 | Play wave 14 with the Horde contract          | Frame rate stays at or near 60 FPS in Chrome                  |
+| ID  | Scenario                                      | Expected result                                                   |
+|-----|-----------------------------------------------|-------------------------------------------------------------------|
+| T01 | Start a run with each hero                    | Correct weapon and stats; intro plays; wave 1 begins              |
+| T02 | Survive wave 1 without moving                 | The weapon fires on its own; coins drop; the shop opens after 20 s |
+| T03 | Buy, sell, reroll and lock in the shop        | Coins and build update; the locked offer appears in the next shop; a 4th weapon is refused |
+| T04 | Sign each contract once                       | Penalty and reward work as described; the HUD shows the contract  |
+| T05 | Decline both contracts                        | The wave runs with no modifiers                                   |
+| T06 | Pick up each shrine type                      | Buff icon and timer appear; the effect is visible; it ends on time |
+| T07 | Shoot a barrel near enemies and near the hero | The blast hurts both; nearby barrels chain                        |
+| T08 | Lure enemies into spike traps and lava        | Enemies take damage and can die there                             |
+| T09 | Reach waves 5 and 10                          | Sentinel and Warden appear with their attacks; no contract before them; the hero falls to the next layer |
+| T10 | Defeat the Pit Maw on wave 15                 | Phases change at 66% and 33% HP; the outro plays, then the results |
+| T11 | Lose all HP                                   | Results show wave, kills and coins; records update                |
+| T12 | Close the tab in the shop and reopen          | Continue resumes the run from the same shop                       |
+| T13 | Play wave 14 with the Horde contract          | Frame rate stays at or near 60 FPS in Chrome                      |
+
+In the dev build the N key skips a wave, so the late scenarios do not need a full run.
 
 ### Evidence
 
-- A test run report per milestone: scenario, date, browser, pass or fail, bug link.
-
-- Screenshots and short screen recordings for every scenario, stored in /docs/evidence.
-
-- Vitest output for each pull request that touches src/logic.
+- A test report ([test-report.md](test-report.md)): every test suite, scenario, date, browser, pass or fail, bug link.
+- Screenshots and short screen recordings for every scenario, in docs/evidence/.
+- The automated test output.
 
 ## MVP
 
