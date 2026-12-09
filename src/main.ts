@@ -4,6 +4,7 @@ import { MenuScene } from './scenes/MenuScene.ts';
 import { GalleryScene } from './scenes/GalleryScene.ts';
 import { WorldScene } from './scenes/WorldScene.ts';
 import { GameScene } from './scenes/GameScene.ts';
+import { HudScene } from './scenes/HudScene.ts';
 import { SCREEN } from './config.ts';
 
 const game = new Phaser.Game({
@@ -16,7 +17,7 @@ const game = new Phaser.Game({
   roundPixels: true,
   scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH },
   physics: { default: 'arcade', arcade: { debug: false } },
-  scene: [BootScene, MenuScene, GalleryScene, WorldScene, GameScene],
+  scene: [BootScene, MenuScene, GalleryScene, WorldScene, GameScene, HudScene],
 });
 
 // handy for poking at the game from the browser console while developing

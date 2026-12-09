@@ -56,6 +56,7 @@ export class GameScene extends Phaser.Scene {
     this.connectCollisions();
     this.setUpCamera();
     this.setUpKeys();
+    this.scene.launch('hud');
     this.waves.begin();
   }
 
@@ -105,6 +106,7 @@ export class GameScene extends Phaser.Scene {
   }
 
   private leave(to: string): void {
+    this.scene.stop('hud');
     this.scene.start(to, { hero: this.heroKey });
   }
 }
