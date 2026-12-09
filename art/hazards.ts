@@ -1,6 +1,6 @@
 import { blank, dots, toGrid } from './lib.ts';
 import type { Grid, SheetDef } from './lib.ts';
-import { disc, line, put, rng } from './kit.ts';
+import { disc, line, put, rect, rng } from './kit.ts';
 
 // One hazard per layer:
 //   dirt    - a black powder barrel left by old miners (idle, fuse lit) + its explosion
@@ -94,3 +94,54 @@ function boom(k: number): Grid {
 }
 
 export const EXPLOSION: SheetDef = { name: 'explosion', frameW: 32, frameH: 32, outline: false, frames: [0, 1, 2, 3, 4, 5].map(boom) };
+
+// ---------- spike trap, 16x16 ----------
+// An old iron plate set into the cave floor. 0 hidden, 1 warning (tips glint), 2 half up, 3 up.
+
+const HOLES: Array<[number, number]> = [];
+for (const y of [9, 12, 15]) for (const x of [3, 7, 11]) HOLES.push([x + (y === 12 ? 1 : 0), y]);
+
+function spikes(stage: number): Grid {
+  const c = blank(16, 16);
+  // plate
+  rect(c, 1, 7, 14, 15, '`');
+  rect(c, 2, 8, 13, 15, '_');
+  for (let x = 1; x <= 14; x++) c[7][x] = ',';
+  for (let y = 7; y <= 15; y++) c[y][1] = c[y][1] === ',' ? ',' : '`';
+  for (let y = 8; y <= 15; y++) c[y][14] = '%';
+  // faint rune lines from the old builders
+  line(c, 3, 11, 12, 11, '(', false, '_');
+  line(c, 3, 14, 12, 14, '(', false, '_');
+  // holes, then spikes rising out of them
+  const height = [0, 0, 2, 5][stage];
+  for (const [x, y] of HOLES) {
+    put(c, x, y - 1, '?');
+    put(c, x + 1, y - 1, '?');
+    put(c, x, y, '%');
+    put(c, x + 1, y, '?');
+    if (stage === 1) {
+      put(c, x, y - 1, 'o');
+      put(c, x + 1, y - 1, 'n');
+    }
+    if (height > 0) {
+      for (let h = 0; h < height; h++) {
+        const yy = y - 1 - h;
+        const tip = h === height - 1;
+        put(c, x, yy, tip ? 'O' : 'o');
+        if (!tip) put(c, x + 1, yy, 'n');
+      }
+      put(c, x + 1, y - 1, 'm');
+    }
+  }
+  // dark rim so the plate reads on any floor
+  for (let x = 0; x <= 15; x++) {
+    if (c[6][x] === '.' && x >= 1 && x <= 14) c[6][x] = '?';
+  }
+  for (let y = 7; y <= 15; y++) {
+    if (c[y][0] === '.') c[y][0] = '?';
+    if (c[y][15] === '.') c[y][15] = '?';
+  }
+  return toGrid(c);
+}
+
+export const SPIKES: SheetDef = { name: 'spikes', frameW: 16, frameH: 16, outline: false, frames: [0, 1, 2, 3].map(spikes) };
