@@ -7,8 +7,7 @@ import { toggleMute } from '../core/sound.ts';
 import { playMusic, sfx } from '../core/audio.ts';
 import { LAYERS, SHOP, WEAPONS, itemDef } from '../data/index.ts';
 import { run } from '../logic/run.ts';
-import type { Offer } from '../logic/run.ts';
-import { canBuy, rerollCost, rollOffers, sellPrice } from '../logic/shop.ts';
+import { canBuy, carryLocked, rerollCost, rollOffers, sellPrice } from '../logic/shop.ts';
 import { applyItem, itemMaxHp } from '../logic/items.ts';
 import { guideLine } from '../logic/guide.ts';
 import type { StatName } from '../types.ts';
@@ -112,9 +111,9 @@ export class ShopScene extends Phaser.Scene {
 
   /** new shop: locked offers stay, the rest is rolled again */
   private firstRoll(): void {
-    const keep: Array<Offer | null> = [];
-    for (let i = 0; i < this.count; i++) keep.push(run.locked[i] && run.offers[i] ? run.offers[i] : null);
-    run.offers = rollOffers(this.wave, this.gs.player.stat('luck'), this.count, keep, run.discount, run.guaranteedRare, Math.random);
+    // locked ones get today's price; a locked 5th one from Silence is not lost
+    const keep = carryLocked(run.offers, run.locked, this.count, this.wave, run.discount);
+    run.offers = rollOffers(this.wave, this.gs.player.stat('luck'), keep.length, keep, run.discount, run.guaranteedRare, Math.random);
     run.locked = run.offers.map((_, i) => keep[i] !== null);
     run.guaranteedRare = false;
     run.rerolls = 0;
@@ -130,7 +129,7 @@ export class ShopScene extends Phaser.Scene {
       run.rerolls += 1;
     }
     const keep = run.offers.map((o, i) => (run.locked[i] ? o : null));
-    run.offers = rollOffers(this.wave, this.gs.player.stat('luck'), this.count, keep, run.discount, false, Math.random);
+    run.offers = rollOffers(this.wave, this.gs.player.stat('luck'), run.offers.length, keep, run.discount, false, Math.random);
     this.drawCards();
     this.refresh();
   }
