@@ -84,6 +84,11 @@ export class Guardians {
     this.warden.bashHit(e);
   }
 
+  /** Test shortcut: kill the guardian at once. */
+  skip(): void {
+    if (this.current) this.game.enemies.kill(this.current);
+  }
+
   // ---------- moves the guardians share ----------
 
   /** Stop and take the wind-up pose (frame 2 of every guardian sheet). */

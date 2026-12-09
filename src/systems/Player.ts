@@ -95,6 +95,13 @@ export class Player {
     setHud(this.game.registry, { hp: this.hp });
   }
 
+  /** Max HP went up (an upgrade): heal by the same amount and update the bar. */
+  maxHpRaised(by: number): void {
+    const maxHp = this.stat('maxHp');
+    this.hp = Math.min(maxHp, this.hp + by);
+    setHud(this.game.registry, { hp: this.hp, maxHp });
+  }
+
   hurt(amount: number): void {
     const time = this.game.time.now;
     if (this.dead || this.locked || this.game.waves.phase === 'won' || time < this.invulnerableUntil) return;

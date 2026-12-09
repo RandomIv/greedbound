@@ -60,6 +60,13 @@ export class Waves {
     }
   }
 
+  /** Test shortcut: end the regular wave now, or kill the guardian. */
+  skip(): void {
+    if (this.game.player.dead) return;
+    if (this.phase === 'fight') this.endsAt = 0;
+    else if (this.phase === 'guardian') this.game.guardians.skip();
+  }
+
   /** The guardian of this layer is dead. */
   guardianDefeated(kind: GuardianKind): void {
     const game = this.game;

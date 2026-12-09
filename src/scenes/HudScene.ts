@@ -34,7 +34,7 @@ export class HudScene extends Phaser.Scene {
     this.timeText = label(this, 640, 62, '', 28);
     this.bossText = label(this, 640, 628, '', 20, '#a8fff4');
     this.announce = label(this, 640, 220, '', 40, '#ffd08a').setAlpha(0).setAlign('center').setLineSpacing(8);
-    label(this, 640, 700, 'WASD move   ESC menu', 14, '#9a8aa8');
+    label(this, 640, 700, 'WASD move   N skip wave (test)   U fake shop upgrade (test)   ESC menu', 14, '#9a8aa8');
   }
 
   update(): void {
