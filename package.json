@@ -4,8 +4,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
+    "sprites": "node tools/build-sprites.ts",
+    "dev": "npm run sprites && vite",
+    "build": "npm run sprites && vite build",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
