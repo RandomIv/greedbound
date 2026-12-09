@@ -107,3 +107,72 @@ function sentinel(f: number): Grid {
 }
 
 export const SENTINEL: SheetDef = { name: 'boss-sentinel', frameW: 64, frameH: 64, frames: [0, 1, 2, 3].map(sentinel) };
+
+// ---------- Warden ----------
+
+function warden(f: number): Grid {
+  const c = blank(64, 64);
+  const breathe = f === 1 ? 1 : 0;
+  const pull = f === 2 ? -3 : 0; // shield pulled back to the side
+  const bash = f === 3;
+
+  // legs: two stone pillars
+  block(c, 20, 48, 29, 61, CAVE);
+  block(c, 35, 48, 44, 61, CAVE);
+  dots(c, [[22, 54, '?'], [40, 55, '?'], [41, 55, '%']]);
+
+  // torso: stacked blocks
+  block(c, 15, 26 + breathe, 49, 49, CAVE);
+  block(c, 20, 18 + breathe, 44, 28 + breathe, CAVE);
+  // cracks
+  line(c, 26, 30, 24, 40, '?');
+  line(c, 24, 40, 28, 46, '?');
+  line(c, 41, 32, 44, 42, '?');
+  // rune lines across the chest
+  line(c, 19, 36, 45, 36, '(');
+  dots(c, [[32, 32, '!'], [31, 33, ')'], [33, 33, ')'], [32, 34, ')'], [32, 31, ')']]);
+  // moss on the shoulders
+  dots(c, [[21, 18, 'W'], [22, 18, '2'], [23, 18, 'W'], [24, 18, 'W'], [42, 18, 'W'], [43, 18, '2'], [16, 26, 'W'], [17, 26, '2'], [47, 26, 'W']]);
+
+  // head: a small block with a single glowing slit
+  block(c, 26, 8 + breathe, 38, 18 + breathe, CAVE);
+  rect(c, 28, 12 + breathe, 36, 13 + breathe, '?');
+  line(c, 29, 12 + breathe, 35, 12 + breathe, f >= 2 ? '!' : ')');
+  dots(c, [[27, 8 + breathe, 'W'], [28, 8 + breathe, '2']]);
+
+  // right arm (viewer's right): a heavy fist
+  block(c, 48, 28 + breathe, 56, 44 + breathe, CAVE);
+  ball(c, 52, 48 + breathe, 5.4, 4.6, CAVE, -0.05);
+  dots(c, [[50, 51, '?'], [53, 51, '?']]);
+
+  // tower shield on the left arm, carrying the seal
+  const sx = bash ? 3 : 6 + pull;
+  const sy = bash ? 20 : 22;
+  const sw = bash ? 24 : 20;
+  const sh = bash ? 40 : 36;
+  block(c, sx, sy, sx + sw, sy + sh, STONE);
+  // metal rim
+  for (let x = sx; x <= sx + sw; x++) {
+    put(c, x, sy, 'n');
+    put(c, x, sy + sh, 'm');
+  }
+  for (let y = sy; y <= sy + sh; y++) {
+    put(c, sx, y, 'n');
+    put(c, sx + sw, y, 'm');
+  }
+  const mx = sx + Math.round(sw / 2);
+  const my = sy + Math.round(sh / 2);
+  ring(c, mx, my, 7, 7, 1, f >= 2 ? '!' : ')');
+  ring(c, mx, my, 4, 4, 1, ')');
+  dots(c, [[mx, my, '!'], [mx - 1, my, ')'], [mx, my - 9, ')'], [mx, my + 8, ')'], [mx - 9, my, ')'], [mx + 8, my, ')']]);
+  dots(c, [[sx + 2, sy + 2, 'o'], [sx + 3, sy + 2, 'o']]);
+
+  if (bash) {
+    // impact lines in front of the shield
+    for (const y of [24, 34, 44, 54]) line(c, 0, y, 1, y - 1, '+');
+    dots(c, [[1, 30, '*'], [1, 40, '*'], [2, 50, '*']]);
+  }
+  return toGrid(c);
+}
+
+export const WARDEN: SheetDef = { name: 'boss-warden', frameW: 64, frameH: 64, frames: [0, 1, 2, 3].map(warden) };
