@@ -33,7 +33,7 @@ describe('coins (property-based)', () => {
         for (const r of rs) {
           const paid = coinValue(run, greed, r);
           if (!Number.isInteger(paid) || paid < 1) return false;
-          exact += mult + (r < greed ? 1 : 0);
+          exact += mult * (r < greed ? 2 : 1); // greed makes the coin count twice
         }
         // what was paid plus what is carried over is what the coins were worth
         return run.coinCarry >= 0 && run.coinCarry < 1 && Math.abs(run.earned + run.coinCarry - exact) < 1e-6;
