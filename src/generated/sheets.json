@@ -39,6 +39,11 @@
     "frameH": 64,
     "frames": 4
   },
+  "boss-maw": {
+    "frameW": 64,
+    "frameH": 64,
+    "frames": 4
+  },
   "floor-volcano": {
     "frameW": 16,
     "frameH": 16,
