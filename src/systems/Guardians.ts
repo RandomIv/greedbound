@@ -6,6 +6,7 @@ import type { EnemyKind, GuardianKind } from '../types.ts';
 import type { Enemy } from './Enemies.ts';
 import type { GameScene } from '../scenes/GameScene.ts';
 import { Sentinel } from './guardians/Sentinel.ts';
+import { Warden } from './guardians/Warden.ts';
 
 const ARRIVAL_MARK = 14; // size of the red cross where a guardian appears
 const SUMMON = { reach: [50, 34], recoverMs: 900, pauseMs: 2000 };
@@ -25,10 +26,12 @@ export class Guardians {
   current: Enemy | null = null;
   private readonly game: GameScene;
   private readonly sentinel: Sentinel;
+  private readonly warden: Warden;
 
   constructor(game: GameScene) {
     this.game = game;
     this.sentinel = new Sentinel(game, this);
+    this.warden = new Warden(game, this);
   }
 
   /** Mark the spot, then bring the guardian in, away from the hero. */
@@ -62,6 +65,11 @@ export class Guardians {
     bus.emit('guardianDown', kind);
     setHud(this.game.registry, { guardianName: '', guardianHp: 0, guardianMax: 0 });
     this.game.waves.guardianDefeated();
+  }
+
+  /** The Warden's dashing shield hit the hero. */
+  shieldBashHit(e: Enemy): void {
+    this.warden.bashHit(e);
   }
 
   // ---------- moves the guardians share ----------
@@ -100,6 +108,6 @@ export class Guardians {
   }
 
   private brain(e: Enemy): GuardianBrain {
-    return this.sentinel;
+    return e.kind === 'warden' ? this.warden : this.sentinel;
   }
 }

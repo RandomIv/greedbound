@@ -40,7 +40,7 @@ export class Enemy extends Phaser.Physics.Arcade.Sprite {
   zigzag = 0;
   nextAttack = 0;
   attacking = false;
-  /** True during a guardian's dash. */
+  /** Warden only: true during the shield bash, when touching the hero throws him back. */
   dashing = false;
   invulnerableUntil = 0;
   /** Guardians: how many special attacks were started (picks the next one). */
@@ -213,7 +213,8 @@ export class Enemies {
   /** An enemy touched the hero. */
   touch(e: Enemy): void {
     if (!e.active || e.alpha < 1) return;
-    this.game.player.hurt(e.damage);
+    if (e.dashing) this.game.guardians.shieldBashHit(e);
+    else this.game.player.hurt(e.damage);
   }
 
   /** Set an enemy on fire. */

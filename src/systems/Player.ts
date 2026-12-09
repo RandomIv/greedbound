@@ -11,6 +11,7 @@ import type { GameScene } from '../scenes/GameScene.ts';
 const AIM_HOLD_MS = 350; // after a shot the hero keeps facing the target this long
 const REGEN_TICK_MS = 1000;
 const FALL = { startY: 40, landY: 100, ms: 450 }; // below the middle, so no guardian rises under the hero
+const SHOVE_MS = 260;
 
 /** The hero: walking, facing, health, regeneration, getting hurt and dying. Shooting is in Weapons. */
 export class Player {
@@ -109,6 +110,24 @@ export class Player {
     this.game.time.delayedCall(220, () => this.sprite.clearTint());
     this.game.tweens.add({ targets: this.sprite, alpha: 0.4, duration: 80, yoyo: true, repeat: 2 });
     if (this.hp <= 0) this.die();
+  }
+
+  /** Throw the hero out of a circle around (x, y): a shield bash, or the Pit Maw bursting out of the floor. */
+  shove(x: number, y: number, radius: number): void {
+    const dx = this.x - x;
+    const dy = this.y - y;
+    const d = Math.hypot(dx, dy);
+    if (d >= radius) return;
+    const a = d > 1 ? Math.atan2(dy, dx) : Math.PI / 2;
+    this.locked = true;
+    this.game.tweens.add({
+      targets: this.sprite,
+      x: Phaser.Math.Clamp(x + Math.cos(a) * radius, 12, ARENA.width - 12),
+      y: Phaser.Math.Clamp(y + Math.sin(a) * radius, 30, ARENA.height - 4),
+      duration: SHOVE_MS,
+      ease: 'Quad.out',
+      onComplete: () => (this.locked = false),
+    });
   }
 
   /** Drop onto a new layer from above, then call `landed`. */
