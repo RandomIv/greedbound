@@ -3,5 +3,10 @@
     "frameW": 32,
     "frameH": 32,
     "frames": 8
+  },
+  "crawler": {
+    "frameW": 32,
+    "frameH": 32,
+    "frames": 4
   }
 }
