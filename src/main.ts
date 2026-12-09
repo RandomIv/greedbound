@@ -3,12 +3,13 @@ import { BootScene } from './scenes/BootScene.ts';
 import { MenuScene } from './scenes/MenuScene.ts';
 import { GalleryScene } from './scenes/GalleryScene.ts';
 import { WorldScene } from './scenes/WorldScene.ts';
+import { SCREEN } from './config.ts';
 
 const game = new Phaser.Game({
   type: Phaser.AUTO,
   parent: 'game',
-  width: 1280,
-  height: 720,
+  width: SCREEN.width,
+  height: SCREEN.height,
   backgroundColor: '#0d0812',
   pixelArt: true,
   roundPixels: true,
