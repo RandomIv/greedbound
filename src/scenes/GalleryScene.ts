@@ -95,7 +95,7 @@ export class GalleryScene extends Phaser.Scene {
     for (let i = 0; i < 3; i++) this.add.image(900 + (i - 1) * 40, 528, 'buffs', i).setScale(2);
 
     this.add.rectangle(0, height - 150, width, 150, 0x0d0812, 0.8).setOrigin(0);
-    label(this, width / 2, height - 110, '[F] every frame   [SPACE] pause   [ESC] menu', 20, '#c8b8d8');
+    label(this, width / 2, height - 110, '[W] world: layers, hazards, bosses   [F] every frame   [SPACE] pause   [ESC] menu', 20, '#c8b8d8');
     label(this, width / 2, height - 70, 'Sprites are text grids in art/*.ts, built to PNG by "npm run sprites"', 18, '#9a8aa8');
 
     const kb = this.input.keyboard!;
@@ -105,6 +105,7 @@ export class GalleryScene extends Phaser.Scene {
       this.sprites.forEach((s) => (this.paused ? s.anims.pause() : s.anims.resume()));
     });
     kb.on('keydown-F', () => this.toggleFrames());
+    kb.on('keydown-W', () => this.scene.start('world'));
     this.events.once('shutdown', () => kb.removeAllListeners());
   }
 
