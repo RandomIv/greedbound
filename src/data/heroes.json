@@ -1,0 +1,23 @@
+{
+  "base": {
+    "maxHp": 30, "regen": 0, "armor": 0, "speed": 85, "damage": 1, "attackSpeed": 1, "crit": 0, "range": 1,
+    "pickup": 48, "projectiles": 0, "pierce": 0, "burn": 0
+  },
+  "heroes": [
+    {
+      "key": "mercenary", "name": "Mercenary", "sheet": "hero", "weapon": "pistol", "muzzle": [13, -12],
+      "bonus": "+5% to all damage", "drawback": "None (balanced)",
+      "stats": { "damage": 1.05 }
+    },
+    {
+      "key": "brawler", "name": "Brawler", "sheet": "brawler", "weapon": "shotgun", "muzzle": [12, -10],
+      "bonus": "+5 max HP, +2 armor", "drawback": "-20% range",
+      "stats": { "maxHp": 35, "armor": 2, "range": 0.8 }
+    },
+    {
+      "key": "sharpshooter", "name": "Sharpshooter", "sheet": "sharpshooter", "weapon": "rifle", "muzzle": [15, -16],
+      "bonus": "+25% range, +10% crit", "drawback": "-3 max HP",
+      "stats": { "maxHp": 27, "range": 1.25, "crit": 0.1 }
+    }
+  ]
+}
