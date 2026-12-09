@@ -1,7 +1,7 @@
 import { RUN } from '../data/index.ts';
 import { bus } from '../core/events.ts';
 import { announce, setHud } from '../core/hud.ts';
-import { spawnInterval, waveLength } from '../logic/scaling.ts';
+import { eliteChance, spawnInterval, waveLength } from '../logic/scaling.ts';
 import { pickEnemy } from '../logic/spawning.ts';
 import type { GameScene } from '../scenes/GameScene.ts';
 
@@ -90,6 +90,7 @@ export class Waves {
 
     const [x, y] = this.game.arena.spawnPoint();
     const kind = pickEnemy(this.wave, Math.random());
-    this.game.effects.spawnMark(x, y, 4, () => enemies.spawn(kind, x, y));
+    const elite = Math.random() < eliteChance(this.wave);
+    this.game.effects.spawnMark(x, y, elite ? 7 : 4, () => enemies.spawn(kind, x, y, elite));
   }
 }
