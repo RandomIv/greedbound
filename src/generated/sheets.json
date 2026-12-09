@@ -18,5 +18,40 @@
     "frameW": 32,
     "frameH": 32,
     "frames": 6
+  },
+  "floor-volcano": {
+    "frameW": 16,
+    "frameH": 16,
+    "frames": 4
+  },
+  "coin": {
+    "frameW": 8,
+    "frameH": 8,
+    "frames": 4
+  },
+  "bullet": {
+    "frameW": 8,
+    "frameH": 8,
+    "frames": 2
+  },
+  "acid": {
+    "frameW": 8,
+    "frameH": 8,
+    "frames": 2
+  },
+  "shadow": {
+    "frameW": 24,
+    "frameH": 8,
+    "frames": 1
+  },
+  "puff": {
+    "frameW": 16,
+    "frameH": 16,
+    "frames": 5
+  },
+  "flash": {
+    "frameW": 8,
+    "frameH": 8,
+    "frames": 2
   }
 }
