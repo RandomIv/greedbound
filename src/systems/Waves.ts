@@ -5,8 +5,8 @@ import { eliteChance, isGuardianWave, spawnInterval, waveLength } from '../logic
 import { pickEnemy } from '../logic/spawning.ts';
 import type { GameScene } from '../scenes/GameScene.ts';
 
-/** fight: a regular wave on a timer. guardian: a guardian fight. pause: between waves. */
-export type RunPhase = 'fight' | 'guardian' | 'pause';
+/** fight: a regular wave on a timer. guardian: a guardian fight. pause: between waves. won: the seal is broken. */
+export type RunPhase = 'fight' | 'guardian' | 'pause' | 'won';
 
 const MS = {
   firstWave: 1200, // after the layer name, before wave 1 and after landing on a new layer
@@ -17,6 +17,7 @@ const MS = {
   fall: 4400,
   floorBreaks: 900,
   fade: 400,
+  winScreen: 4200,
 };
 
 /**
@@ -66,9 +67,13 @@ export class Waves {
       game.enemies.crumble();
       game.projectiles.clearEnemyShots();
     });
-    this.phase = 'pause';
-    game.time.delayedCall(MS.sealNews, () => announce(game.registry, 'The seal weakens.'));
-    game.time.delayedCall(MS.fall, () => this.fall());
+    if (game.arena.isLastLayer) {
+      this.win();
+    } else {
+      this.phase = 'pause';
+      game.time.delayedCall(MS.sealNews, () => announce(game.registry, 'The seal weakens.'));
+      game.time.delayedCall(MS.fall, () => this.fall());
+    }
   }
 
   private enterLayer(index: number): void {
@@ -150,6 +155,23 @@ export class Waves {
           game.time.delayedCall(MS.firstWave, () => this.startWave(this.wave + 1));
         });
       });
+    });
+  }
+
+  /** The last guardian is dead: the seal breaks. */
+  private win(): void {
+    const game = this.game;
+    this.phase = 'won';
+    game.physics.pause();
+    game.player.freeze();
+    game.time.delayedCall(MS.sealNews, () => {
+      game.effects.shake(1500, 0.015);
+      game.cameras.main.flash(800, 255, 179, 71);
+      announce(game.registry, 'The seal is broken.');
+    });
+    game.time.delayedCall(MS.winScreen, () => {
+      setHud(game.registry, { won: true });
+      bus.emit('runWon');
     });
   }
 }
