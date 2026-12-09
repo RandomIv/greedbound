@@ -1,1 +1,7 @@
-{}
+{
+  "hero": {
+    "frameW": 32,
+    "frameH": 32,
+    "frames": 8
+  }
+}
