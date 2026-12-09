@@ -79,6 +79,7 @@ export class Waves {
     const game = this.game;
     game.enemies.clear();
     game.projectiles.clearAll();
+    game.coins.collectAll();
   }
 
   /** One enemy every `spawnEvery` ms, at a red cross away from the hero. */

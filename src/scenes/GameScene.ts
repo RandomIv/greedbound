@@ -11,6 +11,7 @@ import type { Shot } from '../systems/Projectiles.ts';
 import { Weapons } from '../systems/Weapons.ts';
 import { Enemies } from '../systems/Enemies.ts';
 import type { Enemy } from '../systems/Enemies.ts';
+import { Coins } from '../systems/Coins.ts';
 import { Waves } from '../systems/Waves.ts';
 
 // A run of the game. This scene only builds the systems, connects their collisions
@@ -25,6 +26,7 @@ export class GameScene extends Phaser.Scene {
   projectiles!: Projectiles;
   weapons!: Weapons;
   enemies!: Enemies;
+  coins!: Coins;
   waves!: Waves;
   private heroKey: HeroKey = 'mercenary';
 
@@ -47,6 +49,7 @@ export class GameScene extends Phaser.Scene {
     this.projectiles = new Projectiles(this);
     this.weapons = new Weapons(this, WEAPONS[hero.weapon]);
     this.enemies = new Enemies(this);
+    this.coins = new Coins(this);
     this.waves = new Waves(this);
     resetHud(this.registry, { heroName: hero.name, hp: this.player.hp, maxHp: this.player.hp, waveMax: RUN.waves });
 
@@ -63,6 +66,7 @@ export class GameScene extends Phaser.Scene {
     this.enemies.update(time);
     this.weapons.update(time);
     this.waves.update(time);
+    this.coins.update();
     this.projectiles.update(time);
   }
 
