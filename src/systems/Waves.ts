@@ -1,8 +1,9 @@
-import { RUN } from '../data/index.ts';
+import { RUN, STORY } from '../data/index.ts';
 import { bus } from '../core/events.ts';
 import { announce, setHud } from '../core/hud.ts';
 import { eliteChance, isGuardianWave, spawnInterval, waveLength } from '../logic/scaling.ts';
 import { pickEnemy } from '../logic/spawning.ts';
+import type { GuardianKind } from '../types.ts';
 import type { GameScene } from '../scenes/GameScene.ts';
 
 /** fight: a regular wave on a timer. guardian: a guardian fight. pause: between waves. won: the seal is broken. */
@@ -60,13 +61,15 @@ export class Waves {
   }
 
   /** The guardian of this layer is dead. */
-  guardianDefeated(): void {
+  guardianDefeated(kind: GuardianKind): void {
     const game = this.game;
     game.arena.crackSeal();
     game.time.delayedCall(MS.crumble, () => {
       game.enemies.crumble();
       game.projectiles.clearEnemyShots();
     });
+    // the guardian's last words: the only true voice in the Pit
+    announce(game.registry, STORY.lastWords[kind]);
     if (game.arena.isLastLayer) {
       this.win();
     } else {

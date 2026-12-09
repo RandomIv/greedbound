@@ -1,0 +1,96 @@
+{
+  "_about": "Story text. Pages are shown one at a time (any key for the next). speaker: narrator (no portrait) or guide (portrait from the 'guide' sheet; guideStage 0, 1 or 2 picks frames 0-1, 2-3 or 4-5). {heroLine} is replaced with the hero's line from heroLines. Everything except lastWords is shown on Vlad's screens; lastWords are shown by the game when a guardian dies.",
+
+  "intro": {
+    "pages": [
+      { "speaker": "narrator", "text": "Every tavern tells the same story. Under the ruined city lies the Pit, and at its bottom waits a treasure no one has ever carried out." },
+      { "speaker": "narrator", "text": "{heroLine}" },
+      { "speaker": "narrator", "text": "At the edge of the Pit a hooded man waits with a lantern and a ledger, as if he knew you were coming." },
+      { "speaker": "guide", "guideStage": 0, "text": "Going down? I did too, once. I came for the treasure, like you. I gave up and stayed. Now I sell what the others left behind." },
+      { "speaker": "guide", "guideStage": 0, "text": "I will walk with you. Coins for advice, coins for gear. The deeper you go, the richer you get." }
+    ],
+    "heroLines": {
+      "mercenary": "You are the Mercenary. You have sold your gun to every lord in the land. This time you work for yourself.",
+      "brawler": "You are the Brawler. You have never lost a fight you started, and you plan to start a few more.",
+      "sharpshooter": "You are the Sharpshooter. You have hit everything you ever aimed at. Now you aim for the bottom of the Pit."
+    }
+  },
+
+  "_waveLines": "The guide's line in the shop after a regular wave: a random line from the current layer (0 dirt, 1 caves, 2 volcano), not repeated in the same run. His tone slides from salesman to far too eager.",
+  "waveLines": {
+    "0": [
+      "Coins spend the same down here as up there. Mostly.",
+      "Keep moving. The crawlers are slow, but they never stop.",
+      "Everything in my shop had an owner once. They do not need it now.",
+      "Shoot the barrels, not your boots. I learned that from a customer. Briefly.",
+      "The treasure? Oh, it is down there. I can almost hear it.",
+      "Rest if you like. The Pit will wait. It is very good at waiting.",
+      "You fight better than the last one. Much better.",
+      "Buy something. Dead fighters leave so much behind, and I hate to see it wasted.",
+      "Those stones in the dirt? Old rubbish. Do not trip on them.",
+      "Every step down is a step closer. To the treasure, of course."
+    ],
+    "1": [
+      "Wet stone, cold air. You can smell how old this place is.",
+      "The carvings on the walls? Tales for children. Big stone men around a circle. Ignore them.",
+      "Faster, please. I mean, take your time. But faster.",
+      "Bats in the dark. Do not let them near your eyes.",
+      "I have walked many fighters this far. Not one went further.",
+      "Did you feel that? The floor hummed. It does that when it is pleased.",
+      "Your coins, my goods. A fair trade. Everything down here is a fair trade.",
+      "The deeper you go, the less the stones want you here. Do not take it personally.",
+      "I used to have a name. Down here you lose things.",
+      "Halfway. I have not been this far in a very long time."
+    ],
+    "2": [
+      "Hear that? Under the heat. Something breathing.",
+      "Do not stop now. Not now. Not when we are so close.",
+      "The lava is warm, the air is warm, the floor is warm. It knows you are here.",
+      "Take whatever you need. Free. No, pay. Old habits.",
+      "The circle under your feet is only a pattern. A very old, very cracked pattern.",
+      "Better than all the others. He will be so pleased. I will be so pleased.",
+      "Treasure, yes, treasure. All the gold you want. Just one more.",
+      "My lantern burns brighter down here. Funny, that.",
+      "Whatever the stones told you, forget it. Stones do not talk.",
+      "Soon. Soon. Soon."
+    ]
+  },
+
+  "_beforeGuardian": "Always shown in the shop right before a guardian wave (after waves 4, 9 and 14). He lies about what the guardian is.",
+  "beforeGuardian": {
+    "5": "Next is a clay brute. Some old thing made to sit on the gold. Break it and the way down opens.",
+    "10": "The one below carries a shield and knows no mercy. Thieves built it to keep the treasure for themselves. Show it what you think of thieves.",
+    "15": "The last one. A great worm curled around the treasure. Kill it, and everything down there is yours. Everything."
+  },
+
+  "_lastWords": "Shown by the game when a guardian dies, before 'The seal weakens.' The only true voices in the Pit.",
+  "lastWords": {
+    "sentinel": "Turn... back.\nThe seal... must hold.",
+    "warden": "You were warned.\nThe one beside you... is not your friend.",
+    "maw": "A thousand years I held it shut...\nand you opened it... for coins."
+  },
+
+  "_afterGuardian": "Shown in the shop after landing in the next layer. He brushes off what the guardian said.",
+  "afterGuardian": {
+    "5": { "guideStage": 1, "text": "It spoke? Clay does not speak. You hit your head in the fall. Here, buy a bandage." },
+    "10": { "guideStage": 2, "text": "Not your friend? I gave you advice, goods, a fair price. What else is a friend? Go on. Only one left." }
+  },
+
+  "outro": {
+    "pages": [
+      { "speaker": "narrator", "text": "The last guardian falls, and the seal beneath it cracks like ice." },
+      { "speaker": "narrator", "text": "There is no treasure. There never was. The carvings were warnings, and the guardians were built to keep something in." },
+      { "speaker": "guide", "guideStage": 2, "text": "Thank you. Every coin you spent and every guardian you broke brought my master closer to the light." },
+      { "speaker": "guide", "guideStage": 2, "text": "The ones before you were not strong enough. Their things are still in my shop. You are the first who made it all the way down." },
+      { "speaker": "narrator", "text": "Far below, something opens its eyes. Far above, the sun goes dark." },
+      { "speaker": "narrator", "text": "You came for treasure. You found the end of the world." }
+    ]
+  },
+
+  "_death": "The guide's line on the results screen when the hero dies; use the current layer's guideStage.",
+  "death": [
+    "Another one. I will keep your boots.",
+    "Shame. You were getting close.",
+    "Leave the coins. Someone else will come for them."
+  ]
+}
