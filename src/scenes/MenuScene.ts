@@ -21,5 +21,10 @@ export class MenuScene extends Phaser.Scene {
     const bat = this.add.sprite(width / 2 + 240, 330, 'bat').setScale(5).play('bat-fly');
     this.add.sprite(width / 2 + 420, 370, 'spitter').setScale(5).setFlipX(true).play('spitter-idle');
     this.tweens.add({ targets: bat, y: 315, duration: 600, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
+
+    label(this, width / 2, 585, '[G]  Sprite gallery', 30);
+
+    const kb = this.input.keyboard!;
+    kb.once('keydown-G', () => this.scene.start('gallery'));
   }
 }
