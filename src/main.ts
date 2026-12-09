@@ -1,5 +1,6 @@
 import Phaser from 'phaser';
 import { BootScene } from './scenes/BootScene.ts';
+import { MenuScene } from './scenes/MenuScene.ts';
 
 const game = new Phaser.Game({
   type: Phaser.AUTO,
@@ -11,7 +12,7 @@ const game = new Phaser.Game({
   roundPixels: true,
   scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH },
   physics: { default: 'arcade', arcade: { debug: false } },
-  scene: [BootScene],
+  scene: [BootScene, MenuScene],
 });
 
 // handy for poking at the game from the browser console while developing
