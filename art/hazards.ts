@@ -145,3 +145,40 @@ function spikes(stage: number): Grid {
 }
 
 export const SPIKES: SheetDef = { name: 'spikes', frameW: 16, frameH: 16, outline: false, frames: [0, 1, 2, 3].map(spikes) };
+
+// ---------- lava pool, 32x32, 4-frame loop ----------
+
+function lava(f: number): Grid {
+  const c = blank(32, 32);
+  const t = (f / 4) * Math.PI * 2;
+  const edge = (a: number) => 13 + 1.4 * Math.sin(a * 3) + 0.9 * Math.sin(a * 5 + 1.3);
+  for (let y = 0; y < 32; y++) {
+    for (let x = 0; x < 32; x++) {
+      const dx = x + 0.5 - 16;
+      const dy = (y + 0.5 - 16) / 0.72;
+      const a = Math.atan2(dy, dx);
+      const d = Math.hypot(dx, dy) / edge(a);
+      if (d > 1) continue;
+      if (d > 0.9) c[y][x] = 'ο';
+      else if (d > 0.8) c[y][x] = (x + y) % 3 === 0 ? 'ρ' : 'π';
+      else {
+        const v = Math.sin(x * 0.55 + t) + Math.sin(y * 0.8 - t * 0.5 + x * 0.2) + Math.sin((x + y) * 0.3 + t * 0.7);
+        c[y][x] = v > 1.8 ? '@' : v > 0.7 ? '^' : v > -0.7 ? '&' : v > -2.2 ? '~' : 'x';
+        if (d > 0.7) c[y][x] = c[y][x] === '@' ? '^' : '~';
+      }
+    }
+  }
+  // bubbles: one grows and pops while another starts
+  const bubble = (bx: number, by: number, phase: number) => {
+    const p = (f + phase) % 4;
+    if (p === 0) dots(c, [[bx, by, '@']]);
+    if (p === 1) dots(c, [[bx, by, 'w'], [bx + 1, by, '@'], [bx, by + 1, '^'], [bx + 1, by + 1, '~']]);
+    if (p === 2) dots(c, [[bx - 1, by, '~'], [bx + 2, by, '~'], [bx, by - 1, '^'], [bx + 1, by + 1, 'x']]);
+  };
+  bubble(11, 13, 0);
+  bubble(19, 17, 2);
+  bubble(15, 20, 1);
+  return toGrid(c);
+}
+
+export const LAVA: SheetDef = { name: 'lava', frameW: 32, frameH: 32, outline: false, frames: [0, 1, 2, 3].map(lava) };

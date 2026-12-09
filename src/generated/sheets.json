@@ -74,6 +74,11 @@
     "frameH": 16,
     "frames": 4
   },
+  "lava": {
+    "frameW": 32,
+    "frameH": 32,
+    "frames": 4
+  },
   "coin": {
     "frameW": 8,
     "frameH": 8,
