@@ -49,6 +49,16 @@
     "frameH": 16,
     "frames": 3
   },
+  "carvings": {
+    "frameW": 32,
+    "frameH": 32,
+    "frames": 3
+  },
+  "seal": {
+    "frameW": 64,
+    "frameH": 64,
+    "frames": 4
+  },
   "coin": {
     "frameW": 8,
     "frameH": 8,

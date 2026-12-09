@@ -1,6 +1,6 @@
 import { ball, blank, dots, toGrid } from './lib.ts';
-import type { SheetDef } from './lib.ts';
-import { disc, line, poly, put, rect, remap, rng } from './kit.ts';
+import type { Grid, SheetDef } from './lib.ts';
+import { disc, line, poly, put, rect, remap, ring, rng } from './kit.ts';
 import type { Cells } from './kit.ts';
 
 // The three layers of the Pit: dirt (waves 1-5), stone caves (6-10), volcano (11-15).
@@ -380,3 +380,136 @@ const DECO_VOLCANO: Cells[] = [
 ];
 
 export const DECO_VOLCANO_SHEET: SheetDef = { name: 'deco-volcano', frameW: 16, frameH: 16, flat: [2], frames: DECO_VOLCANO.map(toGrid) };
+
+// ---------- seal carvings, 32x32 ----------
+// They get clearer the deeper you go: a faint symbol in the dirt, a carved scene in the caves,
+// a glowing pillar in the volcano.
+
+/** The seal symbol: a ring with four ticks and an eye in the middle. */
+function sealMark(c: Cells, cx: number, cy: number, r: number, ch: string, eye: string): void {
+  ring(c, cx, cy, r, r * 0.8, 1, ch);
+  dots(c, [
+    [cx, Math.round(cy - r * 0.8) - 1, ch], [cx, Math.round(cy + r * 0.8), ch],
+    [Math.round(cx - r) - 1, cy, ch], [Math.round(cx + r), cy, ch],
+    [cx - 1, cy, eye], [cx, cy, eye], [cx, cy - 1, eye],
+  ]);
+}
+
+const CARVINGS: Cells[] = [
+  // dirt: a weathered tablet sticking out of the ground, symbol barely visible
+  (() => {
+    const c = blank(32, 32);
+    poly(c, [[9, 27], [9, 9], [12, 5], [19, 4], [22, 8], [23, 27]], '-');
+    remap(c, (x, y) => x + y * 0.3 < 15, { '-': '=' });
+    remap(c, (x) => x > 20, { '-': ';' });
+    line(c, 11, 6, 18, 5, '+');
+    line(c, 10, 9, 10, 25, '+');
+    sealMark(c, 16, 15, 4.5, '(', '(');
+    line(c, 12, 21, 20, 21, ':');
+    line(c, 12, 23, 18, 23, ':');
+    // chips and a crack
+    line(c, 20, 6, 18, 12, ':');
+    dots(c, [[22, 9, '.'], [22, 10, '.'], [9, 12, '.']]);
+    // dirt mound and grass around the base
+    disc(c, 16, 28, 11, 3.5, '{');
+    disc(c, 15, 27, 8, 1.8, '}');
+    dots(c, [[8, 27, '<'], [11, 26, '<'], [22, 27, ']'], [24, 28, ']'], [7, 25, '6'], [6, 24, '$'], [24, 25, '6'], [25, 24, '6']]);
+    return c;
+  })(),
+  // caves: a fallen slab showing tall figures standing in a ring around the seal
+  (() => {
+    const c = blank(32, 32);
+    poly(c, [[3, 12], [27, 8], [30, 22], [5, 27]], '_');
+    poly(c, [[5, 27], [30, 22], [30, 25], [5, 30]], '%');
+    remap(c, (x, y) => x + y < 24, { _: '`' });
+    line(c, 3, 12, 27, 8, ',');
+    sealMark(c, 16, 17, 4, ')', '!');
+    // four guardians around it, carved
+    const fig = (x: number, y: number) => dots(c, [[x, y, '('], [x, y + 1, '('], [x - 1, y + 1, '('], [x + 1, y + 1, '('], [x, y + 2, '('], [x, y - 1, '(']]);
+    fig(9, 14);
+    fig(23, 12);
+    fig(10, 21);
+    fig(23, 19);
+    // moss on the edges
+    dots(c, [[4, 13, 'W'], [5, 13, '2'], [4, 14, 'W'], [26, 9, 'W'], [27, 9, '2'], [6, 26, 'W'], [7, 26, '2'], [29, 21, 'W']]);
+    return c;
+  })(),
+  // volcano: a broken pillar with a glowing rune column
+  (() => {
+    const c = blank(32, 32);
+    disc(c, 16, 27, 9, 3, ';');
+    rect(c, 11, 8, 21, 26, '-');
+    remap(c, (x) => x < 14, { '-': '=' });
+    remap(c, (x) => x > 19, { '-': ';' });
+    line(c, 12, 8, 12, 26, '+');
+    // broken top
+    poly(c, [[11, 9], [13, 5], [15, 7], [17, 3], [19, 6], [21, 5], [21, 9]], '-');
+    remap(c, (x, y) => y < 9 && x < 15, { '-': '=' });
+    dots(c, [[17, 3, '+'], [13, 5, '+']]);
+    // rune column
+    for (let y = 11; y <= 23; y += 4) {
+      dots(c, [[16, y, '!'], [15, y + 1, ')'], [16, y + 1, ')'], [17, y + 1, ')'], [16, y + 2, ')']]);
+    }
+    line(c, 14, 10, 14, 24, '(');
+    line(c, 18, 10, 18, 24, '(');
+    // lava glow at the foot
+    dots(c, [[8, 27, '~'], [9, 28, '^'], [23, 27, '~'], [24, 26, '~'], [22, 28, '^']]);
+    return c;
+  })(),
+];
+
+export const CARVINGS_SHEET: SheetDef = { name: 'carvings', frameW: 32, frameH: 32, frames: CARVINGS.map(toGrid) };
+
+// ---------- the seal, 64x64 ----------
+// Set into the volcano floor. Frames 0-3: whole, after boss 1, after boss 2, broken.
+
+function seal(stage: number): Grid {
+  const c = blank(64, 64);
+  const cx = 32;
+  const cy = 32;
+  disc(c, cx, cy, 30, 24, ';');
+  ring(c, cx, cy, 30, 24, 2, '=');
+  ring(c, cx, cy, 30, 24, 1, '+');
+  disc(c, cx, cy, 25, 19.5, ':');
+  const glow = stage < 3 ? ')' : '(';
+  const bright = stage < 3 ? '!' : ')';
+  ring(c, cx, cy, 23, 18, 1, glow);
+  ring(c, cx, cy, 16, 12.5, 1, glow);
+  // rune marks between the rings
+  for (let i = 0; i < 16; i++) {
+    const a = (i / 16) * Math.PI * 2;
+    const x = cx + Math.cos(a) * 19.5;
+    const y = cy + Math.sin(a) * 15.2;
+    put(c, Math.round(x), Math.round(y), i % 4 === 0 ? bright : glow);
+    if (i % 2 === 0) put(c, Math.round(x), Math.round(y) - 1, glow);
+  }
+  // the eye in the middle
+  disc(c, cx, cy, 7, 4, glow);
+  disc(c, cx, cy, 5.5, 2.8, ':');
+  disc(c, cx, cy, 2, 2.2, stage < 3 ? glow : '~');
+  put(c, cx - 1, cy - 1, bright);
+  // cracks with heat leaking through, one more per boss
+  const cracks: Array<Array<[number, number]>> = [
+    [[32, 32], [38, 27], [44, 26], [50, 20], [55, 17]],
+    [[32, 32], [27, 38], [22, 41], [18, 47], [12, 49]],
+    [[32, 32], [36, 39], [41, 42], [43, 50], [48, 54]],
+    [[32, 32], [25, 27], [19, 24], [13, 18]],
+  ];
+  const count = stage === 0 ? 0 : stage === 1 ? 1 : stage === 2 ? 2 : 4;
+  for (let k = 0; k < count; k++) {
+    const path = cracks[k];
+    for (let i = 0; i < path.length - 1; i++) {
+      line(c, path[i][0], path[i][1] + 1, path[i + 1][0], path[i + 1][1] + 1, '~');
+      line(c, path[i][0], path[i][1], path[i + 1][0], path[i + 1][1], i < 2 ? '@' : '^');
+    }
+  }
+  if (stage === 3) {
+    // the middle has caved in
+    disc(c, cx, cy, 6, 4.5, '~');
+    disc(c, cx, cy, 4, 3, '^');
+    disc(c, cx, cy, 2, 1.5, '@');
+  }
+  return toGrid(c);
+}
+
+export const SEAL: SheetDef = { name: 'seal', frameW: 64, frameH: 64, outline: false, frames: [0, 1, 2, 3].map(seal) };
