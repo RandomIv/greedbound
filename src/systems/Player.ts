@@ -10,6 +10,7 @@ import type { GameScene } from '../scenes/GameScene.ts';
 
 const AIM_HOLD_MS = 350; // after a shot the hero keeps facing the target this long
 const REGEN_TICK_MS = 1000;
+const FALL = { startY: 40, landY: 100, ms: 450 }; // below the middle, so no guardian rises under the hero
 
 /** The hero: walking, facing, health, regeneration, getting hurt and dying. Shooting is in Weapons. */
 export class Player {
@@ -17,7 +18,7 @@ export class Player {
   readonly sprite: Phaser.Physics.Arcade.Sprite;
   hp: number;
   dead = false;
-  /** While locked the hero cannot walk, shoot or get hurt. */
+  /** While falling or being thrown the hero cannot walk, shoot or get hurt. */
   locked = false;
 
   private readonly game: GameScene;
@@ -108,6 +109,24 @@ export class Player {
     this.game.time.delayedCall(220, () => this.sprite.clearTint());
     this.game.tweens.add({ targets: this.sprite, alpha: 0.4, duration: 80, yoyo: true, repeat: 2 });
     if (this.hp <= 0) this.die();
+  }
+
+  /** Drop onto a new layer from above, then call `landed`. */
+  dropIn(landed: () => void): void {
+    this.sprite.setPosition(ARENA.width / 2, ARENA.height / 2 + FALL.startY).setVelocity(0, 0);
+    this.locked = true;
+    this.game.tweens.add({
+      targets: this.sprite,
+      y: ARENA.height / 2 + FALL.landY,
+      duration: FALL.ms,
+      ease: 'Quad.in',
+      onComplete: () => {
+        this.locked = false;
+        this.game.effects.shake(150, 0.006);
+        this.game.effects.burst('puff', this.x, this.y - 4);
+        landed();
+      },
+    });
   }
 
   private die(): void {

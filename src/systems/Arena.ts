@@ -7,6 +7,7 @@ import type { LayerDef } from '../types.ts';
 import type { GameScene } from '../scenes/GameScene.ts';
 
 const CLEAR_MIDDLE = 80; // decorations stay this far from the middle, where the hero lands and the seal sits
+const SEAL_FRAMES = 4;
 
 /** The floor of the current layer: tiles, decorations, the wall carving, and on the last layer the seal. */
 export class Arena {
@@ -51,6 +52,12 @@ export class Arena {
       this.seal = add.image(ARENA.width / 2, ARENA.height / 2, 'seal', this.sealCracks).setDepth(DEPTH.flat);
       this.objects.push(this.seal);
     }
+  }
+
+  /** A guardian fell: the seal cracks further (it shows on the last layer). */
+  crackSeal(): void {
+    this.sealCracks += 1;
+    this.seal?.setFrame(Math.min(SEAL_FRAMES - 1, this.sealCracks));
   }
 
   /** A random point at least `fromCenter` from the middle and (if not 0) `fromHero` from the hero. */

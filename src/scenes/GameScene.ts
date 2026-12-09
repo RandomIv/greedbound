@@ -13,6 +13,7 @@ import { Enemies } from '../systems/Enemies.ts';
 import type { Enemy } from '../systems/Enemies.ts';
 import { Coins } from '../systems/Coins.ts';
 import { Hazards } from '../systems/Hazards.ts';
+import { Guardians } from '../systems/Guardians.ts';
 import { Waves } from '../systems/Waves.ts';
 
 // A run of the game. This scene only builds the systems, connects their collisions
@@ -29,6 +30,7 @@ export class GameScene extends Phaser.Scene {
   enemies!: Enemies;
   coins!: Coins;
   hazards!: Hazards;
+  guardians!: Guardians;
   waves!: Waves;
   private heroKey: HeroKey = 'mercenary';
 
@@ -53,6 +55,7 @@ export class GameScene extends Phaser.Scene {
     this.enemies = new Enemies(this);
     this.coins = new Coins(this);
     this.hazards = new Hazards(this);
+    this.guardians = new Guardians(this);
     this.waves = new Waves(this);
     resetHud(this.registry, { heroName: hero.name, hp: this.player.hp, maxHp: this.player.hp, waveMax: RUN.waves });
 
