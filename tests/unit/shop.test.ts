@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { canBuy, offerPrice, pickItem, rarityChances, rerollCost, rollOffers, rollRarity, sellPrice } from '../../src/logic/shop.ts';
+import { canBuy, carryLocked, offerPrice, pickItem, rarityChances, rerollCost, rollOffers, rollRarity, sellPrice } from '../../src/logic/shop.ts';
 import type { Chances } from '../../src/logic/shop.ts';
 import { ITEMS, SHOP, itemDef } from '../../src/data/index.ts';
 import type { ItemDef, Rarity } from '../../src/types.ts';
@@ -226,5 +226,40 @@ describe('rolling shop offers', () => {
   it('keeps every offer when all of them are locked', () => {
     const first = rollOffers(2, 0, 4, [], 0, false, seeded(8));
     expect(rollOffers(3, 0, 4, first, 0, false, seeded(9))).toEqual(first);
+  });
+});
+
+describe('locked offers in the next shop', () => {
+  const offer = (key: string, wave: number, discount = 0): Offer => ({ key, price: offerPrice(item(key), wave, discount) });
+
+  it('get the price of the new wave, not the one they were locked at', () => {
+    const keep = carryLocked([offer('trigger', 1)], [true], 4, 4, 0);
+    expect(keep[0]).toEqual({ key: 'trigger', price: offerPrice(item('trigger'), 4) });
+    expect(keep[0]!.price).toBe(17);
+  });
+
+  it('lose the Iron Will discount in the shop after it', () => {
+    const keep = carryLocked([offer('magnet', 3, 0.25)], [true], 4, 4, 0);
+    expect(keep[0]!.price).toBe(offerPrice(item('magnet'), 4));
+  });
+
+  it('keep a locked 5th offer from Silence when the shop is back to 4', () => {
+    const offers = ['bandage', 'boots', 'vest', 'spyglass', 'w-pistol'].map((k) => offer(k, 3));
+    const keep = carryLocked(offers, [false, false, false, false, true], 4, 4, 0);
+    expect(keep).toHaveLength(4);
+    expect(keep.filter(Boolean).map((o) => o!.key)).toEqual(['w-pistol']);
+    const next = rollOffers(4, 0, keep.length, keep, 0, false, seeded(10));
+    expect(next.map((o) => o.key)).toContain('w-pistol');
+  });
+
+  it('get one more place when all 5 were locked after Silence', () => {
+    const offers = ['bandage', 'boots', 'vest', 'spyglass', 'w-pistol'].map((k) => offer(k, 3));
+    const keep = carryLocked(offers, [true, true, true, true, true], 4, 4, 0);
+    expect(keep.map((o) => o!.key)).toEqual(['bandage', 'boots', 'vest', 'spyglass', 'w-pistol']);
+  });
+
+  it('do not keep bought (empty) or unlocked offers', () => {
+    const keep = carryLocked([{ key: '', price: 0 }, offer('boots', 2)], [true, false], 4, 3, 0);
+    expect(keep).toEqual([null, null, null, null]);
   });
 });
