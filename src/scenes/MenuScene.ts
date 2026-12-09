@@ -28,8 +28,8 @@ export class MenuScene extends Phaser.Scene {
     label(this, width / 2, 680, 'WASD / arrows to move - the hero shoots on his own', 18, '#9a8aa8');
 
     const kb = this.input.keyboard!;
-    kb.once('keydown-ENTER', () => this.scene.start('game'));
-    kb.once('keydown-SPACE', () => this.scene.start('game'));
+    kb.once('keydown-ENTER', () => this.scene.start('select'));
+    kb.once('keydown-SPACE', () => this.scene.start('select'));
     kb.once('keydown-G', () => this.scene.start('gallery'));
     kb.once('keydown-W', () => this.scene.start('world'));
   }
