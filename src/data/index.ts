@@ -3,7 +3,9 @@
 
 import heroesJson from './heroes.json';
 import weaponsJson from './weapons.json';
-import type { HeroDef, HeroKey, Stats, WeaponDef, WeaponKey } from '../types.ts';
+import enemiesJson from './enemies.json';
+import runJson from './run.json';
+import type { EnemyDef, EnemyKind, HeroDef, HeroKey, Stats, WeaponDef, WeaponKey } from '../types.ts';
 
 type HeroEntry = Omit<HeroDef, 'stats'> & { stats: Partial<Stats> };
 
@@ -15,6 +17,8 @@ export const HEROES: HeroDef[] = (heroesJson.heroes as unknown as HeroEntry[]).m
 }));
 
 export const WEAPONS: Record<WeaponKey, WeaponDef> = weaponsJson;
+export const ENEMIES = enemiesJson as unknown as Record<EnemyKind, EnemyDef>;
+export const RUN = runJson;
 
 export function heroDef(key: HeroKey): HeroDef {
   return HEROES.find((h) => h.key === key) ?? HEROES[0];

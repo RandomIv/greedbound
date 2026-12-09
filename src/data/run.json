@@ -1,0 +1,12 @@
+{
+  "waves": 15,
+  "guardianEvery": 5,
+  "maxEnemies": 150,
+  "spawnMinDistance": 150,
+  "quietEndSeconds": 2,
+  "heroInvulnerableMs": 500,
+  "decorations": 22,
+  "guardianWave": { "maxEnemies": 7, "spawnEveryMs": 3200, "firstSpawnMs": 5000 },
+  "elite": { "hpMultiplier": 3, "scale": 1.5, "coins": 10, "knockback": 0.5 },
+  "burn": { "damage": 3, "tickMs": 1000, "durationMs": 3000 }
+}

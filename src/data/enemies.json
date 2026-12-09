@@ -1,0 +1,10 @@
+{
+  "crawler": { "hp": 24, "damage": 4, "speed": 30, "sheet": "crawler", "anim": "crawler-crawl", "frame": 32, "feet": 29, "body": [20, 9, 5, 19], "aimY": 8, "coins": 1, "shadow": [1.1, 1, 1], "firstWave": 1, "weight": 5 },
+  "bat": { "hp": 8, "damage": 3, "speed": 60, "sheet": "bat", "anim": "bat-fly", "frame": 32, "feet": 30, "body": [12, 12, 10, 9], "aimY": 14, "coins": 1, "shadow": [0.6, 0.8, 0.6], "firstWave": 3, "weight": 3, "aboveFloor": true },
+  "spitter": { "hp": 32, "damage": 3, "speed": 26, "sheet": "spitter", "anim": "spitter-idle", "frame": 32, "feet": 29, "body": [18, 12, 6, 17], "aimY": 8, "coins": 2, "shadow": [1, 1, 1], "firstWave": 5, "weight": 2 },
+  "brute": { "hp": 80, "damage": 6, "speed": 22, "sheet": "brute", "anim": "brute-walk", "frame": 32, "feet": 30, "body": [18, 12, 7, 18], "aimY": 10, "coins": 4, "shadow": [1.1, 1, 1], "firstWave": 7, "weight": 1.5 },
+  "splitter": { "hp": 48, "damage": 4, "speed": 26, "sheet": "splitter", "anim": "splitter-crawl", "frame": 32, "feet": 29, "body": [24, 11, 4, 18], "aimY": 9, "coins": 3, "shadow": [1.1, 1, 1], "firstWave": 9, "weight": 1.5 },
+  "sentinel": { "hp": 500, "damage": 8, "speed": 16, "sheet": "boss-sentinel", "anim": "sentinel-idle", "frame": 64, "feet": 62, "body": [40, 44, 12, 18], "aimY": 28, "coins": 15, "shadow": [2.2, 1.6, 1], "guardianName": "Sentinel" },
+  "warden": { "hp": 800, "damage": 8, "speed": 20, "sheet": "boss-warden", "anim": "warden-idle", "frame": 64, "feet": 62, "body": [40, 46, 10, 16], "aimY": 28, "coins": 20, "shadow": [2.2, 1.6, 1], "guardianName": "Warden" },
+  "maw": { "hp": 1200, "damage": 8, "speed": 0, "sheet": "boss-maw", "anim": "maw-rise", "frame": 64, "feet": 62, "body": [40, 50, 12, 12], "aimY": 34, "coins": 30, "shadow": null, "guardianName": "Pit Maw", "aboveFloor": true }
+}
