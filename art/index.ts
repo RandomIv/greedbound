@@ -2,8 +2,10 @@
 import type { SheetDef } from './lib.ts';
 import { HERO } from './hero.ts';
 import { CRAWLER } from './crawler.ts';
+import { BAT } from './bat.ts';
 
 export const SHEETS: SheetDef[] = [
   HERO,
   CRAWLER,
+  BAT,
 ];
