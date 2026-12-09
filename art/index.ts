@@ -7,12 +7,14 @@ import { SPITTER } from './spitter.ts';
 import { ACID, BULLET, COIN, FLASH, FLOOR, PUFF, SHADOW } from './props.ts';
 import { CARVINGS_SHEET, DECO_CAVE_SHEET, DECO_DIRT_SHEET, DECO_VOLCANO_SHEET, FLOOR_CAVE, FLOOR_DIRT, SEAL } from './areas.ts';
 import { BARREL, EXPLOSION, LAVA, SPIKES } from './hazards.ts';
+import { BRUTE } from './brute.ts';
 
 export const SHEETS: SheetDef[] = [
   HERO,
   CRAWLER,
   BAT,
   SPITTER,
+  BRUTE,
   FLOOR,
   FLOOR_DIRT,
   FLOOR_CAVE,
