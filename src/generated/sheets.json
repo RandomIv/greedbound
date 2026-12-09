@@ -13,5 +13,10 @@
     "frameW": 32,
     "frameH": 32,
     "frames": 4
+  },
+  "spitter": {
+    "frameW": 32,
+    "frameH": 32,
+    "frames": 6
   }
 }
