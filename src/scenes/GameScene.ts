@@ -238,8 +238,8 @@ export class GameScene extends Phaser.Scene {
     kb.on('keydown-ESC', () => this.pause());
     kb.on('keydown-P', () => this.pause());
     kb.on('keydown-M', () => toggleMute(this));
-    // test shortcut: N skips the wave (or kills the guardian)
-    kb.on('keydown-N', () => this.waves.skip());
+    // test shortcut, only in `npm run dev`: N skips the wave (or kills the guardian)
+    if (import.meta.env.DEV) kb.on('keydown-N', () => this.waves.skip());
     this.events.once('shutdown', () => kb.removeAllListeners());
   }
 
