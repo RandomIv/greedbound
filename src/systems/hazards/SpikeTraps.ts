@@ -3,6 +3,7 @@ import { ARENA, DEPTH } from '../../config.ts';
 import { HAZARDS } from '../../data/index.ts';
 import { spikeTrapCount } from '../../logic/scaling.ts';
 import { waveMods } from '../../logic/contracts.ts';
+import { sfx } from '../../core/audio.ts';
 import type { Hazard } from '../Hazards.ts';
 import type { GameScene } from '../../scenes/GameScene.ts';
 
@@ -118,6 +119,9 @@ export class SpikeTraps implements Hazard {
 
   private setState(t: Trap, state: TrapState): void {
     t.state = state;
+    // the click before the spikes (GDD), then the stab
+    if (state === 'warn') sfx(this.game, 'spike-click');
+    else if (state === 'up') sfx(this.game, 'spike');
     for (const tile of t.tiles) {
       if (state === 'warn') tile.setFrame(1);
       else if (state === 'up') tile.play('spikes-up');

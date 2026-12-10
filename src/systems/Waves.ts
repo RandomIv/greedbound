@@ -4,6 +4,7 @@ import { announce, setHud } from '../core/hud.ts';
 import { eliteChance, isGuardianWave, spawnInterval, waveLength } from '../logic/scaling.ts';
 import { pickEnemy } from '../logic/spawning.ts';
 import { waveMods } from '../logic/contracts.ts';
+import { sfx } from '../core/audio.ts';
 import type { GuardianKind } from '../types.ts';
 import type { GameScene } from '../scenes/GameScene.ts';
 
@@ -176,6 +177,7 @@ export class Waves {
     const cam = game.cameras.main;
     this.phase = 'pause';
     game.effects.shake(600, 0.01);
+    sfx(game, 'fall');
     announce(game.registry, 'The floor gives way...');
     game.time.delayedCall(MS.floorBreaks, () => {
       cam.fadeOut(MS.fade, 0, 0, 0);
