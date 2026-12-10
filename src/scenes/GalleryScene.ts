@@ -24,7 +24,7 @@ export class GalleryScene extends Phaser.Scene {
     this.paused = false;
     floor(this, width, height, 5);
     this.add.rectangle(0, 0, width, 70, 0x0d0812, 0.8).setOrigin(0);
-    label(this, width / 2, 36, 'Sprite gallery  -  all art drawn as code, 1 sprite pixel = 5 screen pixels', 22);
+    label(this, width / 2, 36, 'Sprite gallery', 22);
 
     const characters: Item[] = [
       { sheet: 'hero', anim: 'hero-walk', name: 'Mercenary' },
@@ -96,7 +96,6 @@ export class GalleryScene extends Phaser.Scene {
 
     this.add.rectangle(0, height - 150, width, 150, 0x0d0812, 0.8).setOrigin(0);
     label(this, width / 2, height - 110, '[W] world: layers, hazards, bosses   [F] every frame   [SPACE] pause   [ESC] menu', 20, '#c8b8d8');
-    label(this, width / 2, height - 70, 'Sprites are text grids in art/*.ts, built to PNG by "npm run sprites"', 18, '#9a8aa8');
 
     const kb = this.input.keyboard!;
     kb.on('keydown-ESC', () => this.scene.start('menu'));
