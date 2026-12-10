@@ -152,7 +152,7 @@ export class ShopScene extends Phaser.Scene {
     const item = itemDef(offer.key);
     if (!item) return;
     if (!canBuy(this.money, offer, item, this.gs.weapons.list.length)) {
-      return this.deny(this.money < offer.price ? 'Not enough coins' : 'No free weapon slot (6 max), sell one first');
+      return this.deny(this.money < offer.price ? 'Not enough coins' : `No free weapon slot (${SHOP.weaponSlots} max), sell one first`);
     }
     this.money -= offer.price;
     sfx(this, 'buy');
