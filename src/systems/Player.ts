@@ -106,7 +106,7 @@ export class Player {
     const time = this.game.time.now;
     if (this.dead || this.locked || this.game.waves.phase === 'won' || time < this.invulnerableUntil) return;
     this.invulnerableUntil = time + RUN.heroInvulnerableMs;
-    const dealt = damageTaken(amount, this.stat('armor'));
+    const dealt = damageTaken(amount * this.stat('damageTaken'), this.stat('armor')); // Glass Cannon
     this.hp = Math.max(0, this.hp - dealt);
     setHud(this.game.registry, { hp: this.hp });
     bus.emit('heroHurt', dealt);
