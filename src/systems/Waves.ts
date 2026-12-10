@@ -3,6 +3,7 @@ import { bus } from '../core/events.ts';
 import { announce, setHud } from '../core/hud.ts';
 import { eliteChance, isGuardianWave, spawnInterval, waveLength } from '../logic/scaling.ts';
 import { pickEnemy } from '../logic/spawning.ts';
+import { waveMods } from '../logic/contracts.ts';
 import type { GuardianKind } from '../types.ts';
 import type { GameScene } from '../scenes/GameScene.ts';
 
@@ -41,6 +42,16 @@ export class Waves {
   /** True while enemies are coming (a regular wave or a guardian fight). */
   get fighting(): boolean {
     return this.phase === 'fight' || this.phase === 'guardian';
+  }
+
+  /** Loaded from a save: go straight to the shop before wave `next` on layer `layer`. */
+  resume(next: number, layer: number): void {
+    bus.emit('runStarted');
+    for (let i = 0; i < layer; i++) this.game.arena.crackSeal();
+    this.enterLayer(layer);
+    this.wave = next - 1;
+    setHud(this.game.registry, { wave: this.wave });
+    this.game.time.delayedCall(300, () => this.game.intermission(next));
   }
 
   begin(): void {
@@ -91,7 +102,7 @@ export class Waves {
     this.game.hazards.enter(this.game.arena.layer.hazard);
   }
 
-  private startWave(n: number): void {
+  startWave(n: number): void {
     const game = this.game;
     if (game.player.dead) return;
     const now = game.time.now;
@@ -109,8 +120,12 @@ export class Waves {
       this.nextSpawn = now + RUN.guardianWave.firstSpawnMs;
     } else {
       this.phase = 'fight';
-      this.endsAt = now + waveLength(n) * 1000;
-      this.spawnEvery = spawnInterval(n);
+      // contracts: Overtime makes it longer, Horde sends more
+      this.endsAt = now + (waveLength(n) + waveMods.seconds) * 1000;
+      this.spawnEvery = spawnInterval(n) / waveMods.enemies;
+      for (let i = 0; i < waveMods.elites; i++) {
+        game.time.delayedCall(4000 + i * 6000, () => this.spawnElite());
+      }
       this.nextSpawn = now + MS.firstSpawn;
       announce(game.registry, `Wave ${n}`);
     }
@@ -121,7 +136,7 @@ export class Waves {
     this.clearField();
     bus.emit('waveEnded', this.wave);
     announce(this.game.registry, `Wave ${this.wave} cleared`);
-    this.game.time.delayedCall(MS.betweenWaves, () => this.startWave(this.wave + 1));
+    this.game.time.delayedCall(MS.betweenWaves, () => this.game.intermission(this.wave + 1));
   }
 
   /** Remove enemies, shots and hazards; the coins on the floor go to the hero. */
@@ -147,6 +162,14 @@ export class Waves {
     this.game.effects.spawnMark(x, y, elite ? 7 : 4, () => enemies.spawn(kind, x, y, elite));
   }
 
+  /** Elite Hunt contract: an extra elite at a red cross. */
+  private spawnElite(): void {
+    if (this.phase !== 'fight') return;
+    const [x, y] = this.game.arena.spawnPoint();
+    const kind = pickEnemy(Math.max(this.wave, 3), Math.random());
+    this.game.effects.spawnMark(x, y, 7, () => this.game.enemies.spawn(kind, x, y, true));
+  }
+
   /** The floor gives way: fade out, build the next layer, the hero drops in. */
   private fall(): void {
     const game = this.game;
@@ -162,7 +185,7 @@ export class Waves {
         cam.fadeIn(MS.fade, 0, 0, 0);
         game.player.dropIn(() => {
           announce(game.registry, game.arena.layer.name);
-          game.time.delayedCall(MS.firstWave, () => this.startWave(this.wave + 1));
+          game.time.delayedCall(MS.firstWave, () => game.intermission(this.wave + 1));
         });
       });
     });
