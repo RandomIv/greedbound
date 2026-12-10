@@ -8,14 +8,20 @@
     "sounds": "node tools/build-sounds.ts",
     "dev": "npm run sprites && npm run sounds && vite",
     "build": "npm run sprites && npm run sounds && vite build",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test"
   },
   "dependencies": {
     "phaser": "3.90.0"
   },
   "devDependencies": {
+    "@playwright/test": "^1.65.2",
     "@types/node": "^24.19.4",
+    "fast-check": "^4.11.0",
     "typescript": "^5.9.3",
-    "vite": "^8.4.2"
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
   }
 }

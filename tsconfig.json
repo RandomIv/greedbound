@@ -13,5 +13,5 @@
     "erasableSyntaxOnly": true,
     "skipLibCheck": true
   },
-  "include": ["src", "art", "sfx", "tools"]
+  "include": ["src", "art", "sfx", "tools", "tests", "vitest.config.ts", "playwright.config.ts"]
 }
