@@ -5,7 +5,7 @@ import type { Enemy } from './Enemies.ts';
 import type { Shot } from './Projectiles.ts';
 import type { GameScene } from '../scenes/GameScene.ts';
 
-/** All the hero's guns (up to 6 from the shop). Each one is a Weapons and fires on its own cooldown. */
+/** All the hero's guns (up to 3, see weaponSlots in shop.json). Each one is a Weapons and fires on its own cooldown. */
 export class Arsenal {
   list: Weapons[] = [];
   keys: WeaponKey[] = [];

@@ -63,7 +63,7 @@ src/logic/run.ts         the run: weapons, items, shop offers, contract rewards
 src/logic/shop.ts        rarity chances, offer rolls, prices, reroll and sell
 src/logic/contracts.ts   contract offers; `waveMods` is read by Waves, Enemies and hazards
 src/logic/save.ts        run save, records, settings
-src/systems/Arsenal.ts   up to 6 weapons, each a Weapons with its own cooldown
+src/systems/Arsenal.ts   up to 3 weapons, each a Weapons with its own cooldown
 src/systems/Shrines.ts   magnet, aegis, piercing shrines and their buffs
 src/systems/Chests.ts    elite chests, heal on kill
 src/systems/Lighting.ts  the dark over the arena and the lights cut out of it
