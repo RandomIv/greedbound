@@ -7,7 +7,7 @@
     { "key": "horde", "name": "Horde", "penalty": "50% more enemies", "reward": "Coins x1.3 and 1 free reroll", "values": { "enemies": 1.5, "coins": 1.3, "freeRerolls": 1 } },
     { "key": "glassCannon", "name": "Glass Cannon", "penalty": "You take 50% more damage", "reward": "You deal 30% more damage", "values": { "damageTaken": 1.5, "damage": 1.3 } },
     { "key": "overtime", "name": "Overtime", "penalty": "Wave lasts 15 s longer", "reward": "A guaranteed Rare offer in the next shop", "values": { "seconds": 15 } },
-    { "key": "volatile", "name": "Volatile", "penalty": "Hazards appear twice as often", "reward": "Coins x1.5 this wave", "values": { "hazards": 2, "coins": 1.5 } },
+    { "key": "volatile", "name": "Volatile", "penalty": "Twice as many hazards", "reward": "Coins x1.5 this wave", "values": { "hazards": 2, "coins": 1.5 } },
     { "key": "eliteHunt", "name": "Elite Hunt", "penalty": "Two extra elites spawn", "reward": "Each elite drops a loot chest", "values": { "elites": 2 } },
     { "key": "silence", "name": "Silence", "penalty": "No shrines this wave", "reward": "Next shop shows 5 offers instead of 4", "values": { "offers": 5 } },
     { "key": "tax", "name": "Tax", "penalty": "Lose 20% of your coins now", "reward": "One free random stat upgrade", "values": { "tax": 0.2 } }
