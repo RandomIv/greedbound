@@ -1,6 +1,7 @@
 import Phaser from 'phaser';
 import { DEPTH } from '../config.ts';
 import type { WeaponDef } from '../types.ts';
+import { sfx } from '../core/audio.ts';
 import type { Enemy } from './Enemies.ts';
 import type { Shot } from './Projectiles.ts';
 import type { GameScene } from '../scenes/GameScene.ts';
@@ -45,6 +46,7 @@ export class Weapons {
       this.fire(gx, gy, aim + offset + jitter, shotgun ? life * (0.85 + Math.random() * 0.15) : life);
     }
     this.game.effects.burst('flash', gx + dir * 3, gy, 1, DEPTH.muzzle).setFlipX(dir < 0);
+    sfx(this.game, `shot-${w.sprite}`);
   }
 
   /** A hero shot touched an enemy. */
