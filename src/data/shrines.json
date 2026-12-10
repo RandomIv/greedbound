@@ -1,0 +1,17 @@
+{
+  "_about": "Power-up shrines. Only magnet, aegis and piercing are in the game (decided 9 Dec). Distances are arena px (GDD px x 0.475). frame = order in the shrines sheet.",
+  "checkEveryMs": 12000,
+  "chance": 0.6,
+  "lifeMs": 10000,
+  "max": 1,
+  "maxLate": 2,
+  "lateFromWave": 8,
+  "heroGap": 71,
+  "touch": 12,
+  "types": {
+    "magnet": { "name": "Magnet", "frame": 0, "ms": 5000, "color": "0xff5a6a", "mods": [{ "stat": "pickup", "op": "mul", "value": 4 }], "pullAll": true },
+    "aegis": { "name": "Aegis", "frame": 1, "ms": 10000, "color": "0xffd84a", "mods": [], "blocks": 3 },
+    "piercing": { "name": "Piercing", "frame": 2, "ms": 8000, "color": "0x5ad8ff", "mods": [{ "stat": "pierce", "op": "add", "value": 3 }] }
+  },
+  "chest": { "chance": 0.35, "coins": 6, "openMs": 700 }
+}

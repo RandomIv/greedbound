@@ -1,0 +1,35 @@
+{
+  "_about": "Shop offers. kind: weapon (needs a free slot, uses weapons.json) or item (passive, stacks). mods: stat modifiers added when bought (op add or mul). price is the base price on wave 1. Balance is Yulia's, keys must stay the same.",
+  "items": [
+    { "key": "w-pistol", "kind": "weapon", "weapon": "pistol", "name": "Pistol", "rarity": "common", "price": 15, "desc": "Another pistol. Fires on its own." },
+    { "key": "w-shotgun", "kind": "weapon", "weapon": "shotgun", "name": "Shotgun", "rarity": "uncommon", "price": 30, "desc": "5 pellets, close range, knockback." },
+    { "key": "w-rifle", "kind": "weapon", "weapon": "rifle", "name": "Rifle", "rarity": "uncommon", "price": 35, "desc": "Long range, pierces enemies." },
+
+    { "key": "bandage", "kind": "item", "name": "Bandage", "rarity": "common", "price": 10, "desc": "+3 max HP", "mods": [{ "stat": "maxHp", "op": "add", "value": 3 }] },
+    { "key": "boots", "kind": "item", "name": "Worn Boots", "rarity": "common", "price": 12, "desc": "+6 move speed", "mods": [{ "stat": "speed", "op": "add", "value": 6 }] },
+    { "key": "whetstone", "kind": "item", "name": "Whetstone", "rarity": "common", "price": 13, "desc": "+6% damage", "mods": [{ "stat": "damage", "op": "add", "value": 0.06 }] },
+    { "key": "trigger", "kind": "item", "name": "Oiled Trigger", "rarity": "common", "price": 13, "desc": "+6% attack speed", "mods": [{ "stat": "attackSpeed", "op": "add", "value": 0.06 }] },
+    { "key": "vest", "kind": "item", "name": "Leather Vest", "rarity": "common", "price": 14, "desc": "+1 armor", "mods": [{ "stat": "armor", "op": "add", "value": 1 }] },
+    { "key": "magnet", "kind": "item", "name": "Rusty Magnet", "rarity": "common", "price": 10, "desc": "+20% pickup radius", "mods": [{ "stat": "pickup", "op": "mul", "value": 1.2 }] },
+    { "key": "herbs", "kind": "item", "name": "Herb Pouch", "rarity": "common", "price": 14, "desc": "+0.25 HP per second", "mods": [{ "stat": "regen", "op": "add", "value": 0.25 }] },
+    { "key": "lucky-coin", "kind": "item", "name": "Lucky Coin", "rarity": "common", "price": 12, "desc": "+5 luck: better shop rarities", "mods": [{ "stat": "luck", "op": "add", "value": 0.05 }] },
+    { "key": "spyglass", "kind": "item", "name": "Spyglass", "rarity": "common", "price": 12, "desc": "+7% range", "mods": [{ "stat": "range", "op": "add", "value": 0.07 }] },
+
+    { "key": "iron-plate", "kind": "item", "name": "Iron Plate", "rarity": "uncommon", "price": 24, "desc": "+3 armor, -4 move speed", "mods": [{ "stat": "armor", "op": "add", "value": 3 }, { "stat": "speed", "op": "add", "value": -4 }] },
+    { "key": "hunter-eye", "kind": "item", "name": "Hunter's Eye", "rarity": "uncommon", "price": 25, "desc": "+6% crit chance", "mods": [{ "stat": "crit", "op": "add", "value": 0.06 }] },
+    { "key": "heart-stone", "kind": "item", "name": "Heart Stone", "rarity": "uncommon", "price": 26, "desc": "+8 max HP", "mods": [{ "stat": "maxHp", "op": "add", "value": 8 }] },
+    { "key": "quick-hands", "kind": "item", "name": "Quick Hands", "rarity": "uncommon", "price": 28, "desc": "+12% attack speed", "mods": [{ "stat": "attackSpeed", "op": "add", "value": 0.12 }] },
+    { "key": "fang", "kind": "item", "name": "Bat Fang", "rarity": "uncommon", "price": 22, "desc": "10% chance to heal 1 HP on kill", "mods": [{ "stat": "healOnKill", "op": "add", "value": 0.1 }] },
+    { "key": "purse", "kind": "item", "name": "Fat Purse", "rarity": "uncommon", "price": 20, "desc": "15% chance a coin counts twice", "mods": [{ "stat": "greed", "op": "add", "value": 0.15 }] },
+    { "key": "torch-oil", "kind": "item", "name": "Torch Oil", "rarity": "uncommon", "price": 24, "desc": "8% chance to set enemies on fire", "mods": [{ "stat": "burn", "op": "add", "value": 0.08 }] },
+
+    { "key": "drill", "kind": "item", "name": "Drill Bits", "rarity": "rare", "price": 45, "desc": "+1 pierce on all weapons", "mods": [{ "stat": "pierce", "op": "add", "value": 1 }] },
+    { "key": "split-barrel", "kind": "item", "name": "Split Barrel", "rarity": "rare", "price": 50, "desc": "+1 bullet per shot, -10% damage", "mods": [{ "stat": "projectiles", "op": "add", "value": 1 }, { "stat": "damage", "op": "add", "value": -0.1 }] },
+    { "key": "troll-blood", "kind": "item", "name": "Troll Blood", "rarity": "rare", "price": 48, "desc": "+0.6 HP per second, +5 max HP", "mods": [{ "stat": "regen", "op": "add", "value": 0.6 }, { "stat": "maxHp", "op": "add", "value": 5 }] },
+    { "key": "berserk-mask", "kind": "item", "name": "Berserker Mask", "rarity": "rare", "price": 46, "desc": "+25% damage, -5 max HP", "mods": [{ "stat": "damage", "op": "add", "value": 0.25 }, { "stat": "maxHp", "op": "add", "value": -5 }] },
+
+    { "key": "twin-fang", "kind": "item", "name": "Twin Fang", "rarity": "legendary", "price": 80, "desc": "+1 bullet per shot, +15% attack speed", "mods": [{ "stat": "projectiles", "op": "add", "value": 1 }, { "stat": "attackSpeed", "op": "add", "value": 0.15 }] },
+    { "key": "greed-crown", "kind": "item", "name": "Crown of Greed", "rarity": "legendary", "price": 70, "desc": "50% chance a coin counts twice, +20 luck", "mods": [{ "stat": "greed", "op": "add", "value": 0.5 }, { "stat": "luck", "op": "add", "value": 0.2 }] },
+    { "key": "dragon-heart", "kind": "item", "name": "Dragon Heart", "rarity": "legendary", "price": 85, "desc": "+20 max HP, 15% chance to burn", "mods": [{ "stat": "maxHp", "op": "add", "value": 20 }, { "stat": "burn", "op": "add", "value": 0.15 }] }
+  ]
+}

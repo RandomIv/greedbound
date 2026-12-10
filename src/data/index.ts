@@ -8,7 +8,11 @@ import layersJson from './layers.json';
 import hazardsJson from './hazards.json';
 import runJson from './run.json';
 import storyJson from './story.json';
-import type { EnemyDef, EnemyKind, HeroDef, HeroKey, LayerDef, Stats, WeaponDef, WeaponKey } from '../types.ts';
+import itemsJson from './items.json';
+import shopJson from './shop.json';
+import contractsJson from './contracts.json';
+import shrinesJson from './shrines.json';
+import type { ContractDef, EnemyDef, EnemyKind, HeroDef, HeroKey, ItemDef, LayerDef, Stats, WeaponDef, WeaponKey } from '../types.ts';
 
 type HeroEntry = Omit<HeroDef, 'stats'> & { stats: Partial<Stats> };
 
@@ -25,6 +29,14 @@ export const LAYERS = layersJson as unknown as LayerDef[];
 export const HAZARDS = hazardsJson;
 export const RUN = runJson;
 export const STORY = storyJson;
+export const ITEMS = itemsJson.items as unknown as ItemDef[];
+export const SHOP = shopJson;
+export const CONTRACTS = contractsJson.contracts as unknown as ContractDef[];
+export const SHRINES = shrinesJson;
+
+export function itemDef(key: string): ItemDef | undefined {
+  return ITEMS.find((i) => i.key === key);
+}
 
 export function heroDef(key: HeroKey): HeroDef {
   return HEROES.find((h) => h.key === key) ?? HEROES[0];

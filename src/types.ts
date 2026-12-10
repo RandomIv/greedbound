@@ -89,3 +89,32 @@ export interface LayerDef {
   hazard: HazardKind;
   seal: boolean; // the seal is drawn in the middle of this layer
 }
+
+export type Rarity = 'common' | 'uncommon' | 'rare' | 'legendary';
+
+/** src/data/items.json: one shop offer. Weapons use `weapon`, items use `mods`. */
+export interface ItemDef {
+  key: string;
+  kind: 'weapon' | 'item';
+  weapon?: WeaponKey;
+  name: string;
+  rarity: Rarity;
+  price: number;
+  desc: string;
+  mods?: Array<{ stat: StatName; op: 'add' | 'mul'; value: number }>;
+}
+
+export type ContractKey =
+  | 'bloodlust' | 'darkness' | 'ironWill' | 'horde' | 'glassCannon'
+  | 'overtime' | 'volatile' | 'eliteHunt' | 'silence' | 'tax';
+
+/** src/data/contracts.json */
+export interface ContractDef {
+  key: ContractKey;
+  name: string;
+  penalty: string;
+  reward: string;
+  values: Record<string, number>;
+}
+
+export type ShrineKind = 'magnet' | 'aegis' | 'piercing';
