@@ -458,45 +458,13 @@ In the dev build the N key skips a wave, so the late scenarios do not need a ful
 - Screenshots and short screen recordings for every scenario, in docs/evidence/.
 - The automated test output.
 
-## MVP
+## Scope
 
-The minimum playable game is one character fighting 10 waves with a working shop, at least one of each original feature, and one boss. Everything else is built only after this works end to end.
+The final version has everything in this document. Compared with the first plan:
 
-### MVP features
-
-- Hero movement, 3 weapons with auto-fire, HP and death.
-
-- 3 enemy types with scaling, 10 waves with a timer.
-
-- Coins, a shop with buy, sell and reroll, 10 items.
-
-- 3 shrine types, 4 contracts, explosive barrels and lava pools.
-
-- Warden mini-boss on wave 10 as the end of the MVP run.
-
-- Main menu, HUD, shop screen, results screen.
-
-### MVP requirements
-
-- Runs in current Chrome and Firefox at 1280×720 or larger, at about 60 FPS.
-
-- Loads in under 5 seconds on a normal connection.
-
-- No crash or soft-lock in a full 10-wave run.
-
-- All balance numbers are read from JSON files.
-
-### After the MVP, in order of priority
-
-1.  All 15 waves, Pit Maw final boss, all enemy types.
-
-2.  Full shrine, contract and hazard lists, spike traps.
-
-3.  Three characters, the lock button, saving and records.
-
-4.  Sound and music, effects polish.
-
-5.  Weapon merging (stretch goal).
+- **Added:** three layers with their own floors, hazards and guardians; a third guardian (Sentinel); the story with the guide and the twist; intro and outro; lighting; art and sound made in code.
+- **Changed:** one weapon per hero to start, up to 3 weapon slots (was 6); hazards tied to layers instead of all on one map; the Broker became the guide.
+- **Cut:** weapon merging, the SMG and the flamethrower (their roles moved to items: attack speed and burn), the Fury, Chrono and Gold Rush shrines (too strong), music and sound volume sliders (sound is on or off).
 
 ## Risk analysis
 
