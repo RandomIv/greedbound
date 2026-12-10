@@ -50,13 +50,14 @@ function finish(s: Sound): Sound {
 }
 
 export const AMBIENT: Record<string, () => Sound> = {
-  // the dirt: wind over the pit, pebbles falling, a low hum
+  // the dirt: a soft low wind over the pit, pebbles falling, a low hum.
+  // The wind is filtered twice and kept quiet, so it reads as air, not as hiss.
   'amb-dirt': () => {
     reseed(101);
     return finish(
       mix(
-        wind(250, 900, 0.9, 3),
-        drone([55, 55.4, 82.5], 0.25),
+        lowpass(wind(120, 420, 0.45, 3), 500),
+        drone([55, 55.4, 82.5, 110], 0.35),
         scatter(10, () => noise({ dur: 0.05, lp: 2500, vol: 0.25 * random() + 0.1, decay: 60 })),
       ),
     );
