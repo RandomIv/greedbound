@@ -135,7 +135,10 @@ export class GameScene extends Phaser.Scene {
 
   private listen(): void {
     this.offs = [
-      bus.on('waveEnded', () => finishContract(run)),
+      bus.on('waveEnded', () => {
+        finishContract(run);
+        setHud(this.registry, { contract: '' });
+      }),
       bus.on('heroDied', () => this.time.delayedCall(1800, () => this.end(false))),
       bus.on('runWon', () => this.end(true)),
     ];
