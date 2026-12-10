@@ -5,8 +5,9 @@
   "type": "module",
   "scripts": {
     "sprites": "node tools/build-sprites.ts",
-    "dev": "npm run sprites && vite",
-    "build": "npm run sprites && vite build",
+    "sounds": "node tools/build-sounds.ts",
+    "dev": "npm run sprites && npm run sounds && vite",
+    "build": "npm run sprites && npm run sounds && vite build",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
