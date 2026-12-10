@@ -2,6 +2,7 @@ import Phaser from 'phaser';
 import { ARENA, DEPTH } from '../../config.ts';
 import { HAZARDS } from '../../data/index.ts';
 import { lavaPoolCount } from '../../logic/scaling.ts';
+import { waveMods } from '../../logic/contracts.ts';
 import { insideEllipse } from '../../logic/combat.ts';
 import type { Hazard } from '../Hazards.ts';
 import type { GameScene } from '../../scenes/GameScene.ts';
@@ -40,8 +41,8 @@ export class LavaPools implements Hazard {
   update(time: number): void {
     // lava opens on its own on regular waves; on the guardian wave only the Pit Maw's acid rain makes it
     const waves = this.game.waves;
-    if (waves.phase === 'fight' && time > this.nextOpen && this.pools.length < lavaPoolCount(waves.wave)) {
-      this.nextOpen = time + L.openEveryMs;
+    if (waves.phase === 'fight' && time > this.nextOpen && this.pools.length < lavaPoolCount(waves.wave) * waveMods.hazards) {
+      this.nextOpen = time + L.openEveryMs / waveMods.hazards;
       this.openRandom();
     }
     for (const p of this.pools.slice()) this.updatePool(p, time);

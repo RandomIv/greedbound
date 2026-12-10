@@ -4,6 +4,7 @@ import { ENEMIES, RUN } from '../data/index.ts';
 import { bus } from '../core/events.ts';
 import { addHud } from '../core/hud.ts';
 import { enemyDamage, enemyHp } from '../logic/scaling.ts';
+import { waveMods } from '../logic/contracts.ts';
 import type { EnemyDef, EnemyKind } from '../types.ts';
 import type { GameScene } from '../scenes/GameScene.ts';
 
@@ -170,7 +171,7 @@ export class Enemies {
       const dist = Math.hypot(dx, dy) || 1;
       const ux = dx / dist;
       const uy = dy / dist;
-      const speed = e.def.speed;
+      const speed = e.def.speed * waveMods.enemySpeed; // Bloodlust contract
 
       switch (e.kind) {
         case 'crawler':
