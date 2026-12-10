@@ -4,6 +4,7 @@ import { button } from '../core/button.ts';
 import { toggleMute } from '../core/sound.ts';
 import { loadSettings } from '../logic/save.ts';
 import type { GameScene } from './GameScene.ts';
+import { sfx } from '../core/audio.ts';
 
 // ESC or P during a fight. The game scene is paused under this one.
 
@@ -46,6 +47,7 @@ export class PauseScene extends Phaser.Scene {
   }
 
   private resume(): void {
+    sfx(this, 'pause');
     this.scene.stop();
     this.scene.resume('game');
   }

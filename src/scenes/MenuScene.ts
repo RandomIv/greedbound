@@ -2,6 +2,7 @@ import Phaser from 'phaser';
 import { floor, label } from '../core/ui.ts';
 import { button } from '../core/button.ts';
 import { applySoundSettings } from '../core/sound.ts';
+import { playMusic } from '../core/audio.ts';
 import { HEROES, heroDef } from '../data/index.ts';
 import { loadRecords, loadRun } from '../logic/save.ts';
 
@@ -17,6 +18,7 @@ export class MenuScene extends Phaser.Scene {
   create(): void {
     const { width, height } = this.scale;
     applySoundSettings(this);
+    playMusic(this, 'amb-shop');
     this.records = [];
     floor(this, width, height, 5);
     this.add.rectangle(0, 0, width, height, 0x0d0812, 0.6).setOrigin(0);

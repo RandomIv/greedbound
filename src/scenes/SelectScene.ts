@@ -2,6 +2,7 @@ import Phaser from 'phaser';
 import { floor, label } from '../core/ui.ts';
 import { button } from '../core/button.ts';
 import { HEROES, WEAPONS } from '../data/index.ts';
+import { sfx } from '../core/audio.ts';
 
 // Pick one of the three heroes (click a card, or A / D / 1 2 3), then the intro story.
 // The game itself starts with this.scene.start('game', { hero }).
@@ -70,12 +71,15 @@ export class SelectScene extends Phaser.Scene {
   }
 
   private pick(i: number): void {
+    const was = this.index;
     this.index = (i + HEROES.length) % HEROES.length;
+    if (was !== this.index) sfx(this, 'ui-hover');
     this.frames.forEach((f, k) => f.setStrokeStyle(4, k === this.index ? 0xffb347 : 0x45304f));
     this.sprites.forEach((s, k) => s.setAlpha(k === this.index ? 1 : 0.55));
   }
 
   private go(): void {
+    sfx(this, 'ui-click');
     this.registry.set('heroIndex', this.index);
     const hero = HEROES[this.index].key;
     this.scene.start('story', { part: 'intro', hero, next: 'game', nextData: { hero } });

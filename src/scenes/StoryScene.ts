@@ -2,6 +2,7 @@ import Phaser from 'phaser';
 import { floor, label } from '../core/ui.ts';
 import { LAYERS, STORY } from '../data/index.ts';
 import type { HeroKey } from '../types.ts';
+import { playMusic, sfx } from '../core/audio.ts';
 
 // Intro and outro from story.json, one page at a time. Any key or click: next page
 // (or the rest of the text at once while it is still typing). ESC skips all of it.
@@ -43,6 +44,7 @@ export class StoryScene extends Phaser.Scene {
   create(): void {
     const { width, height } = this.scale;
     const outro = this.next === 'results';
+    playMusic(this, outro ? 'amb-volcano' : 'amb-shop');
     const layer = LAYERS[outro ? LAYERS.length - 1 : 0];
     floor(this, width, height, 5, 0, layer.floor, layer.floorWeights);
     this.add.rectangle(0, 0, width, height, 0x0d0812, 0.8).setOrigin(0);
@@ -73,6 +75,7 @@ export class StoryScene extends Phaser.Scene {
     this.nameText.setText(isGuide ? 'The Guide' : '');
     this.text.setColor(isGuide ? '#ffd08a' : '#f4ecdc');
     this.full = isGuide ? `"${p.text}"` : p.text;
+    sfx(this, 'page');
     this.text.setText('');
     let n = 0;
     this.typing?.remove();
