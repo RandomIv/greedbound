@@ -7,6 +7,7 @@ import { waveMods } from '../logic/contracts.ts';
 import { run } from '../logic/run.ts';
 import { applyItem, itemMaxHp } from '../logic/items.ts';
 import { rarityChances, rollRarity } from '../logic/shop.ts';
+import { sfx } from '../core/audio.ts';
 import type { GameScene } from '../scenes/GameScene.ts';
 
 const C = SHRINES.chest;
@@ -66,6 +67,7 @@ export class Chests {
     c.sprite.play('chest-shake');
     c.sprite.once('animationcomplete', () => {
       c.sprite.play('chest-open');
+      sfx(this.game, 'chest-open');
       this.reward(c.sprite.x, c.sprite.y);
       this.game.time.delayedCall(C.openMs, () => {
         this.game.tweens.add({ targets: c.sprite, alpha: 0, duration: 400, onComplete: () => c.sprite.destroy() });

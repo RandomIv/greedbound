@@ -6,6 +6,7 @@ import { announce, setHud } from '../core/hud.ts';
 import type { BuffIcon } from '../core/hud.ts';
 import { addModifier, removeSource } from '../logic/modifiers.ts';
 import { waveMods } from '../logic/contracts.ts';
+import { sfx } from '../core/audio.ts';
 import type { ShrineKind } from '../types.ts';
 import type { GameScene } from '../scenes/GameScene.ts';
 
@@ -82,6 +83,7 @@ export class Shrines {
   absorbHit(): boolean {
     if (!this.buffs.aegis || this.aegisHits <= 0) return false;
     this.aegisHits -= 1;
+    sfx(this.game, 'aegis-block');
     this.game.effects.burst('puff', this.game.player.x, this.game.player.y - 8);
     if (this.aegisHits <= 0) this.endBuff('aegis');
     return true;
@@ -95,11 +97,13 @@ export class Shrines {
     sprite.setScale(0.2);
     this.game.tweens.add({ targets: sprite, scale: 1, duration: 300, ease: 'Back.out' });
     this.shrines.push({ kind, sprite, goneAt: time + S.lifeMs });
+    sfx(this.game, 'shrine-appear');
   }
 
   private take(s: Shrine, time: number): void {
     const t = S.types[s.kind];
     this.remove(s, false);
+    sfx(this.game, 'shrine-take');
     this.game.effects.burst('puff', s.sprite.x, s.sprite.y - 8, 1.5);
     this.game.cameras.main.flash(120, 255, 255, 255);
 
