@@ -468,18 +468,15 @@ The final version has everything in this document. Compared with the first plan:
 
 ## Risk analysis
 
-The biggest risk is time: about four and a half weeks for four students alongside other courses. The plan answers it by building the MVP first and cutting from the priority list above if needed.
-
-| Risk                                   | Impact                          | Plan                                                                                               |
-|----------------------------------------|---------------------------------|----------------------------------------------------------------------------------------------------|
-| Not enough time                        | Unfinished features             | MVP first; cut items from the end of the post-MVP list; content freeze on Dec 8                    |
-| Power outages and air raid alerts      | Lost work days, missed meetings | Commit and push often; the game runs offline on a local server; async work through Issues and chat |
-| A team member is unavailable           | Their feature stalls            | Every feature has a reviewer who knows the code and can take over                                  |
-| Merge conflicts between Sasha and Vlad | Broken builds, lost time        | Separate folders per system, small pull requests, event bus instead of direct calls                |
-| Low performance with many enemies      | Lag on later waves              | Object pooling, cap of 150 active enemies, test T13 every week                                     |
-| Bad balance (too easy or too hard)     | Boring or frustrating runs      | Numbers in JSON; weekly playtest; Yulia tunes after each test report                               |
-| Phaser learning curve                  | Slow start                      | Start from official examples; Sasha sets up the base scenes first                                  |
-| Asset license problems                 | Assets cannot be used           | Only CC0 or free-to-use packs; license list in /assets                                             |
+| Risk                                   | Impact                          | How it was handled                                                                                    |
+|----------------------------------------|---------------------------------|-------------------------------------------------------------------------------------------------------|
+| Not enough time                        | Unfinished features             | Core gameplay first, then the systems around it; scope cuts listed above                             |
+| Power outages and air raid alerts      | Lost work days, missed meetings | Commit and push often; the game runs offline on a local server; a recorded presentation               |
+| A team member is unavailable           | Their feature stalls            | Clear owners and a shared code layout, so another developer can take over                            |
+| Merge conflicts between Sasha and Vlad | Broken builds, lost time        | Separate systems and files, an event bus and one stat function instead of direct calls               |
+| Low performance with many enemies      | Lag on later waves              | Object pooling, a cap of 150 enemies, scenario T13                                                    |
+| Bad balance (too easy or too hard)     | Boring or frustrating runs      | All numbers in JSON; playtests; Yulia tunes after each test report                                    |
+| Asset license problems                 | Assets cannot be used           | Gone: every sprite and sound is made in code                                                          |
 
 ## Target dates
 
