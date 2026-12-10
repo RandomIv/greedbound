@@ -43,6 +43,44 @@ Systems announce what happened on the event bus (`src/core/events.ts`), so other
 const off = bus.on('eliteKilled', (x, y) => dropChest(x, y));
 ```
 
+## Shop, contracts, shrines, UI (Vlad)
+
+Run flow: menu -> hero select -> intro -> wave 1 -> shop -> contract (from wave 2, not before
+guardian waves) -> wave -> shop ... -> results. The shop and contract screens run on top of the
+paused `GameScene` (`intermission()` / `startNextWave()`). The run is saved to localStorage at the
+start of every shop, so the menu can continue it.
+
+```
+src/logic/modifiers.ts   stat modifiers: (base + adds) * muls; getStat() goes through them
+src/logic/run.ts         the run: weapons, items, shop offers, contract rewards
+src/logic/shop.ts        rarity chances, offer rolls, prices, reroll and sell
+src/logic/contracts.ts   contract offers; `waveMods` is read by Waves, Enemies and hazards
+src/logic/save.ts        run save, records, settings
+src/systems/Arsenal.ts   up to 6 weapons, each a Weapons with its own cooldown
+src/systems/Shrines.ts   magnet, aegis, piercing shrines and their buffs
+src/systems/Chests.ts    elite chests, heal on kill
+src/systems/Lighting.ts  the dark over the arena and the lights cut out of it
+src/scenes/              Shop, Contract, Story, Results, Pause, Menu, Select, Hud
+```
+
+### Item data format (`src/data/items.json`)
+
+```json
+{ "key": "drill", "kind": "item", "name": "Drill Bits", "rarity": "rare", "price": 45,
+  "desc": "+1 pierce on all weapons",
+  "mods": [{ "stat": "pierce", "op": "add", "value": 1 }] }
+```
+
+- `kind`: `item` (passive, can be bought again and stacks) or `weapon` (then `weapon` is a key
+  from weapons.json, and `mods` is not used).
+- `rarity`: `common`, `uncommon`, `rare` or `legendary`. Chances per wave are in `shop.json`.
+- `price`: base price on wave 1, the shop adds 10% per wave.
+- `mods`: stat names from `src/types.ts`. `add` is added to the base, `mul` multiplies the result.
+  Stats added for items: `luck` (better rarities), `greed` (chance a coin counts twice),
+  `healOnKill` (chance to heal 1 HP), `damageTaken` (multiplier, used by Glass Cannon).
+
+Contracts are in `contracts.json` (numbers in `values`), shrines and chests in `shrines.json`.
+
 ## Test keys
 
-While there is no shop yet: `N` skips the wave (or kills the guardian), `U` gives a fake upgrade.
+`N` skips the wave (or kills the guardian).
