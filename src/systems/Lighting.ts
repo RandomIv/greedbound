@@ -9,10 +9,10 @@ import type { GameScene } from '../scenes/GameScene.ts';
 // Shots and explosions are drawn above the dark, so the fight stays readable.
 
 const DEPTH_DARK = 460; // over actors (10 + y), under enemy shots (500)
-const AMBIENT = [0.45, 0.6, 0.5]; // how dark each layer is
-const DARKNESS = { alpha: 0.94, hero: 48 };
-const HERO_LIGHT = 115;
-const GLOWS: Record<string, number> = { lava: 46, explosion: 70, flash: 26, spikes: 0 };
+const AMBIENT = [0.55, 0.68, 0.6]; // how dark each layer is
+const DARKNESS = { alpha: 0.95, hero: 34 };
+const HERO_LIGHT = 72;
+const GLOWS: Record<string, number> = { lava: 34, explosion: 55, flash: 18 };
 const BRUSH = 128;
 
 export class Lighting {
@@ -41,8 +41,8 @@ export class Lighting {
     this.light(p.x, p.y - 8, (dark ? DARKNESS.hero : HERO_LIGHT) * flicker);
     if (dark) return; // nothing else shines in the Darkness
 
-    for (const s of game.shrines.spots) this.light(s.x, s.y, 45);
-    for (const c of game.chests.spots) this.light(c.x, c.y, 32);
+    for (const s of game.shrines.spots) this.light(s.x, s.y, 32);
+    for (const c of game.chests.spots) this.light(c.x, c.y, 24);
     // anything that glows by itself: lava, explosions, muzzle flashes
     for (const obj of game.children.list) {
       if (!(obj instanceof Phaser.GameObjects.Sprite) || !obj.visible) continue;
