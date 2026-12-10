@@ -1,25 +1,27 @@
 // Reading hero stats. Pure: no Phaser.
 //
-// getStat() is a stub: the hero's base value plus the test bonus (U key).
-// Vlad's stat modifier system replaces it: items, shrines and contracts change these
-// same stat names, and the game only ever reads stats through getStat().
+// The game only ever reads stats through getStat(). The value is the hero's base
+// stat with all the modifiers on top (items, shrines, contracts), see modifiers.ts.
 
 import type { HeroDef, StatName } from '../types.ts';
+import { addModifier, applyModifiers, removeSource } from './modifiers.ts';
 
-/** Test bonus from the U key, standing in for shop upgrades until the shop exists. */
-const testBonus: Partial<Record<StatName, number>> = {};
-
+/** Test bonus from the U key, until the shop is there. */
 export function addTestUpgrade(): void {
-  testBonus.damage = (testBonus.damage ?? 0) + 0.25;
-  testBonus.attackSpeed = (testBonus.attackSpeed ?? 0) + 0.15;
-  testBonus.maxHp = (testBonus.maxHp ?? 0) + 5;
+  addModifier({ stat: 'damage', op: 'add', value: 0.25, source: 'test' });
+  addModifier({ stat: 'attackSpeed', op: 'add', value: 0.15, source: 'test' });
+  addModifier({ stat: 'maxHp', op: 'add', value: 5, source: 'test' });
 }
 
 export function resetTestUpgrades(): void {
-  for (const k of Object.keys(testBonus)) delete testBonus[k as StatName];
+  removeSource('test');
 }
 
 /** The one way the game reads a hero stat. */
 export function getStat(hero: HeroDef, name: StatName): number {
-  return hero.stats[name] + (testBonus[name] ?? 0);
+  let v = applyModifiers(hero.stats[name], name);
+  // some stats make no sense below zero
+  if (name === 'maxHp') v = Math.max(1, Math.round(v));
+  else if (name !== 'damageTaken') v = Math.max(0, v);
+  return v;
 }
