@@ -24,6 +24,7 @@ import { Coins } from '../systems/Coins.ts';
 import { Hazards } from '../systems/Hazards.ts';
 import { Guardians } from '../systems/Guardians.ts';
 import { Waves } from '../systems/Waves.ts';
+import { Shrines } from '../systems/Shrines.ts';
 
 // A run of the game. This scene only builds the systems, connects their collisions
 // and updates them in order each frame; the game rules live in src/systems/.
@@ -41,6 +42,7 @@ export class GameScene extends Phaser.Scene {
   hazards!: Hazards;
   guardians!: Guardians;
   waves!: Waves;
+  shrines!: Shrines;
   private heroKey: HeroKey = 'mercenary';
   private resume: RunSave | null = null;
   private offs: Array<() => void> = [];
@@ -81,6 +83,7 @@ export class GameScene extends Phaser.Scene {
     this.hazards = new Hazards(this);
     this.guardians = new Guardians(this);
     this.waves = new Waves(this);
+    this.shrines = new Shrines(this);
     resetHud(this.registry, { heroName: hero.name, hp: this.player.hp, maxHp: this.player.hp, waveMax: RUN.waves });
 
     this.connectCollisions();
@@ -177,6 +180,7 @@ export class GameScene extends Phaser.Scene {
     this.weapons.update(time);
     this.hazards.update(time);
     this.waves.update(time);
+    this.shrines.update(time);
     this.coins.update();
     this.projectiles.update(time);
   }
