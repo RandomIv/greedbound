@@ -155,6 +155,8 @@ export class Waves {
     if (time < this.nextSpawn || enemies.count >= RUN.maxEnemies) return;
     const guardianWave = this.phase === 'guardian';
     if (guardianWave && enemies.count >= RUN.guardianWave.maxEnemies) return;
+    // the last seconds of a regular wave are quiet, so the field can thin out before the timer ends
+    if (!guardianWave && time >= this.endsAt - RUN.quietEndSeconds * 1000) return;
     this.nextSpawn = time + this.spawnEvery;
 
     const [x, y] = this.game.arena.spawnPoint();
