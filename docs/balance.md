@@ -62,3 +62,19 @@ Why these curves:
 - **Splitters** pay 3 coins, plus 1 for each of the two Crawlers they split into.
 - **Elites** have ×3 HP, ×1.5 size and pay 10 coins, and they are pushed back only half as far. One elite is worth about ten regular enemies in coins, which makes the Elite Hunt contract attractive.
 
+## Guardians
+
+Guardians do not scale with the wave: their HP is fixed, so the fight is a check of the build the player has bought by then.
+
+| Guardian | Wave | HP   | Coins | Helpers at once |
+|----------|------|------|-------|-----------------|
+| Sentinel | 5    | 500  | 15    | 7               |
+| Warden   | 10   | 800  | 20    | 7               |
+| Pit Maw  | 15   | 1200 | 30    | 7               |
+
+- **HP:** about 30 s of steady fire with a build that is on track for that wave. The Sentinel at 500 HP takes a starting pistol about 30 s (8 damage every 0.48 s, about 17 per second), so a player who skipped the shop still wins, just slowly.
+- **Damage:** the big guardian attacks deal 10 to 12, about a third of the starting 30 HP. Two mistakes hurt, three end the run, so the player has to learn the red warnings.
+- **Warnings are long:** the Sentinel's slam winds up for 0.65 s, the Warden's bash for 0.6 s, the Pit Maw's bite for 0.8 s. Every big attack can be dodged on reaction.
+- **The Pit Maw changes phase at 66% and 33% HP.** In the last phase its pause between attacks drops from 2 s to 1.3 s and it summons elites, so the end of the run feels like a climax.
+- **Helpers:** small enemies keep coming during guardian fights (one every 3.2 s, at most 7), so coins keep dropping and the hero cannot stand still.
+
