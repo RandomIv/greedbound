@@ -44,3 +44,21 @@ Why these curves:
 - **Elites start on wave 6,** the first wave of the caves, so each layer brings something new: the dirt teaches the basics, the caves add elites, the volcano adds lava and the most enemies.
 - **At most 150 enemies at once.** Wave 14 sends 65, so the cap only matters with the Horde contract or when the player kills slowly.
 
+## Enemies and elites
+
+| Enemy    | HP  | Damage | Speed | First wave | Weight | Coins | HP on wave 5 / 9 / 14 |
+|----------|-----|--------|-------|------------|--------|-------|-----------------------|
+| Crawler  | 24  | 4      | 30    | 1          | 5      | 1     | 48 / 72 / 102         |
+| Bat      | 8   | 3      | 60    | 3          | 3      | 1     | 16 / 24 / 34          |
+| Spitter  | 32  | 3 (5 per glob) | 26 | 5      | 2      | 2     | 64 / 96 / 136         |
+| Brute    | 80  | 6      | 22    | 7          | 1.5    | 4     | 160 / 240 / 340       |
+| Splitter | 48  | 4      | 26    | 9          | 1.5    | 3     | 96 / 144 / 204        |
+
+- **Weights** decide how often each unlocked type is picked. The Crawler has the highest weight, so the old, easy enemies stay the bulk of every wave and new types feel special.
+- **Coins follow the threat:** an enemy that takes longer to kill pays more. A Bat pays only 1: it is fast but has the least HP.
+- **The Bat is the fastest enemy (60) but the hero is faster still (85).** Nothing in the game can outrun the hero, so dying is always a positioning mistake, never a speed check.
+- **Spitters keep 105 to 150 px away** and shoot from up to 220 px, well outside the Brawler's shotgun range, so the Brawler has to walk in.
+- **Brutes** wind up for 0.8 s before a charge. That is long enough to step aside once you have seen it a few times.
+- **Splitters** pay 3 coins, plus 1 for each of the two Crawlers they split into.
+- **Elites** have ×3 HP, ×1.5 size and pay 10 coins, and they are pushed back only half as far. One elite is worth about ten regular enemies in coins, which makes the Elite Hunt contract attractive.
+
