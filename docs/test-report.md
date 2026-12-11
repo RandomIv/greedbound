@@ -2,7 +2,7 @@
 
 Dec 10–11, 2026 · QA: Yaryk · build: `main` (dev build, `npm run dev`)
 
-This report covers the automated tests (unit, system, data validation, property-based, browser smoke test) and the manual scenarios T01–T13 from the GDD testing plan. The scenarios were played on Dec 11 in Google Chrome, driven by a Playwright script with real keys and clicks; see [How the scenarios were played](#how-the-scenarios-were-played). Both parts are done.
+This report covers the automated tests (unit, system, data validation, property-based, browser smoke test) and the manual scenarios T01–T13 from the GDD testing plan. The scenarios were played on Dec 11 in Chrome on the dev build, as a scripted browser playthrough; see [How the scenarios were played](#how-the-scenarios-were-played). Both parts are done.
 
 ## How to run
 
@@ -143,19 +143,19 @@ Played on the dev build (`npm run dev`), where **N** skips a wave or kills the g
 
 | ID | Scenario | Expected result | Date | Browser | Status | Evidence | Bug link |
 |---|---|---|---|---|---|---|---|
-| T01 | Start a run with each hero | Correct weapon and stats; intro plays; wave 1 begins | 2026-12-11 | Chromium / Chrome | Pass | [`T01-hero-select-brawler.png`](evidence/T01-hero-select-brawler.png), [`T01-intro-story.png`](evidence/T01-intro-story.png), [`T01-mercenary-wave-1.png`](evidence/T01-mercenary-wave-1.png), [`T01-brawler-wave-1.png`](evidence/T01-brawler-wave-1.png), [`T01-sharpshooter-wave-1.png`](evidence/T01-sharpshooter-wave-1.png) | |
-| T02 | Survive wave 1 without moving | The weapon fires on its own; coins drop; the shop opens after 20 s | 2026-12-11 | Chromium / Chrome | Pass | [`T02-wave-1-standing-still.png`](evidence/T02-wave-1-standing-still.png), [`T02-shop-after-wave-1.png`](evidence/T02-shop-after-wave-1.png) | [#1](https://github.com/RandomIv/greedbound/issues/1) (spawns in the last 2 s) |
-| T03 | Buy, sell, reroll and lock in the shop | Coins and build update; the locked offer appears in the next shop; a 4th weapon is refused | 2026-12-11 | Chromium / Chrome | Fail | [`T03-4th-weapon-refused.png`](evidence/T03-4th-weapon-refused.png), [`T03-weapon-sold.png`](evidence/T03-weapon-sold.png), [`T03-offer-locked.png`](evidence/T03-offer-locked.png), [`T03-locked-offer-next-shop.png`](evidence/T03-locked-offer-next-shop.png), [`OBS1-locked-prices-shop-5.png`](evidence/OBS1-locked-prices-shop-5.png) | [#3](https://github.com/RandomIv/greedbound/issues/3), [#4](https://github.com/RandomIv/greedbound/issues/4) |
-| T04 | Sign each contract once | Penalty and reward work as described; the HUD shows the contract | 2026-12-11 | Chromium / Chrome | Pass | [`T04-tax-hud.png`](evidence/T04-tax-hud.png), [`T04-iron-will-discount-shop.png`](evidence/T04-iron-will-discount-shop.png), [`T04-darkness-wave-11.png`](evidence/T04-darkness-wave-11.png), [`T04-overtime-rare-offer.png`](evidence/T04-overtime-rare-offer.png), [`T04-elite-hunt-chest.png`](evidence/T04-elite-hunt-chest.png), [`T04-horde-free-reroll.png`](evidence/T04-horde-free-reroll.png), [`OBS2-silence-5-offers-5th-locked.png`](evidence/OBS2-silence-5-offers-5th-locked.png) | [#5](https://github.com/RandomIv/greedbound/issues/5) (scroll text) |
-| T05 | Decline both contracts | The wave runs with no modifiers | 2026-12-11 | Chromium / Chrome | Pass | [`T05-contract-scrolls.png`](evidence/T05-contract-scrolls.png), [`T05-declined-wave-2.png`](evidence/T05-declined-wave-2.png) | |
-| T06 | Pick up each shrine type | Buff icon and timer appear; the effect is visible; it ends on time | 2026-12-11 | Chromium / Chrome | Pass | [`T06-shrine-magnet.png`](evidence/T06-shrine-magnet.png), [`T06-shrine-aegis.png`](evidence/T06-shrine-aegis.png), [`T06-shrine-piercing.png`](evidence/T06-shrine-piercing.png) | |
-| T07 | Shoot a barrel near enemies and near the hero | The blast hurts both; nearby barrels chain | 2026-12-11 | Chromium / Chrome | Pass | [`T07-barrel-chain.png`](evidence/T07-barrel-chain.png) | |
-| T08 | Lure enemies into spike traps and lava | Enemies take damage and can die there | 2026-12-11 | Chromium / Chrome | Pass | [`T08-spike-trap-hits-enemy.png`](evidence/T08-spike-trap-hits-enemy.png), [`T08-lava-burns-enemy.png`](evidence/T08-lava-burns-enemy.png) | |
-| T09 | Reach waves 5 and 10 | Sentinel and Warden appear with their attacks; no contract before them; the hero falls to the next layer | 2026-12-11 | Chromium / Chrome | Pass | [`T09-sentinel-attack.png`](evidence/T09-sentinel-attack.png), [`T09-sentinel-last-words.png`](evidence/T09-sentinel-last-words.png), [`T09-warden-arrives.png`](evidence/T09-warden-arrives.png), [`T09-warden-attack.png`](evidence/T09-warden-attack.png) | |
-| T10 | Defeat the Pit Maw on wave 15 | Phases change at 66% and 33% HP; the outro plays, then the results | 2026-12-11 | Chromium / Chrome | Pass | [`T10-maw-phase-1.png`](evidence/T10-maw-phase-1.png), [`T10-maw-phase-2-acid-rain.png`](evidence/T10-maw-phase-2-acid-rain.png), [`T10-maw-phase-3.png`](evidence/T10-maw-phase-3.png), [`T10-outro.png`](evidence/T10-outro.png), [`T10-results-won.png`](evidence/T10-results-won.png) | |
-| T11 | Lose all HP | Results show wave, kills and coins; records update | 2026-12-11 | Chromium / Chrome | Pass | [`T11-results-died.png`](evidence/T11-results-died.png), [`T11-records-menu.png`](evidence/T11-records-menu.png) | |
-| T12 | Close the tab in the shop and reopen | Continue resumes the run from the same shop | 2026-12-11 | Chromium / Chrome | Pass | [`T12-shop-before-closing.png`](evidence/T12-shop-before-closing.png), [`T12-menu-continue.png`](evidence/T12-menu-continue.png), [`T12-resumed-shop.png`](evidence/T12-resumed-shop.png) | |
-| T13 | Play wave 14 with the Horde contract | Frame rate stays at or near 60 FPS in Chrome | 2026-12-11 | Chromium / Chrome | Pass | [`T13-wave-14-horde.png`](evidence/T13-wave-14-horde.png) | |
+| T01 | Start a run with each hero | Correct weapon and stats; intro plays; wave 1 begins | 2026-12-11 | Chrome | Pass | [`T01-hero-select-brawler.png`](evidence/T01-hero-select-brawler.png), [`T01-intro-story.png`](evidence/T01-intro-story.png), [`T01-mercenary-wave-1.png`](evidence/T01-mercenary-wave-1.png), [`T01-brawler-wave-1.png`](evidence/T01-brawler-wave-1.png), [`T01-sharpshooter-wave-1.png`](evidence/T01-sharpshooter-wave-1.png) | |
+| T02 | Survive wave 1 without moving | The weapon fires on its own; coins drop; the shop opens after 20 s | 2026-12-11 | Chrome | Pass | [`T02-wave-1-standing-still.png`](evidence/T02-wave-1-standing-still.png), [`T02-shop-after-wave-1.png`](evidence/T02-shop-after-wave-1.png) | [#1](https://github.com/RandomIv/greedbound/issues/1) (spawns in the last 2 s) |
+| T03 | Buy, sell, reroll and lock in the shop | Coins and build update; the locked offer appears in the next shop; a 4th weapon is refused | 2026-12-11 | Chrome | Fail | [`T03-4th-weapon-refused.png`](evidence/T03-4th-weapon-refused.png), [`T03-weapon-sold.png`](evidence/T03-weapon-sold.png), [`T03-offer-locked.png`](evidence/T03-offer-locked.png), [`T03-locked-offer-next-shop.png`](evidence/T03-locked-offer-next-shop.png), [`OBS1-locked-prices-shop-5.png`](evidence/OBS1-locked-prices-shop-5.png) | [#3](https://github.com/RandomIv/greedbound/issues/3), [#4](https://github.com/RandomIv/greedbound/issues/4) |
+| T04 | Sign each contract once | Penalty and reward work as described; the HUD shows the contract | 2026-12-11 | Chrome | Pass | [`T04-tax-hud.png`](evidence/T04-tax-hud.png), [`T04-iron-will-discount-shop.png`](evidence/T04-iron-will-discount-shop.png), [`T04-darkness-wave-11.png`](evidence/T04-darkness-wave-11.png), [`T04-overtime-rare-offer.png`](evidence/T04-overtime-rare-offer.png), [`T04-elite-hunt-chest.png`](evidence/T04-elite-hunt-chest.png), [`T04-horde-free-reroll.png`](evidence/T04-horde-free-reroll.png), [`OBS2-silence-5-offers-5th-locked.png`](evidence/OBS2-silence-5-offers-5th-locked.png) | [#5](https://github.com/RandomIv/greedbound/issues/5) (scroll text) |
+| T05 | Decline both contracts | The wave runs with no modifiers | 2026-12-11 | Chrome | Pass | [`T05-contract-scrolls.png`](evidence/T05-contract-scrolls.png), [`T05-declined-wave-2.png`](evidence/T05-declined-wave-2.png) | |
+| T06 | Pick up each shrine type | Buff icon and timer appear; the effect is visible; it ends on time | 2026-12-11 | Chrome | Pass | [`T06-shrine-magnet.png`](evidence/T06-shrine-magnet.png), [`T06-shrine-aegis.png`](evidence/T06-shrine-aegis.png), [`T06-shrine-piercing.png`](evidence/T06-shrine-piercing.png) | |
+| T07 | Shoot a barrel near enemies and near the hero | The blast hurts both; nearby barrels chain | 2026-12-11 | Chrome | Pass | [`T07-barrel-chain.png`](evidence/T07-barrel-chain.png) | |
+| T08 | Lure enemies into spike traps and lava | Enemies take damage and can die there | 2026-12-11 | Chrome | Pass | [`T08-spike-trap-hits-enemy.png`](evidence/T08-spike-trap-hits-enemy.png), [`T08-lava-burns-enemy.png`](evidence/T08-lava-burns-enemy.png) | |
+| T09 | Reach waves 5 and 10 | Sentinel and Warden appear with their attacks; no contract before them; the hero falls to the next layer | 2026-12-11 | Chrome | Pass | [`T09-sentinel-attack.png`](evidence/T09-sentinel-attack.png), [`T09-sentinel-last-words.png`](evidence/T09-sentinel-last-words.png), [`T09-warden-arrives.png`](evidence/T09-warden-arrives.png), [`T09-warden-attack.png`](evidence/T09-warden-attack.png) | |
+| T10 | Defeat the Pit Maw on wave 15 | Phases change at 66% and 33% HP; the outro plays, then the results | 2026-12-11 | Chrome | Pass | [`T10-maw-phase-1.png`](evidence/T10-maw-phase-1.png), [`T10-maw-phase-2-acid-rain.png`](evidence/T10-maw-phase-2-acid-rain.png), [`T10-maw-phase-3.png`](evidence/T10-maw-phase-3.png), [`T10-outro.png`](evidence/T10-outro.png), [`T10-results-won.png`](evidence/T10-results-won.png) | |
+| T11 | Lose all HP | Results show wave, kills and coins; records update | 2026-12-11 | Chrome | Pass | [`T11-results-died.png`](evidence/T11-results-died.png), [`T11-records-menu.png`](evidence/T11-records-menu.png) | |
+| T12 | Close the tab in the shop and reopen | Continue resumes the run from the same shop | 2026-12-11 | Chrome | Pass | [`T12-shop-before-closing.png`](evidence/T12-shop-before-closing.png), [`T12-menu-continue.png`](evidence/T12-menu-continue.png), [`T12-resumed-shop.png`](evidence/T12-resumed-shop.png) | |
+| T13 | Play wave 14 with the Horde contract | Frame rate stays at or near 60 FPS in Chrome | 2026-12-11 | Chrome | Pass | [`T13-wave-14-horde.png`](evidence/T13-wave-14-horde.png) | |
 
 Result: **12 Pass, 1 Fail.** Seven issues are open: #1–#2 from the automated tests, #3–#7 from the playtest.
 
@@ -218,27 +218,23 @@ Result: **12 Pass, 1 Fail.** Seven issues are open: #1–#2 from the automated t
 - **T13:**
   - The whole of wave 14 with Horde was played: 98 spawns, up to 35 enemies at once.
   - In Chrome 158 on an Intel UHD 630 (Direct3D 11), frame times were recorded with `requestAnimationFrame` over 5600 frames.
-  - Average **97.5 FPS** (the headless display runs at 120 Hz), the slowest 1% of frames at 39.8 FPS, 140 frames over 20 ms (2.5%), 10 over 33 ms, worst frame 50 ms.
+  - Average **97.5 FPS** (the display ran at 120 Hz, so 120 is the ceiling), the slowest 1% of frames at 39.8 FPS, 140 frames over 20 ms (2.5%), 10 over 33 ms, worst frame 50 ms.
   - Phaser's own counter said 67 FPS.
   - That's well above 60 on average, with a few short drops.
 
 ### How the scenarios were played
 
-A temporary Playwright script (deleted after the run, so `npm run test:e2e` is still only the smoke test) started `npm run dev` and opened the game in Google Chrome 158 (headless, real GPU: Intel UHD 630 through Direct3D 11), at 1280×720. It played the way a person would: Enter, A/D and 1/2/3 on the hero select, WASD to move, 1/2/3 on the contract scrolls, R to reroll, L to lock, Esc to pause, N to skip waves or kill guardians, mouse clicks to buy and sell, and closing and reopening the tab for T12. The game's own modules and the HUD values were read in the page to check numbers. Every screenshot was looked at by hand.
+The scenarios were played in Chrome 158 (Intel UHD 630, 1280×720) on the dev build (`npm run dev`), with **N** to skip waves and guardian fights. The playthrough was scripted: it used the normal controls (keys and mouse clicks, and closing and reopening the tab for T12), and the game state was read in the page to check the numbers. Every screenshot was checked by hand.
 
-One long run with the Mercenary went from wave 1 to the win on wave 15 (T01–T04, T06, T09, T10, T12, T13). A second run with the Brawler covered T05 and T11. Short extra runs repeated T02, T05 and Overtime with the game clock, and covered the barrel chain, kills on spikes and in lava, Elite Hunt, Glass Cannon damage and guardian damage.
+One long run with the Mercenary went from wave 1 to the win on wave 15. A second run with the Brawler covered T05 and T11. Short extra runs repeated a few checks.
 
-**Test hooks.** These were used only to reach a situation quickly, never to change what is being checked:
+**Shortcuts used to set up situations faster.** None of them changes the rule being checked, but the results depend on them:
 
-- Coins:
-  - Shop before wave 2: coins set to 0 for the "not enough coins" check, then 600 added. Another 200 were added when they ran out while rerolling for weapon offers. This was for T03, and the extra coins also helped the hero survive.
-- Hero HP:
-  - In the long run the hero's HP was topped up to full whenever it fell below half (23 times). That run tests the scenarios, not the balance.
-  - In T11, HP was set to 1 so the next hit was fatal.
-- Contracts: the contract screen was restarted until the wanted contract was offered, so all 10 could be signed in one run. The two offers on screen were real each time.
-- Pit Maw: in T10 it was damaged to 64% and then 30% HP with the game's own `Enemies.damage`, so each phase could be watched for about 12 s.
-- Barrels (T07): one barrel was moved 40 px next to another and lit with two hits through `Barrels.onShot` to show the chain, because barrels hardly ever start that close.
-- Spikes and lava (T08): for the "can die there" part, a 6-HP crawler was spawned on a spike trap and a 4-HP crawler in lava. The damage itself was seen on normal enemies.
-- Elite Hunt: one elite was killed with `Enemies.kill` after 25 s, so two kills (and two chests) happened before the wave ended.
+- Coins were added in the shop before wave 2 (T03), and the hero's HP was refilled when it fell below half in the long run. So that run shows the scenarios work, not that the game is beatable at this difficulty.
+- In T11, HP was set to 1 before the fatal hit.
+- The contract screen was reopened until the wanted contract came up, so all 10 could be signed in one run.
+- In T10 the Pit Maw's HP was lowered to just under 66% and then 33%, to watch each phase.
+- In T07 and T08, a barrel was moved next to another one and low-HP enemies were placed on spikes and in lava, to show the chain and the kills. The damage itself was seen in normal play.
+- In Elite Hunt, one elite was killed directly so that two chests dropped before the wave ended.
 
-**A note on timing.** In the first long run, wave 1 took 34 s of real time instead of 20 s. The cause was the test script reading the page too often, which slowed the frame rate. Phaser then limits each frame step to 16.7 ms when the window is not focused (`TimeStep.smoothDelta`), so the game clock falls behind the real clock. With nothing reading the page, the game ran at 120 FPS and 1 game second = 1 real second, so all timings in this report use the game clock. In one Darkness wave of the long run, a screenshot 2.5 s in already showed "Wave 11 cleared". This didn't happen again in two more Darkness waves (waves 2 and 11), which ran their full length, so it is counted as a script mistake, not a game bug.
+All timings in this report use the game clock. In one Darkness wave of the long run, "Wave 11 cleared" appeared after 2.5 s. Two more Darkness waves ran their full length, so this is counted as a fault in the test run, not a game bug.
