@@ -78,3 +78,18 @@ Guardians do not scale with the wave: their HP is fixed, so the fight is a check
 - **The Pit Maw changes phase at 66% and 33% HP.** In the last phase its pause between attacks drops from 2 s to 1.3 s and it summons elites, so the end of the run feels like a climax.
 - **Helpers:** small enemies keep coming during guardian fights (one every 3.2 s, at most 7), so coins keep dropping and the hero cannot stand still.
 
+## Heroes and weapons
+
+All heroes start with 30 HP, speed 85 and a pickup radius of 48.
+
+| Hero         | Weapon  | Damage per shot | Cooldown | Damage per second | Range |
+|--------------|---------|-----------------|----------|-------------------|-------|
+| Mercenary    | Pistol  | 8 (8.4 with his +5%) | 0.48 s | about 17      | 190   |
+| Brawler      | Shotgun | 5 × 4 = 20      | 0.72 s   | about 28 if all pellets hit | 84 (105 − 20%) |
+| Sharpshooter | Rifle   | 20              | 0.84 s   | about 24, ×3 when it pierces 3 | about 390 (310 + 25%) |
+
+- **Each weapon wins in its own situation.** The pistol is steady at any distance, the shotgun is the strongest up close and pushes enemies away, the rifle is the best against lines of enemies and from far away.
+- **The heroes' bonuses fit their weapons:** the Brawler gets armor and HP because his gun makes him stand close; the Sharpshooter gets range and crit but less HP because he should never be close.
+- **The Brawler's −20% range** is the price for the highest damage per second.
+- **A second and third weapon** cost 15, 30 or 35 coins on wave 1 and double the damage per second at once, so buying a weapon is the strongest early choice, and 3 slots keep it from snowballing.
+
