@@ -82,6 +82,36 @@ export function rollOffers(
   return offers;
 }
 
+/**
+ * Locked offers for the next shop. A locked offer stays in its place and gets the price
+ * of the new wave (and its discount, if any). If its place is gone (a 5th offer after
+ * Silence), it moves to the first free place, and if there is none, the shop gets one more.
+ */
+export function carryLocked(
+  offers: Offer[],
+  locked: boolean[],
+  count: number,
+  wave: number,
+  discount: number,
+): Array<Offer | null> {
+  const keep: Array<Offer | null> = new Array(count).fill(null);
+  const moved: Offer[] = [];
+  offers.forEach((o, i) => {
+    if (!locked[i] || !o || !o.key) return;
+    const item = ITEMS.find((it) => it.key === o.key);
+    if (!item) return;
+    const fresh = { key: o.key, price: offerPrice(item, wave, discount) };
+    if (i < count) keep[i] = fresh;
+    else moved.push(fresh);
+  });
+  for (const o of moved) {
+    const free = keep.indexOf(null);
+    if (free >= 0) keep[free] = o;
+    else keep.push(o);
+  }
+  return keep;
+}
+
 /** 2 coins + 1 per wave, and each reroll in the same shop costs 1 more */
 export function rerollCost(wave: number, rerollsDone: number): number {
   return SHOP.reroll.base + SHOP.reroll.perWave * wave + SHOP.reroll.perReroll * rerollsDone;
