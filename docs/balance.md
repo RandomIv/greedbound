@@ -138,3 +138,23 @@ Sell a weapon = half of its price on this wave
 - **Items with a drawback** (Iron Plate: +3 armor, −4 speed; Berserker Mask: +25% damage, −5 max HP; Split Barrel: +1 bullet, −10% damage) are cheaper than a clean item of the same strength, so the choice is not obvious.
 - **Greed items** (Fat Purse, Crown of Greed) pay off only if bought early. They fit the game's theme: the greedier build is the stronger one.
 
+## Contracts
+
+Each contract trades a penalty for one wave against a reward. The rule of thumb: the penalty should cost about as much as the reward is worth.
+
+| Contract     | Penalty                 | Reward                          | Why it is fair |
+|--------------|-------------------------|---------------------------------|----------------|
+| Bloodlust    | enemies 30% faster      | coins ×2                        | Still slower than the hero; the biggest payout for the most common risk |
+| Darkness     | small light circle      | coins ×1.5                      | Enemies are the same, the player just sees less |
+| Iron Will    | no healing              | next shop 25% cheaper           | Hurts only builds with regen or heal on kill |
+| Horde        | 50% more enemies        | coins ×1.3 and a free reroll    | More enemies already mean more coins, so the multiplier is small |
+| Glass Cannon | take 50% more damage    | deal 30% more damage            | Faster kills make up for part of the risk |
+| Overtime     | wave 15 s longer        | a guaranteed Rare offer         | More time also means more coins |
+| Volatile     | twice as many hazards   | coins ×1.5                      | Hazards hit enemies too, so a careful player profits twice |
+| Elite Hunt   | 2 extra elites          | every elite drops a chest       | Each elite also pays 10 coins |
+| Silence      | no shrines              | 5 shop offers instead of 4      | A small penalty for a small reward |
+| Tax          | lose 20% of your coins  | a free Common or Uncommon item  | Worth it when you have few coins, a loss when you have many |
+
+- Contracts are offered before regular waves from wave 2, never before a guardian, so a guardian fight is always a clean check of the build.
+- The two offers are always different, and the contract signed on the last wave is not offered again, so the player sees variety.
+
