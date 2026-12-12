@@ -93,3 +93,17 @@ All heroes start with 30 HP, speed 85 and a pickup radius of 48.
 - **The Brawler's −20% range** is the price for the highest damage per second.
 - **A second and third weapon** cost 15, 30 or 35 coins on wave 1 and double the damage per second at once, so buying a weapon is the strongest early choice, and 3 slots keep it from snowballing.
 
+## Hazards
+
+Hazards hit enemies harder than the hero, so using them is worth the risk.
+
+| Hazard        | To enemies   | To the hero  | Count                         | Timing |
+|---------------|--------------|--------------|-------------------------------|--------|
+| Powder barrel | 40           | 15           | 3 on wave 1 to 6 at most      | 1.6 s fuse after the first hit |
+| Spike trap    | 12           | 12           | 3 groups on wave 6, +1 per wave (8 at most) | down 3 s, click 0.4 s, up 1 s |
+| Lava pool     | 10 per second | 10 per second | up to 1 on wave 11, +1 per wave (4 at most) | glows 1.5 s, burns 8 s |
+
+- **A barrel deals 40,** enough to kill any enemy on the dirt layer in one blast. The hero takes 15, half his starting HP, so standing next to one is a real mistake.
+- **Spikes treat everyone the same,** because the player can always see and hear them coming.
+- **Lava opens near the hero 60% of the time,** so he has to keep moving in the volcano.
+
