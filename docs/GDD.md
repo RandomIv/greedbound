@@ -480,22 +480,16 @@ The final version has everything in this document. Compared with the first plan:
 
 ## Target dates
 
-Development runs from Nov 10 to Dec 11, 2026: the MVP is playable by Dec 4, content is frozen on Dec 8, and the last days go to testing and the presentation.
+Design and core prototypes ran from Nov 8 to Nov 24; systems, screens and audio followed through Dec 5, with automated and manual testing, bug fixes and final docs completed between Dec 3 and Dec 13, 2026. What is left is the recorded presentation. The full timeline is in [development-plan.md](development-plan.md).
 
-*(diagram omitted: development plan · 6 phases, 3 milestones, see the .docx)*
-
-development plan · 6 phases, 3 milestones
-
-The presentation slot must be booked in the course's sign-up file by Tuesday, Dec 8, for a Wednesday or Thursday slot that week.
-
-| Phase                     | Main results                                                                                 | Owners                   |
-|---------------------------|----------------------------------------------------------------------------------------------|--------------------------|
-| Concept and setup         | Genre and features chosen, GDD draft, GitHub repo, Phaser project skeleton, JSON data format | Yulia, Sasha, Vlad       |
-| Core gameplay             | Hero movement, auto-fire weapons, 3 enemy types, wave timer, scaling                         | Sasha, Yulia             |
-| Shop and systems          | Money, shop, items, stat modifiers, HUD, shrines, contracts                                  | Vlad, Sasha, Yulia       |
-| Hazards, bosses, saving   | Barrels, lava, spikes, Warden, Pit Maw, saving, first logic tests                            | Sasha, Vlad, Yaryk       |
-| Polish and bug fixes      | Balance pass, sound, effects, all bugs from test reports                                     | Whole team               |
-| Final tests, presentation | Full test run with evidence, final GDD, presentation rehearsal                               | Yaryk, Yulia, whole team |
+| Phase                     | Main results                                                                                   | Owners             | Status |
+|---------------------------|------------------------------------------------------------------------------------------------|--------------------|--------|
+| Concept and setup         | Genre and features chosen, GDD draft, GitHub repo, project skeleton, data format               | Yulia, Sasha, Vlad | Done   |
+| Core gameplay             | Hero, weapons, enemies, waves, scaling, layers, guardians, hazards, sprites                    | Sasha              | Done   |
+| Shop and systems          | Stat modifiers, shop, items, contracts, shrines, chests, saving                                | Vlad               | Done   |
+| Screens and polish        | All UI screens, story pages, sound and music, lighting                                         | Vlad, Sasha        | Done   |
+| Testing and bug fixes     | Automated tests, manual scenarios with evidence, fixes from the test report                   | Yaryk, whole team  | Done   |
+| Final GDD, presentation   | This document, the plan, balance notes, slides and recording                                   | Yulia, whole team  | In progress |
 
 ## References
 
