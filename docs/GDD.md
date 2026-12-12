@@ -494,11 +494,7 @@ Design and core prototypes ran from Nov 8 to Nov 24; systems, screens and audio 
 ## References
 
 - [Vampire Survivors](https://store.steampowered.com/app/1794680/Vampire_Survivors/) - main genre reference: the game that made the survivors-like genre popular.
-
-- [Phaser](https://phaser.io/) - game framework and its documentation and examples.
-
-- [Kenney assets](https://kenney.nl/assets) and [itch.io free game assets](https://itch.io/game-assets/free) - free sprites and sounds.
-
+- [20 Minutes Till Dawn](https://store.steampowered.com/app/1966900/20_Minutes_Till_Dawn/) - dark palette with bright effects.
+- [Phaser](https://phaser.io/) - game framework, its documentation and examples.
 - Jesse Schell, *The Art of Game Design* - design reference recommended in the course.
-
 - [GDD template](https://docs.google.com/document/d/130ayjUOcCROllGHzfXQ1EqYsG3sUaNU1QBVz25lJgYM/edit) - structure of this document, from the course materials.
