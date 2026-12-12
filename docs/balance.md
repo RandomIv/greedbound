@@ -158,3 +158,15 @@ Each contract trades a penalty for one wave against a reward. The rule of thumb:
 - Contracts are offered before regular waves from wave 2, never before a guardian, so a guardian fight is always a clean check of the build.
 - The two offers are always different, and the contract signed on the last wave is not offered again, so the player sees variety.
 
+## Shrines and chests
+
+| Shrine   | Effect                                  | Duration   |
+|----------|-----------------------------------------|------------|
+| Magnet   | all coins fly to the hero; pickup ×4    | 5 s        |
+| Aegis    | blocks the next 3 hits                  | up to 10 s |
+| Piercing | +3 enemies per projectile               | 8 s        |
+
+- **A shrine check every 12 s with a 60% chance** means about 2 to 3 shrines in a 50 s wave: often enough to matter, rare enough to be worth a detour.
+- **Shrines appear at least 71 px from the hero** and glow for 10 s, so reaching one always means leaving a safe spot.
+- **Only three shrines.** Fury (+100% attack speed), Chrono (enemies at half speed) and Gold Rush (double coins) were cut: they were stronger than any item and made the shop pointless for their duration.
+- **Chests:** an elite drops one with a 35% chance. A chest gives a free item rolled with extra luck and 6 coins, so killing elites pays more than their 10 coins alone.
