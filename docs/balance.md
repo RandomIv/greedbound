@@ -107,3 +107,34 @@ Hazards hit enemies harder than the hero, so using them is worth the risk.
 - **Spikes treat everyone the same,** because the player can always see and hear them coming.
 - **Lava opens near the hero 60% of the time,** so he has to keep moving in the volcano.
 
+## Shop and items
+
+```
+Price(wave)   = round(base price * (1 + 0.1 * (wave - 1)))
+Reroll        = 2 + 1 per wave + 1 for each reroll already made in this shop
+Sell a weapon = half of its price on this wave
+```
+
+| Base price | Wave 1 | Wave 5 | Wave 10 | Wave 14 |
+|------------|--------|--------|---------|---------|
+| 10         | 10     | 14     | 19      | 23      |
+| 15         | 15     | 21     | 29      | 35      |
+| 30         | 30     | 42     | 57      | 69      |
+| 45         | 45     | 63     | 86      | 103     |
+| 80         | 80     | 112    | 152     | 184     |
+
+- **Prices grow +10% per wave** while coins per wave grow faster (more and tougher enemies), so the player can afford more over time, but items bought early are cheaper: spending early pays off.
+- **Rerolls get more expensive in the same shop,** so hunting for one item has a cost.
+- **Rarity chances** move in a straight line from wave 1 to wave 14:
+
+| Rarity    | Wave 1 | Wave 5 | Wave 10 | Wave 14 | Items | Prices    |
+|-----------|--------|--------|---------|---------|-------|-----------|
+| Common    | 85%    | 71%    | 54%     | 40%     | 9     | 10 to 14  |
+| Uncommon  | 15%    | 21%    | 29%     | 35%     | 7     | 20 to 28  |
+| Rare      | 0%     | 6%     | 14%     | 20%     | 4     | 45 to 50  |
+| Legendary | 0%     | 2%     | 4%      | 5%      | 3     | 70 to 85  |
+
+- **Luck** moves chance from Common to the other rarities (60% of it to Uncommon, 30% to Rare, 10% to Legendary).
+- **Items with a drawback** (Iron Plate: +3 armor, −4 speed; Berserker Mask: +25% damage, −5 max HP; Split Barrel: +1 bullet, −10% damage) are cheaper than a clean item of the same strength, so the choice is not obvious.
+- **Greed items** (Fat Purse, Crown of Greed) pay off only if bought early. They fit the game's theme: the greedier build is the stronger one.
+
