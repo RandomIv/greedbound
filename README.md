@@ -6,6 +6,20 @@ a guardian at the end of each layer, and a guide who is not what he seems.
 
 Built with Phaser 3 and TypeScript, bundled with Vite. All sprites are pixel art written as code.
 
+## How to play
+
+Move with **W A S D** or the arrow keys; the hero shoots on his own. Survive each wave until the
+timer runs out, pick up coins, and spend them in the guide's shop between waves. Before most waves
+the guide offers two contracts: a harder wave for a better reward. Shrines on the floor give short
+buffs, and the floor hazards (barrels, spikes, lava) hurt enemies as much as you. Every fifth wave
+is a guardian fight; beat the third one to finish the run.
+
+| Key              | Action              | Key       | Action                          |
+|------------------|---------------------|-----------|---------------------------------|
+| W A S D / arrows | Move                | 1 / 2 / 3 | Sign contract 1, 2 or decline   |
+| Esc / P          | Pause               | R / L     | Reroll / lock an offer (shop)   |
+| M                | Mute                | Enter     | Start, next wave                |
+
 ## Running
 
 ```bash
@@ -90,4 +104,4 @@ Contracts are in `contracts.json` (numbers in `values`), shrines and chests in `
 
 ## Test keys
 
-`N` skips the wave (or kills the guardian).
+`N` skips the wave (or kills the guardian). It works only in the dev build (`npm run dev`).
