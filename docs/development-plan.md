@@ -61,3 +61,23 @@ How the work was organized:
 - **Parallel work.** Vlad built his systems on top of the finished core, through the agreed stat function and events, without waiting for anything else.
 - **Testing the whole game.** Yaryk tested the complete game: every system together, not each feature on its own.
 
+## Scope decisions
+
+Made during development to keep the game balanced:
+
+- **Kept the full scope** of the GDD: 15 waves, 5 enemy types, 3 heroes, 10 contracts, 3 hazards, guardians and saving. Cutting down to the MVP was considered and rejected.
+- **Added** three layers with their own hazard and guardian, a third guardian (the Sentinel), and a story with a twist.
+- **Changed** weapons: each hero starts with his own weapon, and the shop sells more up to 3 slots.
+- **Cut** six shrines down to three (Magnet, Aegis, Piercing), and dropped weapon merging, the SMG and the flamethrower; their effects became items.
+- **Art and sound** are made in code instead of taken from asset packs, so there are no license questions.
+
+## Submission checklist
+
+- [x] Game complete: all features of the GDD work together
+- [x] Repository with commits from both developers
+- [x] GDD in the repository: [GDD.md](GDD.md)
+- [x] Development plan: this file
+- [x] Test scenarios, automated tests and evidence: [test-report.md](test-report.md)
+- [x] Every bug from the test report fixed (except a missing browser tab icon)
+- [ ] Presentation recorded: every member presents their own part, 10 to 15 minutes
+- [ ] Recording and repository link sent to the instructor
