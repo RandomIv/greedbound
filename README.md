@@ -20,6 +20,24 @@ is a guardian fight; beat the third one to finish the run.
 | Esc / P          | Pause               | R / L     | Reroll / lock an offer (shop)   |
 | M                | Mute                | Enter     | Start, next wave                |
 
+## Documents
+
+- [Game design document](docs/GDD.md): the full design of the final game
+- [Development plan](docs/development-plan.md): roles, phases, timeline
+- [Balance notes](docs/balance.md): why the numbers are what they are
+- [Changelog](CHANGELOG.md): how the game grew from the first prototype
+- [Test report](docs/test-report.md): automated tests, manual scenarios, bugs and evidence
+- [Presentation script](docs/presentation.md) (Ukrainian)
+
+## Team
+
+| Member | Role |
+|--------|------|
+| Sasha (Oleksandr Ivanyshyn) | Core developer: architecture, combat, enemies, guardians, hazards, sprites, story |
+| Vlad (Vladyslav Tokovenko) | Systems and UI: stat modifiers, shop, contracts, shrines, screens, saving, sound, lighting |
+| Yulia (Yulianna Vakhnina) | Game designer and project manager: GDD, plan, balance, presentation |
+| Yaryk (Yaroslav Kantur) | QA: automated tests, manual scenarios, bug reports |
+
 ## Running
 
 ```bash
