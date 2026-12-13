@@ -54,6 +54,12 @@ export class GameScene extends Phaser.Scene {
   private resume: RunSave | null = null;
   private offs: Array<() => void> = [];
   private ended = false;
+  /**
+   * Game time in ms: it only moves while this scene runs. Phaser's `time.now` is the loop's
+   * clock and keeps going while the scene is paused (shop, pause screen), so every deadline
+   * built on it (wave timer, cooldowns) jumped ahead by the time spent there.
+   */
+  now = 0;
 
   constructor() {
     super('game');
@@ -68,6 +74,7 @@ export class GameScene extends Phaser.Scene {
 
   create(): void {
     this.ended = false;
+    this.now = 0;
     const hero = heroDef(this.heroKey);
     // the build first: the hero reads max HP from it when he is made
     clearModifiers();
@@ -181,9 +188,11 @@ export class GameScene extends Phaser.Scene {
     else this.scene.start('results', results);
   }
 
-  update(): void {
+  update(_loopTime: number, delta: number): void {
+    // the same delta the timers of `this.time` use, so delayed calls and deadlines agree
+    this.now += delta * this.time.timeScale;
     if (this.player.dead || this.waves.phase === 'won') return;
-    const time = this.time.now;
+    const time = this.now;
     tickModifiers(time);
     this.player.update(time);
     this.enemies.update(time);

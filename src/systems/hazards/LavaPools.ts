@@ -56,7 +56,7 @@ export class LavaPools implements Hazard {
     warning.fillStyle(0xff6a2a, 0.15).fillEllipse(x, y, L.rx * 2, L.ry * 2);
     warning.lineStyle(1, 0xffb347, 0.9).strokeEllipse(x, y, L.rx * 2, L.ry * 2);
     this.game.tweens.add({ targets: warning, alpha: 0.35, duration: 250, yoyo: true, repeat: 2 });
-    this.pools.push({ x, y, burning: false, endsAt: this.game.time.now + L.warningMs, nextTick: 0, warning, lava: null });
+    this.pools.push({ x, y, burning: false, endsAt: this.game.now + L.warningMs, nextTick: 0, warning, lava: null });
   }
 
   clear(): void {

@@ -41,7 +41,7 @@ export class Shrines {
   constructor(game: GameScene) {
     this.game = game;
     this.offs = [
-      bus.on('waveStarted', () => (this.nextCheck = this.game.time.now + S.checkEveryMs)),
+      bus.on('waveStarted', () => (this.nextCheck = this.game.now + S.checkEveryMs)),
       bus.on('waveEnded', () => this.clear()),
       bus.on('guardianDown', () => this.clear()),
     ];

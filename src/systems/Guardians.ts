@@ -109,7 +109,7 @@ export class Guardians {
       e.play(`${e.kind}-idle`);
       e.attacking = false;
       e.dashing = false;
-      e.nextAttack = this.game.time.now + pause;
+      e.nextAttack = this.game.now + pause;
     });
   }
 

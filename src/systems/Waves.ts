@@ -106,7 +106,7 @@ export class Waves {
   startWave(n: number): void {
     const game = this.game;
     if (game.player.dead) return;
-    const now = game.time.now;
+    const now = game.now;
     this.wave = n;
     setHud(game.registry, { wave: n });
     bus.emit('waveStarted', n);

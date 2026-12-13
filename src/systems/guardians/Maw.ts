@@ -32,7 +32,7 @@ export class Maw implements GuardianBrain {
   /** It bursts out of the floor: cannot be hurt while rising, then settles into its idle pose. */
   rise(e: Enemy): void {
     (e.body as Phaser.Physics.Arcade.Body).setImmovable(true);
-    e.invulnerableUntil = this.game.time.now + RISE.invulnerableMs;
+    e.invulnerableUntil = this.game.now + RISE.invulnerableMs;
     const gen = e.gen;
     e.once('animationcomplete', () => this.game.enemies.isLive(e, gen) && e.play('maw-idle'));
     this.game.effects.shake(RISE.shakeMs, 0.006);
@@ -63,7 +63,7 @@ export class Maw implements GuardianBrain {
     e.stage = stage;
     this.game.effects.shake(700, 0.01);
     if (stage !== 1) announce(this.game.registry, STAGE_NEWS[stage]);
-    e.nextAttack = Math.min(e.nextAttack, this.game.time.now + 600);
+    e.nextAttack = Math.min(e.nextAttack, this.game.now + 600);
   }
 
   /** Roar and spray a ring of acid. */

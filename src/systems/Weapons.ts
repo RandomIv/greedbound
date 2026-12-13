@@ -75,7 +75,7 @@ export class Weapons {
     s.pierceLeft -= 1;
     if (s.pierceLeft <= 0) this.game.projectiles.remove(s);
     const enemies = this.game.enemies;
-    if (this.game.time.now < e.invulnerableUntil) return;
+    if (this.game.now < e.invulnerableUntil) return;
     if (s.burn > 0 && Math.random() < s.burn) enemies.ignite(e);
     const len = Math.hypot(vx, vy) || 1;
     enemies.damage(e, s.damage, { dirX: vx / len, dirY: vy / len, knockback: s.knockback, crit: s.crit });
@@ -95,7 +95,7 @@ export class Weapons {
     s.knockback = w.knockback;
     s.burn = player.stat('burn');
     s.hits.clear();
-    s.expiresAt = this.game.time.now + life;
+    s.expiresAt = this.game.now + life;
     s.setTint(s.crit ? 0xfff3b0 : 0xffffff);
     s.setVelocity(Math.cos(angle) * w.speed, Math.sin(angle) * w.speed);
   }

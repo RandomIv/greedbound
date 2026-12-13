@@ -114,7 +114,7 @@ export class Enemies {
     if (!e) return null;
     const guardian = def.guardianName !== undefined;
     const wave = this.game.waves.wave;
-    const now = this.game.time.now;
+    const now = this.game.now;
 
     e.gen += 1;
     e.enableBody(true, x, y, true, true);
@@ -221,7 +221,7 @@ export class Enemies {
 
   /** Set an enemy on fire. */
   ignite(e: Enemy): void {
-    const now = this.game.time.now;
+    const now = this.game.now;
     e.burnUntil = now + RUN.burn.durationMs;
     e.nextBurnTick = now + RUN.burn.tickMs;
   }
@@ -234,7 +234,7 @@ export class Enemies {
     const gen = e.gen;
     this.game.time.delayedCall(FLASH_MS, () => {
       if (!this.isLive(e, gen)) return;
-      if (e.burnUntil > this.game.time.now) e.setTint(TINT.burning);
+      if (e.burnUntil > this.game.now) e.setTint(TINT.burning);
       else e.clearTint();
     });
     if (e.isGuardian) {
@@ -331,7 +331,7 @@ export class Enemies {
     e.once('animationcomplete', () => {
       if (!this.isLive(e, gen)) return;
       e.attacking = false;
-      e.nextAttack = this.game.time.now + SPIT.cooldownMs + Math.random() * SPIT.cooldownRandomMs;
+      e.nextAttack = this.game.now + SPIT.cooldownMs + Math.random() * SPIT.cooldownRandomMs;
       e.play('spitter-idle');
     });
   }
@@ -355,7 +355,7 @@ export class Enemies {
         time.delayedCall(CHARGE.restMs, () => {
           if (!this.isLive(e, gen)) return;
           e.attacking = false;
-          e.nextAttack = time.now + CHARGE.cooldownMs;
+          e.nextAttack = this.game.now + CHARGE.cooldownMs;
         });
       });
     });

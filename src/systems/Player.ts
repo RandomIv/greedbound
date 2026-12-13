@@ -103,7 +103,7 @@ export class Player {
   }
 
   hurt(amount: number): void {
-    const time = this.game.time.now;
+    const time = this.game.now;
     if (this.dead || this.locked || this.game.waves.phase === 'won' || time < this.invulnerableUntil) return;
     this.invulnerableUntil = time + RUN.heroInvulnerableMs;
     // Aegis shrine eats the hit

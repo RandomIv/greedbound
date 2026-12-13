@@ -48,7 +48,7 @@ export class Projectiles {
     s.setTexture(key).play(key).setDepth(DEPTH.enemyShot).setRotation(0);
     s.setSize(6, 6);
     s.damage = damage;
-    s.expiresAt = this.game.time.now + life;
+    s.expiresAt = this.game.now + life;
     s.setVelocity(Math.cos(angle) * speed, Math.sin(angle) * speed);
   }
 

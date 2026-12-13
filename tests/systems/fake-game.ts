@@ -16,6 +16,10 @@ export function fakeGame(guardian: GuardianKind = 'sentinel') {
   const spawns: Spawn[] = [];
 
   const game = {
+    /** GameScene's own clock; here the same fake clock as `time.now`. */
+    get now(): number {
+      return game.time.now;
+    },
     time: {
       now: 0,
       delayedCall(ms: number, fn: () => void): void {
@@ -42,7 +46,7 @@ export function fakeGame(guardian: GuardianKind = 'sentinel') {
     effects: {
       // the red cross before a spawn: size 7 marks an elite, 4 a normal enemy
       spawnMark: vi.fn((_x: number, _y: number, size: number) => {
-        spawns.push({ at: game.time.now, elite: size > 6 });
+        spawns.push({ at: game.now, elite: size > 6 });
       }),
     },
     intermission: vi.fn(),
